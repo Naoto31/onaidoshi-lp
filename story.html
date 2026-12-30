@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作っている人の思い｜おないどし</title>
-<meta name="description" content="ミュンヘンの近くで子育て中のパパが、おないどしを作りはじめた理由。長く住む人も、いつか帰る人も、子どもとどこで遊んでいるのかを分け合いたい。">
+<meta name="description" content="ミュンヘンの近くで子育て中のパパが、おないどしを作りはじめた理由。長く暮らす人も、数年を過ごす人も、子どもと遊んだ場所を分け合えるように。">
 <meta property="og:title" content="おないどしを作っている人の思い">
 <meta property="og:description" content="同い年の子がいるパパ友がほしくて、アプリを作りはじめました。">
 <meta property="og:image" content="https://naoto31.github.io/onaidoshi-lp/og.png">
@@ -77,14 +77,14 @@ footer .wrap{max-width:1128px;padding-block:24px}
 <p>もう1つ探していたのが、この歳の子と遊べる場所です。今は街の中心から少し離れた所に住んでいて、日本と比べると、遊ぶ場所が意外と少ないなと感じています。この辺りだからなのか、自分が知らないだけなのか。それも、よくわかりません。</p>
 <p>だから、知りたいんです。ほかの家族は、どんなふうに暮らして、子どもとどこで遊んでいるんだろう。その声が集まる場所を、自分で作ってみることにしました。</p></section>
 
-<section class="wrap"><h2>長く住む人も、<br>いつか帰る人も。</h2>
-<p>海外の街には、いろんな家族がいます。ずっと住んでいる家族。数年で帰っていく家族。先月、着いたばかりの家族。</p>
-<p>長く住む人は、街のことをよく知っています。帰っていく人も、その頃には、その街での子育てにとても詳しくなっています。そして毎年、2歳や3歳の子を連れた新しい家族がやってきて、また最初から遊び場を探します。</p>
-<div class="years" role="img" aria-label="家族は数年で入れ替わるが、残した声は街に増えていく図"><div class="axis" id="axis"></div><div id="fams"></div>
+<section class="wrap"><h2>長く暮らす人も、<br>数年を過ごす人も。</h2>
+<p>海外の街には、いろんなご家族がいらっしゃいます。長く暮らしているご家族も、数年を過ごして、また次の場所へ向かわれるご家族も、先月着いたばかりのご家族も。</p>
+<p>どのご家族にも、その街で子どもと過ごした中で見つけた、お気に入りの場所や工夫があると思います。そして毎年、2歳や3歳のお子さんと一緒に、新しいご家族がやってきます。知らない街で、遊び場を一から探すのは、なかなか大変です。</p>
+<div class="years" role="img" aria-label="いろんな時期に暮らした家族の声が、街に増えていく図"><div class="axis" id="axis"></div><div id="fams"></div>
 <div class="voice"><svg viewBox="0 0 900 74" preserveAspectRatio="none"><path d="M0 66C260 62 620 44 900 6V74H0Z" fill="#8cba7a"/></svg><p>街に残る声は、増えていく</p></div></div>
 <p class="note">年と家族は、説明のための例です。</p>
-<p class="big">家族は帰っても、<br>「2歳の時、ここが良かった」は街に残せる。</p>
-<p>先に暮らした家族の声があれば、着いて最初の週末から、行ってみたい場所が見つかります。その家族も、いつか帰る時に、次の家族へ残していく。これが、おないどしの「おさがり」です。</p>
+<p class="big">暮らす場所が変わっても、<br>「2歳の時、ここが良かった」は、街に残ります。</p>
+<p>先に暮らしたご家族の声があれば、着いて最初の週末から、行ってみたい場所が見つかります。そしていつか、そのご家族の声も、次に来たご家族の助けになります。これが、おないどしの「おさがり」です。</p>
 <p>海外だけの話ではありません。日本にも、来年2歳になる子は必ずいます。それに、日本の家族が今どこで遊んでいるのかは、離れて暮らす自分にとっても、すごく知りたいことです。</p></section>
 
 <section class="wrap end"><h2>いつか、公園で。</h2>
@@ -94,7 +94,7 @@ footer .wrap{max-width:1128px;padding-block:24px}
 </main>
 <footer><div class="wrap">今日の小さな発見を、明日の誰かへ。</div></footer>
 <script>
-const Y0=2026,FAMS=[['ずっと住んでいる',2026,2035,'#cfe5c4'],['2歳で来て、<br>5歳で帰る',2026,2029,'#fde7a4'],['3歳で来て、<br>7歳で帰る',2028,2032,'#d4edf7'],['2歳で来て、<br>これから',2031,2035,'#fad5cd']];
+const Y0=2026,FAMS=[['長く暮らしている',2026,2035,'#cfe5c4'],['2歳から<br>5歳まで',2026,2029,'#fde7a4'],['3歳から<br>7歳まで',2028,2032,'#d4edf7'],['2歳から<br>これから',2031,2035,'#fad5cd']];
 document.getElementById('axis').innerHTML=Array.from({length:9},(_,i)=>`<span>${i%2?'':Y0+i}</span>`).join('');
 document.getElementById('fams').innerHTML=FAMS.map(([t,a,b,c])=>`<div class="fam"><span style="grid-column:${a-Y0+1}/${b-Y0+1};background:${c}">${t}</span></div>`).join('');
 </script>
