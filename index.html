@@ -108,6 +108,7 @@ header.on{border-color:var(--line)}
 .ages li.on{color:var(--green);font-weight:700}
 .ages li.none{color:#6b7280}
 .yours{margin-top:34px}
+#event{scroll-margin-top:24px}
 .ans{margin-top:clamp(44px,5vw,64px)}.ans h3{font-size:clamp(22px,2.8vw,30px);margin-bottom:6px}.ans p{max-width:34em}
 
 .yhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -312,6 +313,10 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </svg><div id="pins"></div></div>
 <div class="tcard" aria-live="polite" id="place"></div></div>
 <p class="note" style="margin-top:14px">この街と声は、説明のために作った架空の例です。</p>
+<div class="ans" id="event"><h3>週末のイベントも、歳でわかる。</h3><p>お祭りや人形劇は、行ってみないとわかりません。「連れて行こうかな、まだ早いかな」と迷ったら、先に行ってきた親の声が助けになります。</p></div>
+<div class="chips agepick" id="eages" style="margin-top:26px" role="group" aria-label="お子さんの歳"></div>
+<div class="events" id="events" aria-live="polite"></div>
+<p class="note" style="margin-top:14px">イベントと声は、説明のために作った架空の例です。</p>
 <details class="try"><summary>うちも、1つ残してみる</summary>
 <div class="keep"><div class="hang"><svg class="big" viewBox="0 0 120 120" role="img" aria-label="あなたのおさがり"><path d="M40 12Q60 28 80 12L112 30 101 54 88 48V114H32V48L19 54 8 30Z" fill="#ffd65c" stroke="#ffd65c" stroke-width="5" stroke-linejoin="round"/><rect x="34" y="42" width="52" height="66" rx="7" fill="none" stroke="#fff" stroke-width="1.600" stroke-dasharray="3.500 2.500"/><text x="60" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#2e7d45" id="ka"></text><text x="60" y="78" text-anchor="middle" font-weight="700" fill="#293550" id="kp"></text><text x="60" y="92" text-anchor="middle" font-size="6" font-weight="700" fill="#293550" id="kg"></text></svg><p class="to" id="to"></p></div>
 <div><p>公園でも、イベントでも。残すのは3つだけです。</p>
@@ -322,16 +327,10 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </details>
 </section>
 
-<section class="sec wrap" id="event">
-<h2>このイベント、<br>うちの子にちょうどいい？</h2><p class="lead">「連れて行こうかな。でも、まだ早いかな」。すぐ終わってしまうイベントこそ、先に行った親のひとことが助かります。お子さんの歳を選んでみてください。</p>
-<div class="chips agepick" id="eages" style="margin-top:26px" role="group" aria-label="お子さんの歳"></div>
-<div class="events" id="events" aria-live="polite"></div>
-<p class="note" style="margin-top:14px">イベントと声は、説明のために作った架空の例です。</p>
-</section>
 
 
 <section class="sec" id="pass">
-<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">公園の声も、イベントの声も、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
+<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">こうして残した声は、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
 <div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div></div>
 </section>
