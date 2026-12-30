@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>おないどし｜同い年の子と、世界でいっしょに育つ</title>
-<meta name="description" content="同い年の子と、世界でいっしょに育つ。子どもが1歳違うと、親の話は意外と合わない。だから、同い年の子を育てる世界中の親とつながるアプリを作っています。">
+<meta name="description" content="同い年の子と、世界でいっしょに育つ。同い年の子を育てるパパやママと、知り合えるアプリを作っています。近くの街でも、遠い国でも。">
 <meta property="og:title" content="おないどし">
 <meta property="og:description" content="同い年の子と、世界でいっしょに育つ。">
 <meta property="og:image" content="https://naoto31.github.io/onaidoshi-lp/og.png">
@@ -116,8 +116,9 @@ header.on{border-color:var(--line)}
 .keep .note{margin-top:20px}
 .differ{margin-top:20px;font-size:16px}.differ[hidden]{display:none}
 .differ b{display:block;margin-bottom:4px}.differ div{display:flex;justify-content:space-between;border-top:1px solid #e3d59c;padding:8px 0}
+#why h2{font-size:clamp(25px,3.1vw,38px)}
 .talk{background:var(--sky);border-radius:32px;padding:clamp(20px,3vw,34px)}
-.talk .chips button{background:#fff;flex:1}.talk .chips button[aria-pressed=true]{background:var(--green)}
+.talk .chips button{padding:0 8px;background:#fff;flex:1}.talk .chips button[aria-pressed=true]{background:var(--green)}
 .say{display:flex;align-items:flex-end;gap:12px;margin-top:16px}
 .say svg{flex:none;width:58px;height:64px}
 .say p{background:#fff;border-radius:22px 22px 22px 5px;padding:12px 18px;font-weight:700;line-height:1.6}
@@ -224,7 +225,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <main>
 <section class="wrap hero">
 <div><h1>同い年の子と、<br>世界でいっしょに育つ。</h1>
-<p>子どもが1歳ちがうと、親の話は意外と合わない。だから、同い年の子を育てる世界中の親とつながるアプリを作っています。</p>
+<p>同い年の子を育てるパパやママと、知り合えるアプリを作っています。近くの街でも、遠い国でも。</p>
 <a class="cta" href="#join">うちの街を伝える</a></div>
 <svg viewBox="8 0 104 90" aria-hidden="true"><use href="#logo" x="8" width="104" height="90"/></svg>
 </section>
@@ -242,7 +243,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec wrap split" id="why">
-<div><h2>1歳ちがうと、<br>話が意外と合わない。</h2><p class="lead">海外で子育てをしていて、ずっと気になっていたことです。やっと知り合えた親どうしでも、子どもの歳がちがうと、困っていることがちがう。寝る時間も、遊び場も、悩みも、1年でがらりと変わるからです。</p><p class="lead">でも、近くに同い年の親がいるとは限りません。だから、世界中から見つかるようにします。</p></div>
+<div><h2>同い年の子がいる、<br>パパ友を探していました。</h2><p class="lead">ミュンヘンで、2024年生まれの娘を育てています。でも、同い年の子がいるパパやママと知り合うきっかけは、なかなかありません。</p><p class="lead">近くで見つかったら、いっしょに公園へ行きたい。遠くの街でも、同じ時期を過ごしている人と話してみたい。そんなきっかけを増やせたらと思って、作りはじめました。</p></div>
 <div class="talk"><div class="chips" id="who"></div><div id="lines" aria-live="polite"></div></div>
 </section>
 
@@ -294,7 +295,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>家族が少ない街は、国の名前だけを出します</li><li>広告の場所を、おさがりに混ぜません</li></ul></div></section>
 
 <section class="sec wrap" id="plan">
-<h2>こんな構想を<br>しています。</h2><p class="lead">自分がほしかったものを、作り始めました。まだ開発中です。小さく出して、使う家族といっしょに育てます。</p>
+<h2>こんな構想を<br>しています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族といっしょに育てます。</p>
 <ol class="stem">
 <li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年がいなくても、1家族目から楽しめる3つです。</p>
 <div class="three"><div><a href="#view">世界の灯り</a><p>生まれ年と街を選ぶと、地図に灯りがつく</p></div><div><a href="#map">おさがりの地図</a><p>まずは遊び場から。イベントの声は、家族が増えた街から</p></div><div><a href="#ask">今週の一問</a><p>10秒で答えて、世界の答えを見る</p></div></div></li>
@@ -345,8 +346,8 @@ chips($('years'),YEARS.map(y=>y[0]+'年'),i=>year(i));year(2);addEventListener('
 
 /* きっかけ */
 const HEAD=(c,z)=>`<svg viewBox="-48 -76 96 106" aria-hidden="true"><g transform="translate(0 30) scale(${z}) translate(0 -36)"><use href="#sprout" transform="translate(-48 -69) scale(.8)"/><ellipse rx="42" ry="36" fill="${c}"/><use href="#face" transform="scale(1.3)"/></g></svg>`;
-const TALK=[['1歳ちがいの親',['うちは、やっと歩きはじめたところで','うちは、まだ1日2回寝るよ'],'悪気はないのに、話がそこで止まる。','#f5b0a3',.68],['同い年の親',['うちも！昨日は靴下だけで30分','うちも、やめるか迷ってる'],'「うちも！」から、話がはじまる。','#f5b0a3',1]];
-function who(i){pressed($('who'),i);const[,a,e,c,z]=TALK[i],q=['2歳になって、イヤイヤがすごくて','お昼寝、まだしてる？'];$('lines').innerHTML=q.map((t,k)=>`<div class="say">${HEAD('#ffd65c',1)}<p>${t}</p></div><div class="say you">${HEAD(c,z)}<p>${a[k]}</p></div>`).join('')+`<p class="end">${e}</p>`}
+const TALK=[['イヤイヤ','最近、イヤイヤがすごくて','うちも！昨日は靴下だけで30分','それ、今朝のうちです'],['お昼寝','お昼寝、まだしてますか？','ちょうど、やめるか迷ってるところ','うちもです。夕方がもたなくて'],['遊び場','雨の日って、どこへ行ってます？','図書館です。床でごろごろできて','いいですね。今度いっしょにどうですか']];
+function who(i){pressed($('who'),i);$('lines').innerHTML=TALK[i].slice(1).map((t,k)=>`<div class="say${k%2?' you':''}">${HEAD(k%2?'#f5b0a3':'#ffd65c',1)}<p>${t}</p></div>`).join('')+'<p class="end">同い年だと、「うちも」から話がはじまる。</p>'}
 chips($('who'),TALK.map(t=>t[0]),who);who(0);
 
 /* イベント: 0 まだ早い、1 ちょうどいい、2 もう物足りない */
