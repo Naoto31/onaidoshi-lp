@@ -135,9 +135,6 @@ header.on{border-color:var(--line)}
 .f0{background:#fad5cd}.f1{background:#bfe0b4}.f2{background:#d4edf7}
 .split{display:flex;flex-wrap:wrap;gap:34px 64px;align-items:center}
 .split>*{flex:1 1 350px;min-width:0}
-.tips ul{display:grid;gap:14px}
-.tips li{border-radius:24px;padding:20px 26px;font-size:19px;font-weight:700;line-height:1.5;outline:2px dashed #fff;outline-offset:-8px}
-.tips .chips{margin-top:22px}
 .q{background:#fbf0cd;border-radius:32px;padding:clamp(20px,3vw,34px)}
 .q .chips button{background:#fff;flex:1;padding:0 8px}.q .chips button[aria-pressed=true]{background:var(--green)}
 .q .wk{color:var(--green);font-weight:700;font-size:15px;margin-top:20px}
@@ -149,6 +146,13 @@ header.on{border-color:var(--line)}
 .q form{margin-top:18px;font-weight:700}.q form div{display:flex;gap:8px;margin-top:4px}
 .q input{flex:1;min-width:0;height:52px;border:2px solid #dccf95;border-radius:16px;padding:0 14px;background:#fff;font-size:16px}
 .q form button{min-height:52px;padding:0 20px;border-radius:26px;background:var(--green);color:#fff;font-weight:700;white-space:nowrap}
+
+.q.help{background:#fde9e4}
+.help .chips button{white-space:nowrap;flex:1 1 auto}
+.help .say{margin:20px 0 6px}
+.help h4{margin:16px 0 0;font-size:15px;color:var(--green)}
+.help ul{margin-top:8px}.help .q input,.help input{border-color:#e9b9ae}
+.help .up li{background:#fff7d6}
 
 .vow{margin-top:clamp(76px,10vw,136px);background:var(--green);color:#fff}
 .vow .wrap{padding-block:clamp(56px,8vw,100px);align-items:flex-start}
@@ -213,6 +217,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
  .ev{display:grid;grid-template-columns:minmax(0,1fr)}
  .grow .fig{height:220px}
 }
+@media(max-width:430px){.help .chips button{flex:1 1 40%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -287,16 +292,19 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <p class="note">写真も、名前も、日付も出ません。閉まった、変わった場所は、気づいた親が知らせて直します。ここで書いた内容は、保存も送信もされません。</p></div></div>
 </section>
 
+<section class="sec wrap split" id="life">
+<div><h2>「うちだけ？」に、<br>同い年の親が答える。</h2><p class="lead">歯みがきで泣く。服を着てくれない。同じ歳の子がいる親は、ちょうど同じことで困っています。だから「うちはこうした」が、そのまま使えます。</p><p class="lead">ひとつ上の子の親からは、「そのうち、こうなるよ」も届きます。うまくいった工夫は、来年2歳になる子の親へ、おさがりになります。</p></div>
+<div class="q help"><div class="chips" id="kinds"></div>
+<div class="say" id="worry"></div><div id="tips" aria-live="polite"></div>
+<form id="lf"><label for="li">うちは、こうしてる</label><div><input id="li" maxlength="24" autocomplete="off"><button>残す</button></div><p class="note" style="margin-top:10px;font-weight:500">声は架空の例です。書いた内容は、保存も送信もされません。</p></form></div>
+</section>
+
 <section class="sec" id="pass">
 <div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">残した声は、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
 <div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div></div>
 </section>
 
-<section class="sec wrap split">
-<div><h2>くらしの工夫も、<br>おさがりに。</h2><p class="lead">歯みがき、着がえ、寝る前。ちょっと先に同じ道を通った親の「これで楽になった」が届きます。どの国にいても使えます。</p></div>
-<div class="tips"><ul id="tips" aria-live="polite"></ul><div class="chips" id="kinds"></div></div>
-</section>
 
 <section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>家族が少ない街は、国の名前だけを出します</li><li>広告の場所を、おさがりに混ぜません</li></ul></div></section>
 
@@ -404,11 +412,6 @@ let ka=2,kg=0;const FITS=['まだ早かった','ちょうどよかった','も�
 function keep(){const p=$('kw').value.trim()||'光の森まつり',g=GOODS[kg];$('ka').textContent=ka+'歳';$('to').textContent=g===1?`次に${ka}歳になる子へ、おさがり`:g?'もっと小さい子の親が、助かります':'「まだ早い」も、次の親が助かります';$('kp').textContent=p;$('kp').setAttribute('font-size',Math.min(9,46/[...p].length));$('kg').textContent=FITS[g]}
 chips($('kages'),[0,1,2,3,4,5].map(a=>a+'歳'),i=>{ka=i;pressed($('kages'),i);keep()});chips($('goods'),GOODS.map(g=>FITS[g]),i=>{kg=i;pressed($('goods'),i);keep()});pressed($('kages'),2);pressed($('goods'),0);$('kw').oninput=keep;keep();
 
-/* くらしのおさがり */
-const TIPS=[['歯みがき','ぬいぐるみの歯を、先にみがく','歯ブラシの色を、自分で選ぶ','鏡の前で、親もいっしょに'],['寝る前','部屋の電気に、おやすみを言う','絵本は2冊、と先に決める','明日の楽しみを、1つ話す'],['着がえ','服を2つ出して、選んでもらう','ズボンは、トンネルごっこ','自分ではけるまで、5分待つ'],['移動中','シールと紙だけ、かばんに入れる','窓から見える、赤い物さがし','好きな歌を、小さい声で']];
-function tip(i){pressed($('kinds'),i);$('tips').innerHTML=TIPS[i].slice(1).map((t,k)=>`<li style="background:${['#fde7a4','#d4edf7','#fad5cd'][k]}">${t}</li>`).join('')}
-chips($('kinds'),TIPS.map(t=>t[0]),tip);tip(0);
-
 /* 今週の一問 */
 const ASK=[['1歳','はじめて言えたことばは？',[['バナナ。ママより先でした','ロンドン'],['「あった！」何でも見つけてくれます','大阪'],['ワンワン。ねこにも言います','ブリスベン']],'例：まんま'],
  ['2歳','「これなら食べる！」は何？',[['納豆ごはん。3食でもいけます','東京'],['プレッツェル。塩をとるのは親の係','ミュンヘン'],['マンゴー。ごはんより先に探します','バンコク']],'例：うどんは必ず'],
@@ -418,6 +421,17 @@ let qn=1;
 function ask(i){qn=i;pressed($('qs'),i);const[,q,a,ph]=ASK[i];$('qt').textContent=q;$('qa').replaceChildren(...a.map(([t,c])=>reply(t,`${c}、${ASK[i][0]}の親`)));$('qi').value='';$('qi').placeholder=ph}
 chips($('qs'),ASK.map(a=>a[0]),ask);ask(1);
 $('qf').onsubmit=e=>{e.preventDefault();const t=$('qi').value.trim();if(!t)return $('qi').focus();$('qa').querySelector('.my')?.remove();$('qa').prepend(reply(`「${t}」`,`うち、${ASK[qn][0]}の親`,1));$('qi').value=''};
+
+/* くらし: 困りごとに、同い年の親が答える */
+const WORRY=[['歯みがき','歯みがき、毎晩泣いて逃げます',[['ぬいぐるみの歯を、先にみがく','ブリスベン'],['歯ブラシを2本出して、選んでもらう','大阪']],['3歳になったら、自分でやりたがるよ','パリ'],'例：歌を1曲うたう'],
+ ['着がえ','朝、服を着てくれません',[['服を2つ出して、選んでもらう','東京'],['ズボンは、トンネルごっこ','ミュンヘン']],['急がない日に、自分ではく練習をしたよ','ロンドン'],'例：着がえの競争をする'],
+ ['寝る前','電気を消すと、起きてきます',[['部屋の電気に、おやすみを言って回る','バンコク'],['絵本は2冊、と先に決める','札幌']],['お昼寝をやめたら、すっと寝たよ','シンガポール'],'例：明日の話を1つする'],
+ ['移動中','電車で、じっとしていられません',[['シールと紙だけ、かばんに入れる','ニューヨーク'],['窓から見える、赤い物さがし','福岡']],['しりとりができると、ぐっと楽だよ','台北'],'例：小さい声で歌う']];
+function worry(i){pressed($('kinds'),i);const[,w,same,up,ph]=WORRY[i];$('worry').innerHTML=`${HEAD('#ffd65c',1)}<p>${w}</p>`;
+ $('tips').innerHTML='<h4>同い年の親から</h4><ul id="same"></ul><h4>ひとつ上の子の親から</h4><ul class="up" id="up"></ul>';
+ $('same').append(...same.map(([t,c])=>reply(t,`${c}、2歳の親`)));$('up').append(reply(up[0],`${up[1]}、3歳の親`));$('li').value='';$('li').placeholder=ph}
+chips($('kinds'),WORRY.map(w=>w[0]),worry);worry(0);
+$('lf').onsubmit=e=>{e.preventDefault();const t=$('li').value.trim();if(!t)return $('li').focus();$('same').querySelector('.my')?.remove();$('same').prepend(reply(`「${t}」`,'うち、2歳の親',1));$('li').value=''};
 
 /* 18歳まで */
 const LIFE={3:'園に行きたくない朝の話をする。',4:'「なんで？」に、世界中の親が困っている。',5:'自転車にいつ乗れたか、読み比べる。',6:'ランドセルの国と、リュックの国がある。',7:'はじめての宿題。国で、こんなに違う。',8:'2歳の時に残した場所で、今年の2歳が遊んでいる。',10:'「一人で行ける」が、少しずつ増えていく。',12:'親より、友だちの話が多くなる。',13:'部屋のドアが、閉まるようになる。',15:'それぞれの道が、分かれはじめる。',17:'小さかった頃の声を、親だけで読み返す。',18:'違う街で育った子たちが、同じ年に18歳になる。'};
