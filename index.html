@@ -105,7 +105,7 @@ header.on{border-color:var(--line)}
 .bub{position:absolute;z-index:2;width:max-content;max-width:min(300px,68%);word-break:auto-phrase;padding:10px 16px;border-radius:20px;background:#fff;font-weight:700;font-size:16px;line-height:1.55;pointer-events:none;transform:translate(-50%,calc(-100% - var(--gap)))}
 .bub::after{content:'';position:absolute;left:calc(50% + var(--tip));bottom:-7px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:3px}
 .bub.under{transform:translate(-50%,var(--gap))}.bub.under::after{bottom:auto;top:-7px}
-.ghost{position:absolute;width:clamp(44px,9.9%,96px);transform:translate(-50%,-50%)}
+.ghost{position:absolute;width:clamp(54px,9.9%,96px);transform:translate(-50%,-50%)}
 .bub.mid{transform:translate(-50%,-50%)}.bub.mid::after{display:none}
 .tcard .cta{margin-top:22px;align-self:flex-start}
 @media(max-width:820px){.bub{font-size:14px;padding:7px 12px;max-width:78%}}
@@ -333,7 +333,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec" id="pass">
-<div class="wrap"><h2>残したひとことは、<br>次の子へのおさがり。</h2><p class="lead">地図の印が服の形なのは、このためです。サイズが合わなくなった服をゆずるように、2歳の時の「行ってきました」は、来年2歳になる子の家族へ。遊び場でもイベントでも、行った家族が増えるたびに、ひとことがワッペンのように重なっていきます。</p>
+<div class="wrap"><h2>残したひとことは、<br>次の子へのおさがり。</h2><p class="lead">サイズが合わなくなった服をゆずるように、2歳の時の「行ってきました」は、来年2歳になる子の家族へ。遊び場でもイベントでも、行った家族が増えるたびに、ひとことがワッペンのように重なっていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
 <div class="told"><div aria-live="polite"><h3>ヘラブルン動物園、2歳の声（例）</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>暮らす場所が変わっても、経験は街に残ります。</h3><p>その街に長く暮らす家族もいれば、数年で別の街へ引っ越す家族もいます。そして毎年、小さな子どもを連れた新しい家族がやってきます。先に子育てをした家族の経験が残っていれば、引っ越してきた最初の週末から、行ってみたい場所が見つかるかもしれません。<a href="story.html">この話をもう少し読む</a></p></div></div>
 </section>
@@ -466,17 +466,17 @@ const AGES=[0,1,2,3,5,8],CITY=[
  ['あなたの街',null,'M420-20C330 110 470 210 372 320 300 410 430 470 400 590','<path d="M470 30C570 0 700 40 716 130 726 214 650 250 566 236 480 222 408 60 470 30Z"/><path d="M-20 60C60 20 160 50 172 120 180 196 70 216-20 200Z"/><path d="M90 400C160 366 262 390 270 460 276 530 170 560 100 530 50 508 48 420 90 400Z"/><path d="M600 420C680 390 780 420 780 480V580H590C560 540 560 440 600 420Z"/>','']];
 const ROADS='<g stroke="#fff" fill="none" stroke-linecap="round"><g stroke-width="11"><path d="M-10 270C200 230 480 320 780 260"/><path d="M250-10C230 180 310 380 262 580"/><path d="M560 250C540 360 580 460 552 580"/><path d="M-10 376C180 400 460 350 780 390"/></g><g stroke-width="6"><path d="M120 200 100 390"/><path d="M250 150 420 130"/><path d="M640 268 660 390"/></g></g>',HOMES='<path d="M20 300h30v26H20zM62 304h26v22H62zM186 300h30v24h-30zM140 336h28v24h-28zM284 30h34v26h-34zM326 60h26v30h-26zM584 300h30v26h-30zM690 300h32v28h-32zM692 344h26v24h-26zM470 216h30v26h-30zM508 222h28v26h-28zM196 214h30v24h-30z" fill="#e2d8b8"/>',WOODS='<g fill="#8cba7a"><circle cx="30" cy="96" r="16"/><circle cx="58" cy="176" r="12"/><circle cx="212" cy="160" r="13"/><circle cx="528" cy="62" r="16"/><circle cx="660" cy="146" r="17"/></g>';
 const MINE={};let town1=0,PLACES=CITY[0][1],age=2,pl=0;
-const SHIRTPIN=(f,k,d)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="${SHIRT}" fill="${f}" stroke="${f==='#ffd65c'?'#fff':f}" stroke-width="6" stroke-linejoin="round"/><path transform="translate(40 50)" d="${d}" fill="none" stroke="${k}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FRUIT=['#ffd65c','#f5b0a3','#a8d5ec','#ffd65c','#f5b0a3'],KIDPIN=(f,on,d)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="56" cy="70" r="${on?48:45}" fill="${on?'#2e7d45':'#fff'}"/><path d="M56 34V20" stroke="#2e7d45" stroke-width="7" stroke-linecap="round"/><path d="M56 24Q34 26 28 6 52 4 56 24Z" fill="#8cba7a"/><path d="M56 24Q78 24 86 4 60 2 56 24Z" fill="#2e7d45"/><circle cx="56" cy="70" r="38" fill="${f}"/><circle cx="41" cy="66" r="5" fill="#293550"/><circle cx="69" cy="66" r="5" fill="#293550"/><path d="M46 78Q55 87 64 78" stroke="#293550" stroke-width="5" fill="none" stroke-linecap="round"/>${d?`<circle cx="95" cy="95" r="24" fill="${on?'#2e7d45':'#fff'}"/><path transform="translate(79 79) scale(.8)" d="${d}" fill="none" stroke="${on?'#fff':'#293550'}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`:''}</svg>`;
 function pickCity(i){town1=i;const[,p,w,g,x]=CITY[i];pressed($('cs'),i);PLACES=p;pl=p?p.findIndex(q=>age in q[3]):0;
  $('land2').innerHTML=`<g fill="#bfe0ae">${g}</g>${ROADS}${HOMES}<path d="${w}" stroke="#a3daf2" stroke-width="34" fill="none" stroke-linecap="round"/>${WOODS}${x}`;town(0,1)}
 const mk=()=>[town1,pl,age].join();
 function town(focus,drop){$('went').hidden=!PLACES;pressed($('ages'),AGES.indexOf(age));const b=$('bub'),W=$('pins').parentNode.clientWidth;$('pins').classList.toggle('drop',!!drop);
- if(!PLACES){$('pins').innerHTML=[[130,120],[590,120],[150,470],[640,480]].map(([x,y],i)=>`<span class="ghost" style="left:${x/7.6}%;top:${y/5.6}%">${SHIRTPIN('#faf8ef','#2e7d45','M12 13Q13 4 21 4 30 5 29 13 28 19 20 23V27M20 35v.01')}</span>`).join('');
+ if(!PLACES){$('pins').innerHTML=[[130,120],[590,120],[150,470],[640,480]].map(([x,y],i)=>`<span class="ghost" style="left:${x/7.6}%;top:${y/5.6}%">${KIDPIN(FRUIT[i],0,'M12 13Q13 4 21 4 30 5 29 13 28 19 20 23V27M20 35v.01')}</span>`).join('');
   b.textContent='あなたの街の声を、待っています';b.className='bub mid';b.style.left=b.style.top='50%';
   $('place').innerHTML=`<h3>次は、あなたの街。</h3><p style="margin-top:10px">「あそこ、うちの子でも楽しめるかな」と思う場所があれば、街の名前を教えてください。</p><a class="cta" href="#join">うちの街を伝える</a>`;return}
  if(!(age in PLACES[pl][3]))pl=PLACES.findIndex(p=>age in p[3]);
  const w=9+age*.45;
- $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(44px,${w}%,96px);animation-delay:${i*90}ms">${SHIRTPIN(on?'#2e7d45':'#ffd65c',on?'#fff':'#293550',d)}</button>`:`<span class="dot" style="${at}"></span>`}).join('');
+ $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(54px,${w}%,96px);animation-delay:${i*90}ms">${KIDPIN(FRUIT[i],on,d)}</button>`:`<span class="dot" style="${at}"></span>`}).join('');
  $('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>{pl=+b.dataset.i;town(1)});
  if(focus)$('pins').querySelector(`[data-i="${pl}"]`).focus({preventScroll:true});
  const[n,x,y,v]=PLACES[pl];b.textContent=`「${MINE[mk()]||v[age].split('|')[0]}」`;$('wl').textContent=`${n}に、${age}歳の子と`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';b.style.left='0';
