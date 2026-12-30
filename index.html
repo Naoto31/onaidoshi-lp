@@ -114,8 +114,6 @@ header.on{border-color:var(--line)}
 .keep label,.lab{display:block;font-weight:700;margin:16px 0 6px}
 .keep input{width:100%;height:54px;border:2px solid #cfd6c0;border-radius:16px;padding:0 16px;background:#fff}
 .keep .note{margin-top:20px}
-.differ{margin-top:20px;font-size:16px}.differ[hidden]{display:none}
-.differ b{display:block;margin-bottom:4px}.differ div{display:flex;justify-content:space-between;border-top:1px solid #e3d59c;padding:8px 0}
 #why h2{font-size:clamp(25px,3.1vw,38px)}
 .talk{background:var(--sky);border-radius:32px;padding:clamp(20px,3vw,34px)}
 .talk .chips button{padding:0 8px;background:#fff;flex:1}.talk .chips button[aria-pressed=true]{background:var(--green)}
@@ -140,10 +138,17 @@ header.on{border-color:var(--line)}
 .tips ul{display:grid;gap:14px}
 .tips li{border-radius:24px;padding:20px 26px;font-size:19px;font-weight:700;line-height:1.5;outline:2px dashed #fff;outline-offset:-8px}
 .tips .chips{margin-top:22px}
-.q{background:#fbf0cd;border-radius:32px;padding:clamp(22px,3vw,34px)}
-.q h3{font-size:22px;margin-bottom:14px}
-.q button{width:100%;min-height:54px;margin-top:10px;border:2px solid #fff;border-radius:18px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-weight:700;background:linear-gradient(90deg,var(--bar,#d4edf7) var(--p,0%),#fff 0)}
-.q button[aria-pressed=true]{--bar:#bfe0b4;border-color:var(--green)}
+.q{background:#fbf0cd;border-radius:32px;padding:clamp(20px,3vw,34px)}
+.q .chips button{background:#fff;flex:1;padding:0 8px}.q .chips button[aria-pressed=true]{background:var(--green)}
+.q .wk{color:var(--green);font-weight:700;font-size:15px;margin-top:20px}
+.q h3{font-size:clamp(21px,2.4vw,26px)}
+.q ul{display:grid;gap:10px;margin-top:14px}
+.q li{background:#fff;border-radius:20px;padding:12px 18px;font-weight:700;font-size:17px;line-height:1.6;word-break:auto-phrase}
+.q li span{display:block;color:var(--green);font-size:14px}
+.q li.my{outline:3px solid var(--green);outline-offset:-3px}
+.q form{margin-top:18px;font-weight:700}.q form div{display:flex;gap:8px;margin-top:4px}
+.q input{flex:1;min-width:0;height:52px;border:2px solid #dccf95;border-radius:16px;padding:0 14px;background:#fff;font-size:16px}
+.q form button{min-height:52px;padding:0 20px;border-radius:26px;background:var(--green);color:#fff;font-weight:700;white-space:nowrap}
 
 .vow{margin-top:clamp(76px,10vw,136px);background:var(--green);color:#fff}
 .vow .wrap{padding-block:clamp(56px,8vw,100px);align-items:flex-start}
@@ -248,8 +253,9 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </section>
 
 <section class="sec wrap split" id="ask">
-<div><h2>寝る時間は、<br>家の数だけある。</h2><p class="lead">同い年の子を育てる世界中の親に、週に一度、同じ質問が届きます。正解はありません。世界の答えを見て、ちょっと笑ったり、ほっとしたりするだけです。</p></div>
-<div class="q"><h3>お子さんは、何時に寝る？</h3><div id="opts"></div><div class="differ" id="differ" hidden><b>街で、こんなに違う</b><div><span>ミュンヘン</span><span>19時より前が多い</span></div><div><span>ブリスベン</span><span>19〜20時が多い</span></div><div><span>東京</span><span>21時より後が多い</span></div></div></div>
+<div><h2>週に一度、同い年の<br>親みんなに、一問。</h2><p class="lead">その歳ならではの質問が、週にひとつ届きます。ひとことで答えると、ほかの街の親の答えが読めます。</p><p class="lead">「うちもそれ！」と笑ったり、「明日やってみよう」と真似したり。会ったことがなくても、同い年の親がいるとわかります。</p></div>
+<div class="q"><div class="chips" id="qs"></div><p class="wk">今週の一問</p><h3 id="qt"></h3><ul id="qa" aria-live="polite"></ul>
+<form id="qf"><label for="qi">うちは？</label><div><input id="qi" maxlength="24" autocomplete="off"><button>答える</button></div><p class="note" style="margin-top:10px;font-weight:500">質問と答えは、架空の例です。書いた答えは、保存も送信もされません。</p></form></div>
 </section>
 
 <section class="sec wrap" id="event">
@@ -298,7 +304,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <h2>こんな構想を<br>しています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族といっしょに育てます。</p>
 <ol class="stem">
 <li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年がいなくても、1家族目から楽しめる3つです。</p>
-<div class="three"><div><a href="#view">世界の灯り</a><p>生まれ年と街を選ぶと、地図に灯りがつく</p></div><div><a href="#map">おさがりの地図</a><p>まずは遊び場から。イベントの声は、家族が増えた街から</p></div><div><a href="#ask">今週の一問</a><p>10秒で答えて、世界の答えを見る</p></div></div></li>
+<div class="three"><div><a href="#view">世界の灯り</a><p>生まれ年と街を選ぶと、地図に灯りがつく</p></div><div><a href="#map">おさがりの地図</a><p>まずは遊び場から。イベントの声は、家族が増えた街から</p></div><div><a href="#ask">今週の一問</a><p>ひとことで答えて、ほかの街の答えを読む</p></div></div></li>
 <li class="stage" style="--c:#f5b0a3"><h3>家族が増えたら</h3><p>画面の中から、公園へ。会いたい人だけが会えるようにします。</p>
 <div class="pair"><div style="background:#e6f3da"><svg viewBox="0 0 350 140" role="img" aria-label="3家族がそろい、あと1家族"><path d="M56 66C70 30 130 26 175 26S280 30 294 66M136 64C138 44 156 28 175 26 194 28 212 44 214 64" stroke="#2e7d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 27C158 28 147 19 146 5 161 4 173 12 174 27Z" fill="#8cba7a"/><path d="M176 26C177 11 189 4 204 5 203 19 192 27 176 26Z" fill="#2e7d45"/><ellipse cx="56" cy="96" rx="37" ry="33" fill="#ffd65c"/><ellipse cx="135" cy="96" rx="37" ry="33" fill="#f5b0a3"/><ellipse cx="214" cy="96" rx="37" ry="33" fill="#a9d6e8"/><ellipse cx="294" cy="96" rx="36" ry="32" fill="none" stroke="#2e7d45" stroke-width="3" stroke-dasharray="7 7"/><use href="#face" x="56" y="96"/><use href="#face" x="135" y="96"/><use href="#face" x="214" y="96"/></svg>
 <h4>おないどしの組</h4><p>同じ街に同い年がそろったら、3〜4家族の小さな組に。会うのは公園などの公共の場所だけで、2か月ごとに組が変わります。</p></div>
@@ -404,8 +410,14 @@ function tip(i){pressed($('kinds'),i);$('tips').innerHTML=TIPS[i].slice(1).map((
 chips($('kinds'),TIPS.map(t=>t[0]),tip);tip(0);
 
 /* 今週の一問 */
-const OPTS=[['19時より前',12],['19〜20時',46],['20〜21時',31],['21時より後',11]];
-chips($('opts'),OPTS.map(o=>`<span>${o[0]}</span><span></span>`),i=>{pressed($('opts'),i);$('differ').hidden=false;[...$('opts').children].forEach((b,k)=>{b.style.setProperty('--p',OPTS[k][1]+'%');b.lastChild.textContent=(k===i?'うち　':'')+OPTS[k][1]+'%'})});pressed($('opts'),-1);
+const ASK=[['1歳','はじめて言えたことばは？',[['バナナ。ママより先でした','ロンドン'],['「あった！」何でも見つけてくれます','大阪'],['ワンワン。ねこにも言います','ブリスベン']],'例：まんま'],
+ ['2歳','「これなら食べる！」は何？',[['納豆ごはん。3食でもいけます','東京'],['プレッツェル。塩をとるのは親の係','ミュンヘン'],['マンゴー。ごはんより先に探します','バンコク']],'例：うどんは必ず'],
+ ['3歳','最近の「なんで？」は何？',[['なんで、パパにはひげがあるの？','パリ'],['なんで、雪はしょっぱくないの？','札幌'],['なんで、あしたは今日じゃないの？','シンガポール']],'例：なんで、空は青いの？']];
+const reply=(t,c,my)=>{const l=document.createElement('li'),b=document.createElement('span');l.textContent=my?t:`「${t}」`;b.textContent=c;if(my)l.className='my';l.append(b);return l};
+let qn=1;
+function ask(i){qn=i;pressed($('qs'),i);const[,q,a,ph]=ASK[i];$('qt').textContent=q;$('qa').replaceChildren(...a.map(([t,c])=>reply(t,`${c}、${ASK[i][0]}の親`)));$('qi').value='';$('qi').placeholder=ph}
+chips($('qs'),ASK.map(a=>a[0]),ask);ask(1);
+$('qf').onsubmit=e=>{e.preventDefault();const t=$('qi').value.trim();if(!t)return $('qi').focus();$('qa').querySelector('.my')?.remove();$('qa').prepend(reply(`「${t}」`,`うち、${ASK[qn][0]}の親`,1));$('qi').value=''};
 
 /* 18歳まで */
 const LIFE={3:'園に行きたくない朝の話をする。',4:'「なんで？」に、世界中の親が困っている。',5:'自転車にいつ乗れたか、読み比べる。',6:'ランドセルの国と、リュックの国がある。',7:'はじめての宿題。国で、こんなに違う。',8:'2歳の時に残した場所で、今年の2歳が遊んでいる。',10:'「一人で行ける」が、少しずつ増えていく。',12:'親より、友だちの話が多くなる。',13:'部屋のドアが、閉まるようになる。',15:'それぞれの道が、分かれはじめる。',17:'小さかった頃の声を、親だけで読み返す。',18:'違う街で育った子たちが、同じ年に18歳になる。'};
