@@ -96,7 +96,7 @@ header.on{border-color:var(--line)}
 .told li:last-child{animation:lit .5s .45s backwards}
 .town{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);margin-top:26px;border-radius:32px;overflow:hidden;background:#fff}
 .tmap{position:relative;background:#f4efdc}
-.tmap>svg{width:100%;height:auto}
+.tmap>svg{position:absolute;inset:0;width:100%;height:100%}.tmap::before{content:'';display:block;padding-top:73.7%}
 .pin{position:absolute;padding:0;background:none;transform:translate(-50%,-50%);transition:width .35s ease}
 .pin path{transition:fill .2s}
 .drop .pin{animation:drop .55s cubic-bezier(.3,1.3,.6,1) backwards}
@@ -114,9 +114,13 @@ header.on{border-color:var(--line)}
 .tcard h3{font-size:22px}
 .tcard .big{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.55;margin:10px 0 4px}
 .tcard .from{color:var(--green);font-weight:700;font-size:15px}
-.ages{margin-top:22px;border-top:1px solid var(--line)}
-.ages li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
+.ages{margin-top:12px;border-top:1px solid var(--line)}
+.ages li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
 .ages li.on{color:var(--green);font-weight:700}
+.diff{font-weight:700;font-size:18px;line-height:1.6;margin-top:14px}
+.key{display:flex;gap:18px;font-size:14px;margin-top:4px}
+.ages small,.key small{font-size:14px;font-weight:500;color:var(--navy);display:block;position:relative;padding-left:16px;line-height:1.6}
+.ages small::before,.key small::before{content:'';position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--coral)}
 .ages li.none{color:#6b7280}
 .stay{max-width:900px;margin:34px auto 0;padding:26px clamp(20px,3vw,30px);border-radius:28px;background:#d4edf7}.stay h3{font-size:clamp(18px,2.4vw,24px);margin-bottom:6px}.stay a{font-weight:700;white-space:nowrap}
 #event{scroll-margin-top:24px}
@@ -297,9 +301,9 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <section class="sec wrap" id="map">
 <h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くにどんな遊び場があるかは、調べればわかります。でも「今のこの子でも楽しめるかな？」は、なかなかわかりません。そんな時に参考になるのが、同い年の子を連れて行った家族の声です。</p>
-<div class="ans"><div class="yhead"><h3>「行ってきました」の声が、地図に残る。</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div><p>街を選んで、地図の服を押すと、先に行った家族のひとことが読めます。同じ公園でも、1歳と5歳では遊び方が違うので、歳でも選べます。</p></div>
+<div class="ans"><div class="yhead"><h3>「行ってきました」の声が、地図に残る。</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div><p>街を選んで、地図の服を押すと、先に行った家族の声が読めます。子どもがどう楽しんだかも、おむつ替えやベビーカーのことも。知りたいのは、うちの子と同じ歳の話なので、歳でも選べます。</p></div>
 <div class="chips agepick" id="ages" style="margin-top:26px" role="group" aria-label="子どもの歳"></div>
-<div class="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true" id="land2"></svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
+<div class="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true" id="land2" preserveAspectRatio="none"></svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
 <div class="tcard" aria-live="polite" id="place"></div></div>
 <p class="note" style="margin-top:14px">場所は本物ですが、声は説明のために作った例です。地図も、大まかな絵です。</p>
 <div class="ans" id="event"><h3>週末のイベントも、歳に合わせて。</h3><p>お祭りや人形劇は、行ってみないとわからないことも多いです。「連れて行こうかな、でもまだ早いかな」。そんな時、先に行った家族のひとことがあると助かります。</p></div>
@@ -424,29 +428,29 @@ $('next').onclick=()=>pass((turn+1)%3);pass(0);
 const TREE='M20 38V22M20 24C8 24 6 14 12 10 14 2 26 2 28 10 34 14 32 24 20 24',PINE='M20 4 8 20H14L5 32H35L26 20H32ZM20 32V38',PAIL='M10 16H30L27 33H13ZM11 16Q20 2 29 16',WAVE='M5 14q5-7 10 0t10 0 10 0M5 27q5-7 10 0t10 0 10 0',BOOK='M20 12C14 8 9 8 6 10V30C10 28 16 28 20 32 24 28 30 28 34 30V10C31 8 26 8 20 12V32',PAW='M20 20C12 20 8 34 16 34 18 34 22 34 24 34 32 34 28 20 20 20M7 17v3M15 7v4M25 7v4M33 17v3',FISH='M5 20Q16 6 28 20 16 34 5 20M28 20 36 12V28ZM13 18v.01',TENT='M20 5 5 18V34H35V18ZM16 34Q16 24 20 22 24 24 24 34',BERRY='M20 12Q4 10 10 22 14 33 20 36 26 33 30 22 36 10 20 12M20 12V5M15 20v.01M24 20v.01M20 27v.01',TOY='M6 20H34V32H6ZM12 20V9H23L27 20M13 36v.01M27 36v.01';
 const AGES=[0,1,2,3,5,8],CITY=[
  ['ミュンヘン',[
-  ['ヘラブルン動物園',600,112,{1:'ゾウより、落ち葉に夢中',2:'ゾウの前で30分。半分だけ見た',3:'地図を持って、先頭を歩いた',5:'一周しても、まだ帰らない'},PAW],
-  ['Märchenbazar（冬の市）',150,122,{0:'抱っこひもから、灯りをじっと見た',2:'灯りを見るたび「きれい！」',5:'自分で注文して、とても得意げ',8:'おこづかいで、おみやげを選んだ'},TENT],
-  ['英国庭園',430,300,{0:'木かげで、2時間お昼寝',1:'カモを追って、歩く練習',2:'カモを追いかけて、ずっと走った',8:'自転車で、端から端まで'},TREE],
-  ['国際青少年図書館',120,482,{2:'同じ絵本を、5回読んだ',3:'絵本を抱えて、離さない',5:'読めない文字も、絵で楽しんだ',8:'一人で選んで、戻ってこない'},BOOK],
-  ['いちご畑',610,486,{1:'赤い実を、ぎゅっとにぎった',2:'かごより、口に入る数が多い',3:'「赤いのだけ」と、選んで摘めた'},BERRY]],
+  ['ヘラブルン動物園',600,112,{0:'ベビーカーで、ずっとごきげん|おむつ替えの部屋があって助かった',1:'ゾウより、落ち葉に夢中|道が平らで、ベビーカーが楽',2:'ゾウの前で30分。半分だけ見た|歩き疲れて、手押し車を借りた',3:'地図を持って、先頭を歩いた|お昼寝なしの日は、午前だけで十分',5:'一周しても、まだ帰らない|お弁当を持って、一日いられる'},PAW],
+  ['Märchenbazar（冬の市）',150,122,{0:'抱っこひもから、灯りをじっと見た|人が多い夕方は、抱っこひもが楽',2:'灯りを見るたび「きれい！」|早い時間に行って、正解だった',5:'自分で注文して、とても得意げ|手ぶくろは、予備も持っていく',8:'おこづかいで、おみやげを選んだ|待ち合わせ場所を、先に決めた'},TENT],
+  ['英国庭園',430,300,{0:'木かげで、2時間お昼寝|ベビーカーを押して、のんびり散歩',1:'カモを追って、歩く練習|水辺が近いので、手はつないだまま',2:'カモを追いかけて、ずっと走った|着がえを1組、入れておくと安心',8:'自転車で、端から端まで|親は、ついて行くのに必死'},TREE],
+  ['国際青少年図書館',120,482,{2:'同じ絵本を、5回読んだ|声が出そうな時は、外でひと休み',3:'絵本を抱えて、離さない|日本語の絵本を、いっしょに探した',5:'読めない文字も、絵で楽しんだ|開いている時間は、先に確かめる',8:'一人で選んで、戻ってこない|親も、ゆっくり本を読めた'},BOOK],
+  ['いちご畑のカフェ（Hofreiter）',610,486,{1:'いちごを両手に、離さない|開いている時期を、先に確かめる',2:'ケーキのいちごだけ、先に食べた|外の席だから、にぎやかでも気楽',3:'遊具とケーキを、行ったり来たり|遊んでいる間に、親もひと息'},BERRY]],
   'M330-20C250 90 400 170 310 290 240 390 340 460 300 580',
   '<path d="M390 190C500 170 560 250 540 340 520 420 400 400 380 330 360 260 340 200 390 190Z"/><path d="M-20 40C80 10 240 40 240 130 240 210 60 220-20 200Z"/><path d="M540 420C640 390 780 410 780 480V580H520C500 520 480 440 540 420Z"/>',
   '<g transform="translate(176 312)"><path d="M0 100V26H26V100ZM40 100V26H66V100Z" fill="#d9776a"/><path d="M22 54H44V100H22Z" fill="#e89a8c"/><path d="M-3 28Q-2 4 13 0 28 4 29 28ZM37 28Q38 4 53 0 68 4 69 28Z" fill="#8cba7a"/><path d="M13 0V-12M53 0V-12" stroke="#ffd65c" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><path d="M9 42h8v12H9zM49 42h8v12h-8z"/></g></g>'],
  ['東京',[
-  ['上野動物園',590,108,{1:'動物より、ハトが気になる',2:'ゾウまで見て、お昼寝の時間',3:'キリンと、背くらべをした',8:'地図なしで、案内してくれた'},PAW],
-  ['代々木公園',140,128,{0:'シートの上で、寝返りした日',1:'芝生で、はだしデビュー',2:'広い芝生を、端まで走った',5:'自転車の練習を、がんばった'},TREE],
-  ['東京おもちゃ美術館',330,300,{0:'木のおもちゃを、ずっとにぎった',1:'積んではくずして、大笑い',2:'1時間、一度も泣かなかった',3:'「あと1回」が、10回続いた'},TOY],
-  ['お台場海浜公園',180,484,{2:'貝がらを、ポケットいっぱい',3:'波とおにごっこ',5:'砂で、大きなお城を作った'},PAIL],
-  ['葛西臨海水族園',610,470,{0:'青い水を、じっと見ていた',2:'マグロの前で、動かなくなった',3:'マグロと同じ向きに走った',5:'ペンギンの歩き方が、上手になった'},FISH]],
+  ['上野動物園',590,108,{0:'ベビーカーから、鳥を目で追った|授乳室とおむつ替えの場所がある',1:'動物より、ハトが気になる|ベビーカーは、園でも借りられる',2:'ゾウまで見て、お昼寝の時間|見たい動物を、2つに決めて行った',3:'キリンと、背くらべをした|トイレの場所を、先に見ておく',8:'地図なしで、案内してくれた|親のほうが、先に疲れた'},PAW],
+  ['代々木公園',140,128,{0:'シートの上で、寝返りした日|大きめのシートがあると楽',1:'芝生で、はだしデビュー|くつ下の替えを、持って行く',2:'広い芝生を、端まで走った|ボール1つで、午前中がもった',5:'自転車の練習を、がんばった|ひざの替えズボンが、役に立った'},TREE],
+  ['東京おもちゃ美術館',330,300,{0:'木のおもちゃを、ずっとにぎった|抱っこひもで行くと、両手があく',1:'積んではくずして、大笑い|お昼寝のあとに行くのがいい',2:'1時間、一度も泣かなかった|帰る時は、早めに予告しておく',3:'「あと1回」が、10回続いた|お昼ごはんを、先にすませた'},TOY],
+  ['お台場海浜公園',180,484,{2:'貝がらを、ポケットいっぱい|砂を落とすタオルが、必要だった',3:'波とおにごっこ|着がえは、上下とも持って行く',5:'砂で、大きなお城を作った|バケツは、大きいほうがいい'},PAIL],
+  ['葛西臨海水族園',610,470,{0:'青い水を、じっと見ていた|大半のトイレで、おむつ替えできる',2:'マグロの前で、動かなくなった|すいていれば、ベビーカーで回れる',3:'マグロと同じ向きに走った|暗い所は、手をつないで歩いた',5:'ペンギンの歩き方が、上手になった|外の公園とあわせて、一日コース'},FISH]],
   'M500-20C440 80 520 170 470 260 440 320 480 370 470 430',
   '<path d="M-20 60C60 20 230 40 230 130 230 220 60 220-20 200Z"/><path d="M520 30C600 10 700 40 700 120 700 190 580 200 540 150 510 110 480 40 520 30Z"/>',
   '<path d="M-20 580V430C90 380 180 410 260 430 360 450 420 390 520 410 620 430 690 390 780 400V580Z" fill="#a3daf2"/><g fill="#f4efdc"><path d="M90 450Q180 425 270 455 290 520 190 530 90 530 90 450Z"/><path d="M520 440Q620 410 700 440 730 510 620 520 510 510 520 440Z"/></g><g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M340 490q9-9 18 0t18 0 18 0M400 535q9-9 18 0t18 0 18 0M20 520q9-9 18 0t18 0"/></g><g transform="translate(610 230)" fill="none" stroke="#d9776a" stroke-linecap="round" stroke-linejoin="round"><path d="M0 120Q24 80 30 0 36 80 60 120" stroke-width="8"/><path d="M12 92H48M21 58H39" stroke-width="7"/><path d="M30 0V-22" stroke-width="5"/></g>'],
  ['ブリスベン',[
-  ['ローマ・ストリート・パークランド',560,112,{1:'花のにおいを、全部かいだ',2:'トカゲを見つけて、しゃがんだ',3:'橋をわたっては、また戻る',5:'かくれんぼが、終わらない'},TREE],
-  ['マウント・クーサ植物園',150,120,{0:'葉っぱの影を、ずっと見ていた',2:'大きな葉っぱを、かさにした',8:'植物の名前を、メモしていた'},PINE],
-  ['サウスバンク',350,300,{1:'足だけ入って、大喜び',2:'水をくんでは、流して1時間',3:'着がえは、2組いる',5:'となりの子と、もう友だち'},WAVE],
-  ['ローンパイン・コアラ・サンクチュアリ',140,480,{0:'コアラと同じ時間に、お昼寝',2:'コアラは5分、カンガルーは30分',3:'コアラに、小声でおやすみ',8:'帰りの車で、コアラの絵をかいた'},PAW],
-  ['ニューファーム・パーク',610,478,{0:'日かげが気持ちよくて、長居した',1:'芝生を、どこまでも歩いた',2:'木の根っこで、電車ごっこ',5:'木登りに、はじめて成功'},PAIL]],
+  ['ローマ・ストリート・パークランド',560,112,{1:'花のにおいを、全部かいだ|ベビーカーで、ゆっくり回った',2:'トカゲを見つけて、しゃがんだ|虫よけを、塗っておくと安心',3:'橋をわたっては、また戻る|飲みものは、多めに持って行く',5:'かくれんぼが、終わらない|ひと休みの、おやつが決め手'},TREE],
+  ['マウント・クーサ植物園',150,120,{0:'葉っぱの影を、ずっと見ていた|朝の涼しいうちが、気持ちいい',2:'大きな葉っぱを、かさにした|歩きやすいくつが、一番',8:'植物の名前を、メモしていた|スケッチ帳を、持って行くといい'},PINE],
+  ['サウスバンク',350,300,{0:'風にあたって、すやすや|親子の部屋に、おむつ替えの台がある',1:'足だけ入って、大喜び|水あそび用のおむつを、はかせた',2:'水をくんでは、流して1時間|日焼け止めは、家で塗っておく',3:'着がえは、2組いる|目を離さず、となりにいるのが基本',5:'となりの子と、もう友だち|帰りの着がえまで、考えておく'},WAVE],
+  ['ローンパイン・コアラ・サンクチュアリ',140,480,{0:'コアラと同じ時間に、お昼寝|授乳できる部屋があって、助かった',2:'コアラは5分、カンガルーは30分|ベビーカーがあると、帰りが楽',3:'コアラに、小声でおやすみ|帽子は、ひも付きがいい',8:'帰りの車で、コアラの絵をかいた|朝一番に行くと、ゆっくり見られた'},PAW],
+  ['ニューファーム・パーク',610,478,{0:'日かげが気持ちよくて、長居した|シートとおやつで、半日いられる',1:'芝生を、どこまでも歩いた|お昼寝は、帰りの車でぐっすり',2:'木の根っこで、電車ごっこ|着がえを、持って行ってよかった',5:'木登りに、はじめて成功|のぼる前に、下で見守る場所を決めた'},PAIL]],
   'M-20 330C110 270 180 380 250 330 330 270 250 190 350 180 470 170 420 350 500 370 590 390 560 270 660 260 720 254 740 290 790 280',
   '<path d="M-20 30C80 0 260 40 250 130 240 220 60 210-20 210Z"/><path d="M470 40C560 10 690 40 690 110 690 180 540 190 490 150 450 110 420 60 470 40Z"/><path d="M-20 410C80 380 250 400 260 480 260 560 100 580-20 580Z"/><path d="M500 440C600 410 780 420 780 500V580H490C470 520 460 450 500 440Z"/>',
   '<g transform="translate(396 480)"><path d="M-6 0-26 58M6 0 26 58" stroke="#b98a68" stroke-width="7" stroke-linecap="round"/><circle r="42" fill="#faf8ef" stroke="#f5b0a3" stroke-width="8"/><path d="M-42 0H42M0-42V42M-30-30 30 30M30-30-30 30" stroke="#f5b0a3" stroke-width="4"/><g fill="#ffd65c"><circle cx="42" r="8"/><circle cx="-42" r="8"/><circle cy="42" r="8"/><circle cy="-42" r="8"/></g></g><g transform="translate(700 340)"><path d="M0 70Q-8 30 6 0" stroke="#b98a68" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M6 0Q-20-22-40 2M6 0Q30-24 48 2M6 0Q-10-36-28-32M6 0Q20-36 38-30" stroke="#8cba7a" stroke-width="10" fill="none" stroke-linecap="round"/></g>'],
@@ -465,10 +469,10 @@ function town(focus,drop){pressed($('ages'),AGES.indexOf(age));const b=$('bub'),
  $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(44px,${w}%,96px);animation-delay:${i*90}ms">${SHIRTPIN(on?'#2e7d45':'#ffd65c',on?'#fff':'#293550',d)}</button>`:`<span class="dot" style="${at}"></span>`}).join('');
  $('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>{pl=+b.dataset.i;town(1)});
  if(focus)$('pins').querySelector(`[data-i="${pl}"]`).focus({preventScroll:true});
- const[n,x,y,v]=PLACES[pl];b.textContent=`「${v[age]}」`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';b.style.left='0';
+ const[n,x,y,v]=PLACES[pl];b.textContent=`「${v[age].split('|')[0]}」`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';b.style.left='0';
  const c=x/760*W,h=b.offsetWidth/2,l=Math.max(h+10,Math.min(W-h-10,c));b.style.left=l+'px';b.style.setProperty('--tip',c-l+'px');b.style.setProperty('--gap',$('pins').querySelector(`[data-i="${pl}"]`).offsetWidth/2+10+'px');
  const miss=AGES.filter(a=>!(a in v)&&a>age)[0];
- $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声（例）</p><ul class="ages">${AGES.filter(a=>a in v||a===miss).map(a=>a===miss?`<li class="none"><span>${a}歳</span><span>まだ声がありません</span></li>`:`<li class="${a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}</ul>`}
+ $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声（例）</p><p class="diff">同じ場所でも、歳で楽しみ方が変わる。</p><p class="key"><small>は、親の気づき</small></p><ul class="ages">${AGES.filter(a=>a in v||a===miss).map(a=>a===miss?`<li class="none"><span>${a}歳</span><span>まだ声がありません</span></li>`:`<li class="${a===age?'on':''}"><span>${a}歳</span><span>${v[a].split('|')[0]}<small>${v[a].split('|')[1]}</small></span></li>`).join('')}</ul>`}
 chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town(0,1)});chips($('cs'),CITY.map(c=>c[0]),pickCity);pickCity(0);
 addEventListener('resize',()=>town());document.fonts?.ready.then(()=>town());
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();town(0,1)}},{threshold:.35}).observe($('pins').parentNode);
