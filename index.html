@@ -124,8 +124,8 @@ header.on{border-color:var(--line)}
 .steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--soft);font-weight:700;text-align:center;line-height:36px}
 .steps li.now{background:#fde7a4}.steps li.now::before{background:var(--green);color:#fff}
 .steps h3{font-size:19px}.steps p{font-size:16px;line-height:1.7}
-.split>.phone{flex:0 1 372px;margin:0 auto;border:10px solid var(--navy);border-radius:48px;overflow:hidden;background:var(--cream);height:650px;display:flex;flex-direction:column}
-.scr{flex:1;overflow:auto;padding:26px 20px 16px;display:flex;flex-direction:column;line-height:1.6}
+.split>.phone{flex:0 1 372px;margin:0 auto;border:10px solid var(--navy);border-radius:48px;overflow:hidden;background:var(--cream);height:720px;display:flex;flex-direction:column}
+.scr{flex:1;overflow:auto;padding:22px 18px 16px;display:flex;flex-direction:column;line-height:1.6}
 .scr h3{font-size:23px;margin-bottom:14px}.scr h4{margin:14px 0 6px;font-size:16px}
 .scr .pickone{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border-radius:24px;padding:18px;margin-bottom:12px;font-size:15px;line-height:1.6}
 .scr .pickone b{display:block;font-size:19px}.scr .pickone svg{width:56px;height:56px}
@@ -427,7 +427,7 @@ function find(){pressed($('ages'),AGES.indexOf(age));pressed($('tabs'),tab);$('h
 chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];find()});chips($('tabs'),['イベント','場所','くらし'],i=>{tab=i;find()});find();
 
 /* のこす: ＋から3ステップ */
-const KIND=[{t:'行ってきた',d:'イベント、公園、図書館など',q:'どこへ行った？',names:[['光の森まつり',0],['森の遊び場',1],['市の図書館',1]],fits:['ちょうどよかった','まだ早かった','もう物足りない'],ph:'例：30分で一周できた'},{t:'やってみた',d:'歯みがき、着がえ、寝る前など',q:'何の工夫？',names:[['歯みがき',2],['着がえ',2],['ごはん',2],['寝る前',2]],fits:['楽になった','時々うまくいく','うちは合わなかった'],ph:'例：先にぬいぐるみをみがく'}];
+const KIND=[{t:'行ってきた',d:'イベント、公園、図書館など',q:'どこへ行った？',names:[['光の森まつり',0],['森の遊び場',1],['市の図書館',1]],fits:['ちょうどよかった','まだ早かった','もう物足りない'],ph:'例：30分で一周できた'},{t:'やってみた',d:'歯みがき、着がえ、寝る前など',q:'何の工夫？',names:[['歯みがき',2],['着がえ',2],['ごはん',2],['寝る前',2]],fits:['楽になった','まあまあ','合わなかった'],ph:'例：先にぬいぐるみをみがく'}];
 const ICON=['<path d="M28 50C16 36 12 30 12 22a16 16 0 0 1 32 0c0 8-4 14-16 28Z" fill="#f5b0a3"/><circle cx="28" cy="22" r="6" fill="#fff"/>','<path d="M28 6a16 16 0 0 1 9 29v7H19v-7A16 16 0 0 1 28 6Z" fill="#ffd65c"/><path d="M20 47h16M23 52h10" stroke="#293550" stroke-width="3" stroke-linecap="round"/>'];
 let st=0,kd=0,nm=0,ft=0,wd='';
 const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return[...d.childNodes]};
