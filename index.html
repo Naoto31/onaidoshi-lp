@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>おないどし｜同い年の子と、世界でいっしょに育つ</title>
-<meta name="description" content="同い年の子と、世界でいっしょに育つ。海外で子育てをする家族も、日本で子育てをする家族も。子どもの「同い年」をきっかけに、日本語でつながるアプリを作っています。行ってよかった公園のことも、子育ての悩みも、今日笑ったことも、ここで分かち合えます。">
+<meta name="description" content="同い年の子と、世界でいっしょに育つ。海外で子育てをする家族も、日本で子育てをする家族も。子どもの「同い年」をきっかけに、日本語でつながるアプリを作っています。子どもと出かけた場所のことも、子育ての悩みも、今日笑ったことも、ここで分かち合えます。">
 <meta property="og:title" content="おないどし">
 <meta property="og:description" content="同い年の子と、世界でいっしょに育つ。">
 <meta property="og:image" content="https://naoto31.github.io/onaidoshi-lp/og.png">
@@ -126,6 +126,7 @@ header.on{border-color:var(--line)}
 .went p{font-size:14px;line-height:1.7}
 @media(max-width:820px){.went div{flex-direction:column}.went input{flex:none;font-size:16px}}
 .ages .mine{display:block;font-weight:700;color:var(--navy);background:#fde7a4;border-radius:12px;padding:3px 12px;margin:2px 0 4px -12px}
+@media(max-width:820px){.ans:has(#cs){display:flex;flex-direction:column}.ans:has(#cs) .yhead{display:contents}#cs{order:3;margin-top:18px}}
 .diff{font-weight:700;font-size:18px;line-height:1.6;margin-top:14px}
 .key{display:flex;gap:18px;font-size:14px;margin-top:4px}
 .ages small,.key small{font-size:14px;font-weight:500;color:var(--navy);display:block;position:relative;padding-left:16px;line-height:1.6}
@@ -287,7 +288,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <main>
 <section class="wrap hero">
 <div><h1>同い年の子と、<br>世界でいっしょに育つ。</h1>
-<p>海外で子育てをする家族も、日本で子育てをする家族も。子どもの「同い年」をきっかけに、日本語でつながるアプリを作っています。行ってよかった公園のことも、子育ての悩みも、今日笑ったことも、ここで分かち合えます。</p>
+<p>海外で子育てをする家族も、日本で子育てをする家族も。子どもの「同い年」をきっかけに、日本語でつながるアプリを作っています。子どもと出かけた場所のことも、子育ての悩みも、<span style="white-space:nowrap">今日笑った</span>ことも、ここで分かち合えます。</p>
 <a class="cta" href="#join">うちの街を伝える</a></div>
 <svg viewBox="8 0 104 90" aria-hidden="true"><use href="#logo" x="8" width="104" height="90"/></svg>
 </section>
@@ -334,7 +335,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <section class="sec" id="pass">
 <div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">残した経験は、その時だけのものではありません。サイズが合わなくなった服をゆずるように、2歳の時の経験は、これから2歳になる子の家族へ。そこにまた新しい経験が、ワッペンのように重なっていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
-<div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>暮らす場所が変わっても、経験は街に残ります。</h3><p>その街に長く暮らす家族もいれば、数年で別の街へ引っ越す家族もいます。そして毎年、小さな子どもを連れた新しい家族がやってきます。先に子育てをした家族の経験が残っていれば、引っ越してきた最初の週末から、行ってみたい場所が見つかるかもしれません。<a href="story.html">この話をもう少し読む</a></p></div></div>
+<div class="told"><div aria-live="polite"><h3>ヘラブルン動物園、2歳のおさがり（例）</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>暮らす場所が変わっても、経験は街に残ります。</h3><p>その街に長く暮らす家族もいれば、数年で別の街へ引っ越す家族もいます。そして毎年、小さな子どもを連れた新しい家族がやってきます。先に子育てをした家族の経験が残っていれば、引っ越してきた最初の週末から、行ってみたい場所が見つかるかもしれません。<a href="story.html">この話をもう少し読む</a></p></div></div>
 </section>
 
 
@@ -352,13 +353,13 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </div>
 </section>
 
-<section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>住んでいる場所は、出したい範囲だけで大丈夫です</li><li>広告を、親の声のように見せて載せません</li></ul></div></section>
+<section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>住んでいる場所は、出したい範囲だけで大丈夫です</li><li>うまくいかなかった日の話も、大歓迎です</li></ul></div></section>
 
 <section class="sec wrap" id="plan">
 <h2>こんな未来を<br>考えています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族の声を聞きながら、形を変えていきます。</p>
 <ol class="stem">
 <li class="stage" style="--c:#ffd65c"><h3>最初にできること</h3><p>近所に同い年の子がいなくても楽しめるように。ここまでに紹介したものは、最初から入れたいと思っています。</p>
-<ul class="first"><li><a href="#view">世界の灯り</a>同い年の子が、どの街にいるかがわかる</li><li><a href="#map">うちの街の声</a>公園やイベントに行った感想を、歳ごとに残して分かち合う</li><li><a href="#life">「うちだけ？」</a>困った時に、同じ歳の子がいる人の工夫が読める</li><li><a href="#ask">週に一度の一問</a>ひとことで答えて、ほかの街の答えを読む</li></ul></li>
+<ul class="first"><li><a href="#view">世界の灯り</a>同い年の子が、どの街にいるかがわかる</li><li><a href="#map">「行ってきました」の地図</a>出かけた感想を、子どもの歳といっしょに残して、歳で探せる</li><li><a href="#life">「うちだけ？」</a>困った時に、同じ歳の子がいる人の工夫が読める</li><li><a href="#ask">週に一度の一問</a>ひとことで答えて、ほかの街の答えを読む</li></ul></li>
 <li class="stage" style="--c:#f5b0a3"><h3>参加する家族が増えたら <span class="tag">アイデア</span></h3><p>画面の中だけでなく、いっしょに出かけるきっかけも作れたらと思っています。やり方は、これから考えていきます。</p>
 <div class="pair"><div style="background:#e6f3da"><svg viewBox="0 0 350 140" role="img" aria-label="3家族がそろい、あと1家族"><path d="M56 66C70 30 130 26 175 26S280 30 294 66M136 64C138 44 156 28 175 26 194 28 212 44 214 64" stroke="#2e7d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 27C158 28 147 19 146 5 161 4 173 12 174 27Z" fill="#8cba7a"/><path d="M176 26C177 11 189 4 204 5 203 19 192 27 176 26Z" fill="#2e7d45"/><ellipse cx="56" cy="96" rx="37" ry="33" fill="#ffd65c"/><ellipse cx="135" cy="96" rx="37" ry="33" fill="#f5b0a3"/><ellipse cx="214" cy="96" rx="37" ry="33" fill="#a9d6e8"/><ellipse cx="294" cy="96" rx="36" ry="32" fill="none" stroke="#2e7d45" stroke-width="3" stroke-dasharray="7 7"/><use href="#face" x="56" y="96"/><use href="#face" x="135" y="96"/><use href="#face" x="214" y="96"/></svg>
 <h4>おないどしの組</h4><p>近くに同い年の子がいる家族がそろったら、チャットができて、投票で日にちと行き先を決める。公園でも、トランポリンパークでも、クリスマスマーケットでも。気軽に遊びに行けるきっかけになればうれしいです。</p></div>
@@ -420,9 +421,8 @@ function event(i){const a=i+1;pressed($('eages'),i);$('events').innerHTML=EVENTS
 chips($('eages'),[1,2,3,4,5].map(a=>a+'歳'),event);event(1);
 
 /* おさがりのリレー: 同じ1枚の服が、次の子へ渡る */
-const FOREST={1:'芝生が広く、歩く練習に良い',2:'柵があって、走り回っても安心',3:'すべり台に、一人で登れた',5:'木登りに夢中で、帰らない'};
 const PATCH=(x,y,z,d)=>`<g transform="translate(${x} ${y}) scale(${z})"><circle r="25" fill="#fff"/><circle r="20" fill="none" stroke="#2e7d45" stroke-width="2.500" stroke-dasharray="5 4"/><path transform="scale(.6) translate(-20 -20)" d="${d}" fill="none" stroke="#293550" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-const RUN=[[2027,'2024年組が残す','柵があって、走り回っても安心','#f5b0a3','#d4edf7',120,1,'M8 6V34M20 6V34M32 6V34M3 14H37M3 27H37'],[2028,'2025年組が遊ぶ','朝は、木かげが多くてすずしい','#a9d6e8','#fad5cd',360,.86,'M20 38V22M20 24C8 24 6 14 12 10 14 2 26 2 28 10 34 14 32 24 20 24'],[2029,'2026年組も足す','小さな橋が、新しくできた','#b9d7a8','#fbf0cd',600,.72,'M2 28Q20 6 38 28M2 34H38M12 20V34M28 20V34']];
+const RUN=[[2026,'2024年組が残す','ゾウの前で30分。半分だけ見た','#f5b0a3','#d4edf7',120,1,'M20 20C12 20 8 34 16 34 18 34 22 34 24 34 32 34 28 20 20 20M7 17v3M15 7v4M25 7v4M33 17v3'],[2027,'2025年組が遊ぶ','うちは、見る動物を先に3つ選んだ','#a9d6e8','#fad5cd',360,.86,'M8 20 16 29 33 10'],[2028,'2026年組も足す','手押し車を借りたら、全部回れた','#b9d7a8','#fbf0cd',600,.72,'M4 10H10L15 27H32L36 13H11M17 34v.01M30 34v.01']];
 $('kids').innerHTML=RUN.map(([,,,c,t,x,z])=>`<g transform="translate(${x} 254) scale(${z})"><path d="M-14-42V-4M14-42V-4" stroke="${c}" stroke-width="15" stroke-linecap="round"/><circle cx="-47" cy="-99" r="10" fill="${c}"/><circle cx="47" cy="-99" r="10" fill="${c}"/><path transform="translate(-60 -150)" d="${SHIRT}" fill="${t}" stroke="${t}" stroke-width="5" stroke-linejoin="round"/><use href="#sprout" transform="translate(-48 -243) scale(.8)"/><ellipse cy="-172" rx="45" ry="39" fill="${c}"/><use href="#face" transform="translate(0 -172) scale(1.3)"/></g>`).join('')+`<g id="worn"><path transform="translate(-60 -150)" d="${SHIRT}" fill="#ffd65c" stroke="#ffd65c" stroke-width="6" stroke-linejoin="round"/><g id="patches"></g></g>`;
 chips($('relay'),RUN.map(k=>`<b>${k[0]}年</b>${k[1]}`),pass);
 let turn=0;
@@ -482,7 +482,7 @@ function town(focus,drop){$('went').hidden=!PLACES;pressed($('ages'),AGES.indexO
  const[n,x,y,v]=PLACES[pl];b.textContent=`「${MINE[mk()]||v[age].split('|')[0]}」`;$('wl').textContent=`${n}に、${age}歳の子と`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';b.style.left='0';
  const c=x/760*W,h=b.offsetWidth/2,l=Math.max(h+10,Math.min(W-h-10,c));b.style.left=l+'px';b.style.setProperty('--tip',c-l+'px');b.style.setProperty('--gap',$('pins').querySelector(`[data-i="${pl}"]`).offsetWidth/2+10+'px');
  const miss=AGES.filter(a=>!(a in v)&&a>age)[0];
- $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声（例）</p><p class="diff">同じ場所でも、歳で楽しみ方が変わる。</p><p class="key"><small>は、親の気づき</small></p><ul class="ages">${AGES.filter(a=>a in v||a===miss).map(a=>a===miss?`<li class="none"><span>${a}歳</span><span>まだ声がありません</span></li>`:`<li class="${a===age?'on':''}"><span>${a}歳</span><span>${v[a].split('|')[0]}<small>${v[a].split('|')[1]}</small></span></li>`).join('')}</ul>`;
+ $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声（例）</p><p class="diff">同じ場所でも、歳で楽しみ方が変わる。</p><p class="key"><small>親の気づき</small></p><ul class="ages">${AGES.filter(a=>a in v||a===miss).map(a=>a===miss?`<li class="none"><span>${a}歳</span><span>まだ声がありません</span></li>`:`<li class="${a===age?'on':''}"><span>${a}歳</span><span>${v[a].split('|')[0]}<small>${v[a].split('|')[1]}</small></span></li>`).join('')}</ul>`;
  if(MINE[mk()]){const m=document.createElement('span');m.className='mine';m.textContent=MINE[mk()];$('place').querySelector('.ages .on span:last-child').prepend(m)}}
 const HINT=$('wm').textContent;
 $('went').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim();if(!t)return $('wt').focus();MINE[mk()]=t;$('wt').value='';town(0,1);$('wm').textContent=`地図に残りました。次に${age}歳の子と行く家族が、これを読めます。（この見本では、保存も送信もされません）`};
@@ -529,7 +529,7 @@ addEventListener('scroll',where,{passive:true});where();
 
 /* 参加 */
 $('jy').innerHTML=Array.from({length:13},(_,i)=>2027-i).map(y=>`<option${y===2024?' selected':''}>${y}年</option>`).join('');
-function post(){const c=$('jc').value.trim(),t=`${$('jy').value}うまれの子がいます。${c?c+'に住んでいます。':''}\n同い年の子、近くにいますか？ #おないどし`;$('post').textContent=t;$('go').href='https://www.threads.com/intent/post?text='+encodeURIComponent(t+'\nhttps://naoto31.github.io/onaidoshi-lp/')}
+function post(){const c=$('jc').value.trim(),t=`${$('jy').value}うまれの子がいます。${c?c+'に住んでいます。':''}\n同い年の子、近くにいますか？ #おないどし`;$('post').textContent=t.replace('#','#\u2060');$('go').href='https://www.threads.com/intent/post?text='+encodeURIComponent(t+'\nhttps://naoto31.github.io/onaidoshi-lp/')}
 $('jy').onchange=$('jc').oninput=post;post();
 </script>
 </body>
