@@ -283,7 +283,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <header id="top"><div class="wrap bar"><a class="home" href="#top"><svg width="46" height="40" aria-hidden="true"><use href="#logo"/></svg><b>おないどし</b></a><span class="tag">開発中</span>
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>メニュー</button>
-<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#pass">おさがり</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="only" href="story.html">作っている人の思い</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
+<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="only" href="story.html">作っている人の思い</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
 
 <main>
 <section class="wrap hero">
@@ -314,7 +314,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec wrap" id="map">
-<h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くにどんな遊び場があるかは、調べればわかります。でも「今のこの子でも楽しめるかな？」は、なかなかわかりません。そんな時に参考になるのが、同い年の子を連れて行った家族の声です。</p>
+<h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くにどんな遊び場があるかは、調べればわかります。でも「今のうちの子でも、楽しめるかな？」は、なかなかわかりません。そんな時に参考になるのが、同い年の子を連れて行った家族の声です。</p>
 <div class="ans"><div class="yhead"><h3>「行ってきました」の声が、地図に残る。</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div><p>使い方は、いつもの地図と同じです。行った場所を開いて、「行ってきました」とひとこと残すだけ。違うのは、その時の子どもの歳がいっしょに残ること。集まるほど、うちの子と同じ歳の声で探せる地図になっていきます。</p></div>
 <div class="chips agepick" id="ages" style="margin-top:26px" role="group" aria-label="子どもの歳"></div>
 <div class="town" id="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true" id="land2" preserveAspectRatio="none"></svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
@@ -333,9 +333,9 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec" id="pass">
-<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">残した経験は、その時だけのものではありません。サイズが合わなくなった服をゆずるように、2歳の時の経験は、これから2歳になる子の家族へ。そこにまた新しい経験が、ワッペンのように重なっていきます。</p>
+<div class="wrap"><h2>残したひとことは、<br>次の子へのおさがり。</h2><p class="lead">地図の印が服の形なのは、このためです。サイズが合わなくなった服をゆずるように、2歳の時の「行ってきました」は、来年2歳になる子の家族へ。遊び場でもイベントでも、行った家族が増えるたびに、ひとことがワッペンのように重なっていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
-<div class="told"><div aria-live="polite"><h3>ヘラブルン動物園、2歳のおさがり（例）</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>暮らす場所が変わっても、経験は街に残ります。</h3><p>その街に長く暮らす家族もいれば、数年で別の街へ引っ越す家族もいます。そして毎年、小さな子どもを連れた新しい家族がやってきます。先に子育てをした家族の経験が残っていれば、引っ越してきた最初の週末から、行ってみたい場所が見つかるかもしれません。<a href="story.html">この話をもう少し読む</a></p></div></div>
+<div class="told"><div aria-live="polite"><h3>ヘラブルン動物園、2歳の声（例）</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>暮らす場所が変わっても、経験は街に残ります。</h3><p>その街に長く暮らす家族もいれば、数年で別の街へ引っ越す家族もいます。そして毎年、小さな子どもを連れた新しい家族がやってきます。先に子育てをした家族の経験が残っていれば、引っ越してきた最初の週末から、行ってみたい場所が見つかるかもしれません。<a href="story.html">この話をもう少し読む</a></p></div></div>
 </section>
 
 
@@ -430,7 +430,7 @@ function pass(i){turn=i;pressed($('relay'),i);const[,,,,,x,z]=RUN[i],on=RUN.slic
  $('worn').style.transform=`translate(${x}px,254px) scale(${z})`;
  $('patches').innerHTML=on.map((k,n)=>PATCH([-12,12,-11][n],[-97,-75,-54][n],.62,k[7])).join('');
  $('told').innerHTML=on.map(k=>`<li><svg viewBox="-26 -26 52 52" aria-hidden="true">${PATCH(0,0,1,k[7])}</svg><div><b>「${k[2]}」</b><span>${k[1].slice(0,6)}の親</span></div></li>`).join('');
- $('next').textContent=i<2?'次の子へ、おさがりする':'はじめから見る'}
+ $('next').textContent=i<2?'次の子に届ける':'はじめから見る'}
 $('next').onclick=()=>pass((turn+1)%3);pass(0);
 
 /* 街の地図: 場所は本物、声と位置は説明用 */
