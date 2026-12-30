@@ -109,7 +109,7 @@ header.on{border-color:var(--line)}
 .ages li.none{color:#6b7280}
 .yours{margin-top:34px}
 .ans{margin-top:clamp(44px,5vw,64px)}.ans h3{font-size:clamp(22px,2.8vw,30px);margin-bottom:6px}.ans p{max-width:34em}
-.also{margin-top:clamp(44px,5vw,64px)}.also .split{margin-top:24px}.also summary{line-height:1.5;padding-block:10px}
+
 .yhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .yours .yhead h3{font-size:clamp(22px,2.8vw,30px)}
 .slide{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -24px 14px;padding:4px 24px;scroll-padding-inline:24px;scrollbar-width:none}
@@ -337,13 +337,20 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </section>
 
 
+<section class="sec wrap split" id="ask">
+<div><h2>おまけに、<br>気軽な一問。</h2><p class="lead">週にひとつ、その歳ならではの質問が届きます。ひとことで答えると、ほかの街の親の答えが読めます。出かけない日も、ちょっとのぞきたくなる楽しみです。</p></div>
+<div class="q"><div class="chips" id="qs"></div><p class="wk">今週の一問</p><h3 id="qt"></h3><ul id="qa" aria-live="polite"></ul>
+<form id="qf"><label for="qi">うちは？</label><div><input id="qi" maxlength="24" autocomplete="off"><button>答える</button></div><p class="note" style="margin-top:10px;font-weight:500">質問と答えは、架空の例です。書いた答えは、保存も送信もされません。</p></form></div>
+
+</section>
+
 <section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>家族が少ない街は、国の名前だけを出します</li><li>広告の場所を、おさがりに混ぜません</li></ul></div></section>
 
 <section class="sec wrap" id="plan">
 <h2>こんな構想を<br>しています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族といっしょに育てます。</p>
 <ol class="stem">
-<li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年がいなくても、1家族目から楽しめるものを。</p>
-<p class="first"><a href="#view">世界の灯り</a>と、<a href="#map">遊び場の地図</a>から始めます。イベントの声は、家族が増えた街から。</p></li>
+<li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年がいなくても、1家族目から楽しめる3つです。</p>
+<p class="first"><a href="#view">世界の灯り</a>、<a href="#map">遊び場の地図</a>、おまけの<a href="#ask">一問</a>。イベントの声は、家族が増えた街から始めます。</p></li>
 <li class="stage" style="--c:#f5b0a3"><h3>家族が増えたら</h3><p>画面の中から、公園へ。会いたい人だけが会えるようにします。</p>
 <div class="pair"><div style="background:#e6f3da"><svg viewBox="0 0 350 140" role="img" aria-label="3家族がそろい、あと1家族"><path d="M56 66C70 30 130 26 175 26S280 30 294 66M136 64C138 44 156 28 175 26 194 28 212 44 214 64" stroke="#2e7d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 27C158 28 147 19 146 5 161 4 173 12 174 27Z" fill="#8cba7a"/><path d="M176 26C177 11 189 4 204 5 203 19 192 27 176 26Z" fill="#2e7d45"/><ellipse cx="56" cy="96" rx="37" ry="33" fill="#ffd65c"/><ellipse cx="135" cy="96" rx="37" ry="33" fill="#f5b0a3"/><ellipse cx="214" cy="96" rx="37" ry="33" fill="#a9d6e8"/><ellipse cx="294" cy="96" rx="36" ry="32" fill="none" stroke="#2e7d45" stroke-width="3" stroke-dasharray="7 7"/><use href="#face" x="56" y="96"/><use href="#face" x="135" y="96"/><use href="#face" x="214" y="96"/></svg>
 <h4>おないどしの組</h4><p>同じ街に同い年がそろったら、3〜4家族の小さな組に。会うのは公園などの公共の場所だけで、2か月ごとに組が変わります。</p></div>
@@ -353,11 +360,6 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <div class="grow"><div class="fig"><svg id="fruit" viewBox="8 0 104 88" aria-hidden="true"><use href="#logo" x="8" width="104" height="90"/></svg></div>
 <div><output for="yr" id="grown"></output><input type="range" id="yr" min="2027" max="2042" value="2027" aria-label="2024年組の、これからの年"><div class="ends" aria-hidden="true"><span>2027年</span><span>2042年</span></div></div></div></li>
 </ol>
-<details class="try also" id="ask"><summary>週に一度の「一問」も、考え中</summary>
-<div class="split"><div><p>同い年の子の親みんなに、その歳ならではの質問が、週にひとつ届きます。ひとことで答えると、ほかの街の親の答えが読めます。</p></div>
-<div class="q"><div class="chips" id="qs"></div><p class="wk">今週の一問</p><h3 id="qt"></h3><ul id="qa" aria-live="polite"></ul>
-<form id="qf"><label for="qi">うちは？</label><div><input id="qi" maxlength="24" autocomplete="off"><button>答える</button></div><p class="note" style="margin-top:10px;font-weight:500">質問と答えは、架空の例です。書いた答えは、保存も送信もされません。</p></form></div>
-</div></details>
 </section>
 
 <section class="wrap join" id="join">
