@@ -53,6 +53,7 @@ header.on{border-color:var(--line)}
 #nav a:not(.cta):hover{color:var(--green)}
 #nav a[aria-current]{background:var(--soft);color:var(--green)}
 #nav .cta{min-height:46px;padding:0 20px;font-size:16px;margin-left:8px}
+#nav .only{display:none}
 #menu{display:none;margin-left:auto;min-height:46px;padding:0 18px 0 15px;border-radius:23px;background:var(--soft);font-weight:700;font-size:16px;align-items:center;gap:10px}
 #menu i{width:18px;height:12px;border-block:2.5px solid;position:relative;transition:.2s}
 #menu[aria-expanded=true] i{height:0;border-top:0;transform:rotate(45deg)}
@@ -108,6 +109,7 @@ header.on{border-color:var(--line)}
 .ages li.on{color:var(--green);font-weight:700}
 .ages li.none{color:#6b7280}
 .yours{margin-top:34px}
+.stay{max-width:900px;margin:34px auto 0;padding:26px clamp(20px,3vw,30px);border-radius:28px;background:#d4edf7}.stay h3{font-size:clamp(18px,2.4vw,24px);margin-bottom:6px}.stay a{font-weight:700;white-space:nowrap}
 #event{scroll-margin-top:24px}
 .ans{margin-top:clamp(44px,5vw,64px)}.ans h3{font-size:clamp(22px,2.8vw,30px);margin-bottom:6px}.ans p{max-width:34em}
 
@@ -222,7 +224,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
  .bar{min-height:64px}
  #menu{display:flex}
  #nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:4px 24px 24px;max-height:calc(100dvh - 64px);overflow:auto;box-shadow:0 18px 24px -18px rgba(41,53,80,.35)}
- #nav.open{display:flex}
+ #nav.open{display:flex}#nav .only{display:block}
  #nav a:not(.cta){padding:14px 6px;border-bottom:1px solid var(--line);border-radius:0;font-size:18px}
  #nav a[aria-current]{background:none}
  #nav .cta{margin:20px 0 0;min-height:56px;font-size:18px}
@@ -264,7 +266,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <header id="top"><div class="wrap bar"><a class="home" href="#top"><svg width="46" height="40" aria-hidden="true"><use href="#logo"/></svg><b>おないどし</b></a><span class="tag">開発中</span>
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>メニュー</button>
-<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#pass">おさがり</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
+<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#pass">おさがり</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="only" href="story.html">作っている人の思い</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
 
 <main>
 <section class="wrap hero">
@@ -287,7 +289,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec wrap split" id="why">
-<div><h2>同い年の子がいる、<br>パパ友を探していました。</h2><p class="lead">ミュンヘンで、2024年生まれの娘を育てています。同い年の子がいるパパやママと話したい。この歳の子が楽しめる場所も、もっと知りたい。でも、どちらもなかなか見つかりません。</p><p class="lead">だったらまず、声を分け合うところから。どこへ行って、何に困っているか。それなら、遠くの街の人ともできます。近くの人とは、いつか公園で会えるかもしれない。そう思って、作りはじめました。</p></div>
+<div><h2>同い年の子がいる、<br>パパ友を探していました。</h2><p class="lead">ミュンヘンで、2024年生まれの娘を育てています。同い年の子がいるパパやママと話したい。この歳の子が楽しめる場所も、もっと知りたい。でも、どちらもなかなか見つかりません。</p><p class="lead">だったらまず、声を分け合うところから。どこへ行って、何に困っているか。それなら、遠くの街の人ともできます。近くの人とは、いつか公園で会えるかもしれない。そう思って、作りはじめました。</p><p style="margin-top:14px"><a href="story.html" style="font-weight:700">作っている人の思いを読む</a></p></div>
 <div class="talk"><div class="chips" id="who"></div><div id="lines" aria-live="polite"></div></div>
 </section>
 
@@ -332,7 +334,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <section class="sec" id="pass">
 <div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">こうして残した声は、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
-<div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div></div>
+<div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>家族は帰っても、声は街に残る。</h3><p>駐在で来た家族は、数年で帰っていきます。でも毎年、2歳や3歳の子を連れた新しい家族がやってきます。前の家族の声があれば、着いた最初の週末から出かけられます。<a href="story.html">この話をもう少し読む</a></p></div></div>
 </section>
 
 
@@ -376,7 +378,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <p class="note">Threadsの投稿画面が開きます。内容は、投稿する前に直せます。このページには何も保存されません。街を出したくない時は、国だけで大丈夫です。</p></div>
 </section>
 </main>
-<footer><div class="wrap"><span>今日の小さな発見を、明日の誰かへ。</span><span>このページの灯り、声、数字は、架空の例です。</span></div></footer>
+<footer><div class="wrap"><span>今日の小さな発見を、明日の誰かへ。</span><a href="story.html">作っている人の思い</a><span>このページの灯り、声、数字は、架空の例です。</span></div></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -498,7 +500,7 @@ $('menu').onclick=()=>shut(!$('nav').classList.contains('open'));
 $('nav').onclick=e=>{if(e.target.closest('a'))shut(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){shut(false);$('menu').focus()}});
 addEventListener('click',e=>{if(!e.target.closest('header'))shut(false)});
-const LINKS=[...$('nav').querySelectorAll('a:not(.cta)')];
+const LINKS=[...$('nav').querySelectorAll('a[href^="#"]:not(.cta)')];
 function where(){$('top').classList.toggle('on',scrollY>8);let now;for(const l of LINKS)if($(l.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)now=l;if($('join').getBoundingClientRect().top<innerHeight*.4)now=null;for(const l of LINKS)l===now?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')}
 addEventListener('scroll',where,{passive:true});where();
 
