@@ -99,6 +99,12 @@ header.on{border-color:var(--line)}
 .tmap>svg{width:100%;height:auto}
 .pin{position:absolute;padding:0;background:none;transform:translate(-50%,-50%);transition:width .35s ease}
 .pin path{transition:fill .2s}
+.drop .pin{animation:drop .55s cubic-bezier(.3,1.3,.6,1) backwards}
+@keyframes drop{from{opacity:0;translate:0 -70px;rotate:-14deg}}
+#pins{position:absolute;inset:0}
+.bub{position:absolute;z-index:2;width:max-content;max-width:min(300px,68%);word-break:auto-phrase;padding:10px 16px;border-radius:20px;background:#fff;font-weight:700;font-size:16px;line-height:1.55;pointer-events:none;transform:translate(-50%,calc(-100% - var(--gap)))}
+.bub::after{content:'';position:absolute;left:calc(50% + var(--tip));bottom:-7px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.bub.under{transform:translate(-50%,var(--gap))}.bub.under::after{bottom:auto;top:-7px}
 .dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#bf8c68}
 .tcard{padding:clamp(22px,2.8vw,34px);display:flex;flex-direction:column}
 .tcard h3{font-size:22px}
@@ -108,7 +114,7 @@ header.on{border-color:var(--line)}
 .ages li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
 .ages li.on{color:var(--green);font-weight:700}
 .ages li.none{color:#6b7280}
-.yours{margin-top:34px}
+.yours{margin-top:clamp(56px,6vw,76px)}
 .stay{max-width:900px;margin:34px auto 0;padding:26px clamp(20px,3vw,30px);border-radius:28px;background:#d4edf7}.stay h3{font-size:clamp(18px,2.4vw,24px);margin-bottom:6px}.stay a{font-weight:700;white-space:nowrap}
 #event{scroll-margin-top:24px}
 .ans{margin-top:clamp(44px,5vw,64px)}.ans h3{font-size:clamp(22px,2.8vw,30px);margin-bottom:6px}.ans p{max-width:34em}
@@ -116,6 +122,7 @@ header.on{border-color:var(--line)}
 .yhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .yours .yhead h3{font-size:clamp(22px,2.8vw,30px)}
 .slide{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -24px 14px;padding:4px 24px;scroll-padding-inline:24px;scrollbar-width:none}
+.slide:focus-visible{outline:0}.yours:has(.slide:focus-visible) .chips [aria-pressed=true]{outline:3px solid var(--navy);outline-offset:3px}
 .slide::-webkit-scrollbar{display:none}
 .place{flex:0 0 min(620px,86%);min-width:0;scroll-snap-align:start;border-radius:32px;padding:clamp(22px,3vw,34px)}
 .place h4{margin:0 0 14px;font-size:24px;line-height:1.4}
@@ -298,11 +305,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <section class="sec wrap" id="map">
 <h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くにどんな遊び場があるかは、調べればわかります。でも「今のこの子でも楽しめるかな？」は、なかなかわかりません。そんな時に参考になるのが、同い年の子を連れて行った家族の声です。</p>
-<div class="yours"><div class="yhead"><h3>たとえば、あなたの街だったら？</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div>
-<p>2歳の子を連れて行くなら、僕はこんなことが気になります。</p>
-<div class="slide" id="slide" tabindex="0" role="region" aria-label="街ごとの例。横に動かせます"></div>
-<p class="note">場所は本物ですが、質問は説明のための例です。</p></div>
-<div class="ans"><h3>公園も図書館も、歳で楽しみ方が変わる。</h3><p>同じ公園でも、1歳と5歳では遊び方が違います。歳を選ぶと、同じ年齢の子を連れて行った家族の声が、地図に出ます。</p></div>
+<div class="ans"><h3>「行ってきました」の声が、地図に残る。</h3><p>地図の服をひらくと、先に行った家族のひとことが読めます。同じ公園でも、1歳と5歳では遊び方が違うので、歳を選ぶと、同じ歳の子の声だけになります。</p></div>
 <div class="chips agepick" id="ages" style="margin-top:26px" role="group" aria-label="子どもの歳"></div>
 <div class="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true">
 <g fill="#bfe0ae"><path d="M470 30C570 0 700 40 716 130 726 214 650 250 566 236 480 222 408 60 470 30Z"/><path d="M-20 60C60 20 160 50 172 120 180 196 70 216-20 200Z"/><path d="M90 400C160 366 262 390 270 460 276 530 170 560 100 530 50 508 48 420 90 400Z"/><path d="M600 420C680 390 780 420 780 480V580H590C560 540 560 440 600 420Z"/></g>
@@ -312,7 +315,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <path d="M356 366H378M350 386H382" stroke="#b98a68" stroke-width="3"/>
 <g fill="#e2d8b8"><path d="M20 300h30v26H20zM62 304h26v22H62zM140 292h34v30h-34zM186 300h30v24h-30zM140 336h28v24h-28zM286 176h32v28h-32zM330 180h26v24h-26zM284 30h34v26h-34zM326 60h26v30h-26zM440 412h32v28h-32zM486 418h34v26h-34zM440 500h40v26h-40zM584 300h30v26h-30zM690 300h32v28h-32zM586 344h34v24h-34zM692 344h26v24h-26zM470 312h30v26h-30zM508 318h28v26h-28zM196 214h30v24h-30zM322 510h34v26h-34z"/></g>
 <g fill="#8cba7a"><circle cx="500" cy="80" r="13"/><circle cx="528" cy="62" r="17"/><circle cx="684" cy="150" r="15"/><circle cx="660" cy="186" r="19"/><circle cx="500" cy="160" r="12"/><circle cx="30" cy="96" r="16"/><circle cx="150" cy="164" r="13"/><circle cx="112" cy="500" r="16"/><circle cx="238" cy="430" r="13"/><circle cx="730" cy="450" r="17"/><circle cx="626" cy="536" r="14"/></g>
-</svg><div id="pins"></div></div>
+</svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
 <div class="tcard" aria-live="polite" id="place"></div></div>
 <p class="note" style="margin-top:14px">この街と声は、説明のために作った架空の例です。</p>
 <div class="ans" id="event"><h3>週末のイベントも、歳に合わせて。</h3><p>お祭りや人形劇は、行ってみないとわからないことも多いです。「連れて行こうかな、でもまだ早いかな」。そんな時、先に行った家族のひとことがあると助かります。</p></div>
@@ -327,6 +330,10 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <p class="lab">どうだった？</p><div class="chips" id="goods"></div>
 <p class="note">写真も、名前も、日付も出ません。閉まったり、変わったりした場所は、気づいた人が直せます。ここで書いた内容は、保存も送信もされません。</p></div></div>
 </details>
+<div class="yours"><div class="yhead"><h3>たとえば、あなたの街だったら？</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div>
+<p>どの街にも、行く前に聞いてみたい場所があります。2歳の子を連れて行くなら、僕はこんなことが気になります。</p>
+<div class="slide" id="slide" tabindex="0" role="region" aria-label="街ごとの例。横に動かせます"></div>
+<p class="note">場所は本物ですが、質問は説明のための例です。</p></div>
 </section>
 
 
@@ -438,20 +445,25 @@ const AGES=[0,1,2,3,5,8],PLACES=[
  ['森の遊び場',600,110,FOREST,'M20 4 8 20H14L5 32H35L26 20H32ZM20 32V38'],
  ['木かげの散歩道',74,140,{0:'日かげが続いて、ベビーカーでよく寝る',1:'どんぐりを拾うたびに、止まる',2:'犬に会うたび、しゃがんであいさつ'},'M20 38V22M20 24C8 24 6 14 12 10 14 2 26 2 28 10 34 14 32 24 20 24'],
  ['川ぞいの砂場',330,452,{1:'砂をさわって、ふしぎそうにしていた',2:'スコップ1本で、1時間',3:'となりの子と、いっしょに川を掘った'},'M10 16H30L27 33H13ZM11 16Q20 2 29 16'],
- ['浅い水あそび場',474,226,{2:'ひざ下の深さで、ずっと遊べた',3:'着がえは2組いる',5:'石を運んで、ダムを作り始めた'},'M5 14q5-7 10 0t10 0 10 0M5 27q5-7 10 0t10 0 10 0'],
+ ['浅い水あそび場',372,84,{2:'ひざ下の深さで、ずっと遊べた',3:'着がえは2組いる',5:'石を運んで、ダムを作り始めた'},'M5 14q5-7 10 0t10 0 10 0M5 27q5-7 10 0t10 0 10 0'],
  ['雨の日の図書館',180,262,{0:'床に寝ころべて、おむつ台もある',1:'くつを脱いで、ごろごろ読める',2:'乗り物の本が、低い棚にある',5:'自分のカードを作れて、うれしそう',8:'一人で本を選んで、戻ってこない'},'M20 12C14 8 9 8 6 10V30C10 28 16 28 20 32 24 28 30 28 34 30V10C31 8 26 8 20 12V32'],
  ['電車が見える橋',414,360,{2:'30分、動きませんでした',3:'電車の色を、全部おぼえた'},'M9 6H31V26H9ZM9 16H31M13 35 16 26M27 35 24 26'],
  ['そり遊びの丘',176,466,{3:'坂がゆるくて、最初のそりに良い',5:'10回登って、帰りは熟睡',8:'奥の急な坂が、ちょうどいい'},'M3 32Q20 2 37 32Z'],
  ['窓の広いカフェ',650,316,{0:'ベビーカーのまま入れて、席が広い',1:'小さいスプーンを出してくれた'},'M8 12H27V24Q27 32 18 32 8 32 8 24ZM27 15Q36 15 33 21 31 24 27 23']];
 let age=2,pl=0;
-function town(focus){pressed($('ages'),AGES.indexOf(age));if(!(age in PLACES[pl][3]))pl=PLACES.findIndex(p=>age in p[3]);
+function town(focus,drop){pressed($('ages'),AGES.indexOf(age));if(!(age in PLACES[pl][3]))pl=PLACES.findIndex(p=>age in p[3]);
  const w=9+age*.45;
- $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(44px,${w}%,96px)"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="${SHIRT}" fill="${on?'#2e7d45':'#ffd65c'}" stroke="${on?'#2e7d45':'#fff'}" stroke-width="6" stroke-linejoin="round"/><path transform="translate(40 50) scale(1)" d="${d}" fill="none" stroke="${on?'#fff':'#293550'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:`<span class="dot" style="${at}"></span>`}).join('');
+ $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(44px,${w}%,96px);animation-delay:${i*90}ms"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="${SHIRT}" fill="${on?'#2e7d45':'#ffd65c'}" stroke="${on?'#2e7d45':'#fff'}" stroke-width="6" stroke-linejoin="round"/><path transform="translate(40 50) scale(1)" d="${d}" fill="none" stroke="${on?'#fff':'#293550'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:`<span class="dot" style="${at}"></span>`}).join('');
  $('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>{pl=+b.dataset.i;town(1)});
  if(focus)$('pins').querySelector(`[data-i="${pl}"]`).focus({preventScroll:true});
- const[n,,,v]=PLACES[pl],miss=AGES.filter(a=>!(a in v)&&a>age)[0];
- $('place').innerHTML=`<h3>${n}</h3><p class="big">「${v[age]}」</p><p class="from">${age}歳の子を連れて行った家族の声</p><ul class="ages">${Object.keys(v).map(a=>`<li class="${+a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}${miss?`<li class="none"><span>${miss}歳</span><span>まだ声がありません</span></li>`:''}</ul>`}
-chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town()});town();
+ $('pins').classList.toggle('drop',!!drop);
+ const[n,x,y,v]=PLACES[pl],b=$('bub');b.textContent=`「${v[age]}」`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';
+ const W=$('pins').parentNode.clientWidth,c=x/760*W,h=b.offsetWidth/2,l=Math.max(h+10,Math.min(W-h-10,c));b.style.left=l+'px';b.style.setProperty('--tip',c-l+'px');b.style.setProperty('--gap',$('pins').querySelector(`[data-i="${pl}"]`).offsetWidth/2+10+'px');
+ const miss=AGES.filter(a=>!(a in v)&&a>age)[0];
+ $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声</p><ul class="ages">${Object.keys(v).map(a=>`<li class="${+a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}${miss?`<li class="none"><span>${miss}歳</span><span>まだ声がありません</span></li>`:''}</ul>`}
+chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town(0,1)});town();
+addEventListener('resize',()=>town());document.fonts?.ready.then(()=>town());
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();town(0,1)}},{threshold:.35}).observe($('pins').parentNode);
 
 /* 街のスライド: 実在の場所には、架空の声を付けない。質問だけにする */
 const TOWNS=[['ミュンヘン','#d4edf7',[['ヘラブルン動物園','2歳の足で、どこまで回れる？'],['Märchenbazar（冬の市）','夕方の人混み、ベビーカーで行ける？'],['いちご畑','自分で摘める？ それとも、食べるだけ？']]],
