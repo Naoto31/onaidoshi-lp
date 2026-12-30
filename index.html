@@ -26,7 +26,7 @@ ul,ol{list-style:none}
 h1,h2,h3{font-weight:700;line-height:1.4}
 h1{font-size:clamp(25px,7.6vw,60px)}
 h2{font-size:clamp(27px,4.2vw,44px)}
-p{word-break:auto-phrase;text-wrap:pretty}
+p,h3,h4,.first li{word-break:auto-phrase;text-wrap:pretty}
 svg{display:block}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0}
@@ -289,7 +289,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec wrap split" id="why">
-<div><h2>同い年の子がいる、<br>パパ友を探していました。</h2><p class="lead">ミュンヘンの近くで、2024年生まれの娘を育てています。同い年の子がいるパパやママと話したい。この歳の子が楽しめる場所も、もっと知りたい。でも、どちらもなかなか見つかりません。</p><p class="lead">だったらまず、声を分け合うところから。どこへ行って、何に困っているか。それなら、遠くの街の人ともできます。近くの人とは、いつか公園で会えるかもしれない。そう思って、作りはじめました。</p><p style="margin-top:14px"><a href="story.html" style="font-weight:700">作っている人の思いを読む</a></p></div>
+<div><h2>同い年の子がいる、<br>パパ友を探していました。</h2><p class="lead">ミュンヘンの近くで、2024年生まれの娘を育てています。同い年の子がいるパパやママと話したい。この歳の子が楽しめる場所も、もっと知りたい。でも、どちらもなかなか見つかりません。</p><p class="lead">だったら、まずは声を分け合うところから。どこへ行ったか、何に困っているか。それなら、遠くの街の人とも話せます。近くの人とは、いつか公園で会えるかもしれません。そんな気持ちで、作りはじめました。</p><p style="margin-top:14px"><a href="story.html" style="font-weight:700">作っている人の思いを読む</a></p></div>
 <div class="talk"><div class="chips" id="who"></div><div id="lines" aria-live="polite"></div></div>
 </section>
 
@@ -297,12 +297,12 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 
 <section class="sec wrap" id="map">
-<h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くに何があるかは、調べればわかります。知りたいのは「この歳でも楽しめる？」。それを知っているのは、同い年の子と行ってきた親です。</p>
+<h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くに何があるかは、調べれば出てきます。でも「この歳でも楽しめるかな」は、なかなかわかりません。そこは、同い年の子と先に行った人に聞くのが一番です。</p>
 <div class="yours"><div class="yhead"><h3>たとえば、あなたの街だったら？</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div>
-<p>2歳の親が知りたいのは、こういうことです。</p>
+<p>2歳の子を連れて行くなら、僕はこんなことが気になります。</p>
 <div class="slide" id="slide" tabindex="0" role="region" aria-label="街ごとの例。横に動かせます"></div>
-<p class="note">場所は実在します。質問は、説明のために作った例です。</p></div>
-<div class="ans"><h3>公園も図書館も、歳で変わる。</h3><p>同じ公園でも、1歳と5歳では楽しみ方が違います。歳を選ぶと、その歳で行った親の声が地図に出ます。</p></div>
+<p class="note">場所は本物ですが、質問は説明のための例です。</p></div>
+<div class="ans"><h3>公園も図書館も、歳で変わる。</h3><p>同じ公園でも、1歳と5歳では楽しみ方が違います。歳を選ぶと、その歳の子と行った人の声が地図に出ます。</p></div>
 <div class="chips agepick" id="ages" style="margin-top:26px" role="group" aria-label="子どもの歳"></div>
 <div class="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true">
 <g fill="#bfe0ae"><path d="M470 30C570 0 700 40 716 130 726 214 650 250 566 236 480 222 408 60 470 30Z"/><path d="M-20 60C60 20 160 50 172 120 180 196 70 216-20 200Z"/><path d="M90 400C160 366 262 390 270 460 276 530 170 560 100 530 50 508 48 420 90 400Z"/><path d="M600 420C680 390 780 420 780 480V580H590C560 540 560 440 600 420Z"/></g>
@@ -315,7 +315,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </svg><div id="pins"></div></div>
 <div class="tcard" aria-live="polite" id="place"></div></div>
 <p class="note" style="margin-top:14px">この街と声は、説明のために作った架空の例です。</p>
-<div class="ans" id="event"><h3>週末のイベントも、歳でわかる。</h3><p>お祭りや人形劇は、行ってみないとわかりません。「連れて行こうかな、まだ早いかな」と迷ったら、先に行ってきた親の声が助けになります。</p></div>
+<div class="ans" id="event"><h3>週末のイベントも、歳でわかる。</h3><p>お祭りや人形劇は、行ってみないとわからないことも多いです。「連れて行こうかな、でもまだ早いかな」。そんな時、先に行った人のひとことがあると助かります。</p></div>
 <div class="chips agepick" id="eages" style="margin-top:26px" role="group" aria-label="お子さんの歳"></div>
 <div class="events" id="events" aria-live="polite"></div>
 <p class="note" style="margin-top:14px">イベントと声は、説明のために作った架空の例です。</p>
@@ -325,16 +325,16 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <label for="kw">どこへ行った？</label><input id="kw" maxlength="12" autocomplete="off" placeholder="例：光の森まつり">
 <p class="lab">その時、何歳？</p><div class="chips" id="kages"></div>
 <p class="lab">どうだった？</p><div class="chips" id="goods"></div>
-<p class="note">写真も、名前も、日付も出ません。閉まった、変わった場所は、気づいた親が知らせて直します。ここで書いた内容は、保存も送信もされません。</p></div></div>
+<p class="note">写真も、名前も、日付も出ません。閉まったり、変わったりした場所は、気づいた人が直せます。ここで書いた内容は、保存も送信もされません。</p></div></div>
 </details>
 </section>
 
 
 
 <section class="sec" id="pass">
-<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">こうして残した声は、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
+<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">残した声は、その時だけのものではありません。小さくなった服をゆずるように、次に2歳になる子の家族へ届きます。そのたびに新しい声が、ワッペンのように増えていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
-<div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>家族は帰っても、声は街に残る。</h3><p>ずっと住む家族も、数年で帰る家族もいます。そして毎年、2歳や3歳の子を連れた新しい家族がやってきます。前の家族の声があれば、着いた最初の週末から出かけられます。<a href="story.html">この話をもう少し読む</a></p></div></div>
+<div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div><div class="stay"><h3>家族は帰っても、声は街に残る。</h3><p>ずっと住む家族も、数年で帰る家族もいます。そして毎年、2歳や3歳の子を連れた新しい家族がやってきます。先に暮らした家族の声があれば、着いて最初の週末から、行ってみたい場所が見つかります。<a href="story.html">この話をもう少し読む</a></p></div></div>
 </section>
 
 
@@ -342,36 +342,36 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <section class="sec wrap" id="more">
 <h2>プラスアルファで、<br>こんなことも。</h2>
 <div class="duo">
-<div id="life"><h3>「うちだけ？」に、同い年の親が答える</h3><p>歯みがきで泣く。服を着てくれない。ちょうど同じことで困っている親の、「うちはこうした」が読めます。</p>
+<div id="life"><h3>「これ、うちだけ？」を聞いてみる</h3><p>歯みがきで泣く。服を着てくれない。同じことで困っている人の「うちはこうしてるよ」が読めます。</p>
 <div class="q help"><div class="chips" id="kinds"></div>
 <div class="say" id="worry"></div><div id="tips" aria-live="polite"></div>
 <form id="lf"><label for="li">うちは、こうしてる</label><div><input id="li" maxlength="24" autocomplete="off"><button>残す</button></div><p class="note" style="margin-top:10px;font-weight:500">声は架空の例です。書いた内容は、保存も送信もされません。</p></form></div></div>
-<div id="ask"><h3>週に一度の、気軽な一問</h3><p>その歳ならではの質問が届きます。ひとことで答えると、ほかの街の親の答えが読めます。</p>
+<div id="ask"><h3>週に一度の、気軽な一問</h3><p>その歳ならではの質問が届きます。ひとことで答えると、ほかの街の家族の答えも読めます。</p>
 <div class="q"><div class="chips" id="qs"></div><p class="wk">今週の一問</p><h3 id="qt"></h3><ul id="qa" aria-live="polite"></ul>
 <form id="qf"><label for="qi">うちは？</label><div><input id="qi" maxlength="24" autocomplete="off"><button>答える</button></div><p class="note" style="margin-top:10px;font-weight:500">質問と答えは、架空の例です。書いた答えは、保存も送信もされません。</p></form></div></div>
 </div>
 </section>
 
-<section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>家族が少ない街は、国の名前だけを出します</li><li>広告の場所を、おさがりに混ぜません</li></ul></div></section>
+<section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>家族が少ない街は、国の名前だけにします</li><li>広告を、親の声のように見せて載せません</li></ul></div></section>
 
 <section class="sec wrap" id="plan">
 <h2>こんな構想を<br>しています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族の声を聞きながら、形を変えていきます。</p>
 <ol class="stem">
-<li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年がいなくても楽しめるように。ここまでに見せたものは、最初から入れたいと思っています。</p>
-<ul class="first"><li><a href="#view">世界の灯り</a>同い年の子が、どの街にいるかがわかる</li><li><a href="#map">うちの街の声</a>公園もイベントも、行ってきた親が残して、同い年で分け合う</li><li><a href="#life">「うちだけ？」</a>困った時に、同い年の親が答える</li><li><a href="#ask">週に一度の一問</a>ひとことで答えて、ほかの街の答えを読む</li></ul></li>
+<li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年の子がいなくても楽しめるように。ここまでに紹介したものは、最初から入れたいと思っています。</p>
+<ul class="first"><li><a href="#view">世界の灯り</a>同い年の子が、どの街にいるかがわかる</li><li><a href="#map">うちの街の声</a>公園やイベントに行った感想を、歳ごとに残して分け合う</li><li><a href="#life">「うちだけ？」</a>困った時に、同じ歳の子がいる人の工夫が読める</li><li><a href="#ask">週に一度の一問</a>ひとことで答えて、ほかの街の答えを読む</li></ul></li>
 <li class="stage" style="--c:#f5b0a3"><h3>家族が増えたら <span class="tag">アイデア</span></h3><p>画面の中から、公園へ。会いたい人どうしが、気軽に会えたらいいなと思っています。やり方は、まだ決めていません。</p>
 <div class="pair"><div style="background:#e6f3da"><svg viewBox="0 0 350 140" role="img" aria-label="3家族がそろい、あと1家族"><path d="M56 66C70 30 130 26 175 26S280 30 294 66M136 64C138 44 156 28 175 26 194 28 212 44 214 64" stroke="#2e7d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 27C158 28 147 19 146 5 161 4 173 12 174 27Z" fill="#8cba7a"/><path d="M176 26C177 11 189 4 204 5 203 19 192 27 176 26Z" fill="#2e7d45"/><ellipse cx="56" cy="96" rx="37" ry="33" fill="#ffd65c"/><ellipse cx="135" cy="96" rx="37" ry="33" fill="#f5b0a3"/><ellipse cx="214" cy="96" rx="37" ry="33" fill="#a9d6e8"/><ellipse cx="294" cy="96" rx="36" ry="32" fill="none" stroke="#2e7d45" stroke-width="3" stroke-dasharray="7 7"/><use href="#face" x="56" y="96"/><use href="#face" x="135" y="96"/><use href="#face" x="214" y="96"/></svg>
 <h4>おないどしの組</h4><p>同じ街に同い年がそろったら、3〜4家族くらいで公園に集まる。時々組み合わせが変わると、いろんな家族と話せて楽しいかもしれません。</p></div>
 <div style="background:#fbf0cd"><svg viewBox="0 0 350 140" role="img" aria-label="海外の街から日本へ、灯りがつながる"><path d="M50 104C110 4 236 4 296 92" stroke="#b98a68" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/><g transform="translate(172 31) rotate(6)"><path d="M-30 0C-10-9 18-9 32-1 18 7-10 9-30 0ZM-6-3-18-24H-10L10-4ZM-6 4-18 24H-10L10 4ZM-26-2-34-14H-28L-18-3Z" fill="#293550"/></g><ellipse cx="50" cy="108" rx="30" ry="27" fill="#ffd65c"/><ellipse cx="270" cy="108" rx="30" ry="27" fill="#f5b0a3"/><ellipse cx="316" cy="108" rx="30" ry="27" fill="#a9d6e8"/><use href="#face" x="50" y="108"/><use href="#face" x="267" y="108"/><use href="#face" x="319" y="108"/></svg>
-<h4>一時帰国のおないどし</h4><p>別々の国に住むおないどしが、日本で会えたら面白そうです。「2月、埼玉にいます」くらいのゆるいお知らせで、帰る時期が近い家族と遊べたら。</p></div></div></li>
-<li class="stage" style="--c:#a9d6e8"><h3>18歳になるまで</h3><p>子どもが大きくなると、育児アプリは卒業します。おないどしは、毎年みんなで1つずつ進級します。</p>
+<h4>一時帰国のおないどし</h4><p>別々の国に住むおないどしが、日本で会えたら面白そうです。「2月、埼玉にいます」くらいのゆるいお知らせで、帰る時期が近い家族と遊べたらいいなと思っています。</p></div></div></li>
+<li class="stage" style="--c:#a9d6e8"><h3>18歳になるまで</h3><p>育児アプリは、子どもが大きくなると使わなくなりがちです。おないどしは、毎年みんなで1つずつ大きくなっていけたらと思っています。</p>
 <div class="grow"><div class="fig"><svg id="fruit" viewBox="8 0 104 88" aria-hidden="true"><use href="#logo" x="8" width="104" height="90"/></svg></div>
 <div><output for="yr" id="grown"></output><input type="range" id="yr" min="2027" max="2042" value="2027" aria-label="2024年組の、これからの年"><div class="ends" aria-hidden="true"><span>2027年</span><span>2042年</span></div></div></div></li>
 </ol>
 </section>
 
 <section class="wrap join" id="join">
-<div><h2>お子さんは何年生まれで、<br>どの街にいますか？</h2><p class="lead">最初の灯りを、いっしょにつけてくれる家族を探しています。どの街に、何年生まれの子が多いか。それを見て、作る順番を決めます。</p></div>
+<div><h2>お子さんは何年生まれで、<br>どの街にいますか？</h2><p class="lead">最初の灯りを、いっしょにつけてくれる家族を探しています。どの街に、何年生まれの子が多いのか。教えてもらえると、どこから始めるかの参考になります。</p></div>
 <div class="card"><label>生まれ年<select id="jy"></select></label><label>街か、国の名前<input id="jc" maxlength="30" autocomplete="off" placeholder="例：ブリスベン"></label>
 <div class="post" id="post" aria-live="polite"></div>
 <a class="cta" id="go" target="_blank" rel="noopener">Threadsに書く</a>
@@ -398,7 +398,7 @@ const YEARS=[
 let yi,cn;
 const pos=n=>{const[a,o]=AT[n];return[(o+168)/360*100,(80-a)/128*100]};
 function pan(){const w=$('view').clientWidth,m=$('pan').offsetWidth;$('pan').style.transform=`translateX(${-Math.max(0,Math.min(m-w,pos(cn)[0]/100*m-w/2))}px)`}
-function city(n){cn=n;document.querySelectorAll('.city:not(.dim)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$('voice').innerHTML=`<strong>「${YEARS[yi][1][n]}」</strong><span>${n}、${YEARS[yi][0]}年組の家族</span>`;pan()}
+function city(n){cn=n;document.querySelectorAll('.city:not(.dim)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$('voice').innerHTML=`<strong>「${YEARS[yi][1][n]}」</strong><span>${n}、${YEARS[yi][0]}年生まれの子の家族</span>`;pan()}
 function year(i,n){yi=i;pressed($('years'),i);const[,v,d]=YEARS[i],st=(n,k)=>{const p=pos(n);return`left:${p[0]}%;top:${p[1]}%;animation-delay:${k*50}ms`};
  $('cities').innerHTML=d.split(' ').map((n,k)=>`<span class="city dim" style="${st(n,k+3)}"></span>`).join('')+Object.keys(v).map((n,k)=>`<button type="button" class="city" data-n="${n}" aria-label="${n}の声を読む" style="${st(n,k)}"></button>`).join('');
  $('cities').querySelectorAll('button').forEach(b=>b.onclick=()=>city(b.dataset.n));city(n||Object.keys(v)[0])}
@@ -415,8 +415,8 @@ const EVENTS=[
  ['光の森まつり','今週末まで、夕方から','<rect width="360" height="150" fill="#293550"/><path d="M0 128Q90 100 190 124T360 112V150H0Z" fill="#2e7d45"/><g fill="#8cba7a"><path d="M50 126 74 50 98 126ZM262 122 290 38 318 122Z"/></g><g fill="#ffd65c"><circle cx="74" cy="48" r="7"/><circle cx="64" cy="86" r="5"/><circle cx="84" cy="104" r="5"/><circle cx="290" cy="36" r="7"/><circle cx="278" cy="78" r="5"/><circle cx="300" cy="98" r="5"/></g><path d="M74 48Q182 96 290 36" stroke="#ffd65c" stroke-width="2" fill="none"/><g fill="#f5b0a3"><circle cx="128" cy="68" r="8"/><circle cx="236" cy="62" r="8"/></g><circle cx="182" cy="72" r="8" fill="#a9d6e8"/><path d="M160 122q0-22 22-22t22 22ZM166 104l-3-14 11 8ZM198 104l3-14-11 8Z" fill="#ffd65c"/>',{1:[0,'暗くて、ずっと抱っこだった'],2:[1,'30分で一周。光るくまに手をふった'],3:[1,'スタンプを、自分で全部集めた'],4:[1,'こわがりだけど、入口は平気だった'],5:[1,'もう一周、とお願いされた']}],
  ['人形劇「くまのパンや」','土曜の午前、45分','<rect width="360" height="150" fill="#fad5cd"/><path d="M60 24H300V150H60Z" fill="#fbf0cd"/><path d="M60 24H128Q124 96 60 122ZM300 24H232Q236 96 300 122Z" fill="#d9776a"/><path d="M48 14H312V34H48Z" fill="#b98a68"/><g fill="#b98a68"><circle cx="160" cy="70" r="11"/><circle cx="200" cy="70" r="11"/><ellipse cx="180" cy="92" rx="31" ry="28"/></g><use href="#face" transform="translate(180 92) scale(1.1)"/><path d="M156 66q-6-22 12-20 12-14 24 0 18-2 12 20Z" fill="#fff"/><path d="M60 122H300V150H60Z" fill="#2e7d45"/><g fill="#ffd65c"><ellipse cx="112" cy="116" rx="20" ry="11"/><ellipse cx="250" cy="116" rx="20" ry="11"/></g>',{1:[0,'10分で、歩き回ってしまった'],2:[0,'暗くなるのがこわくて、前半だけ'],3:[1,'最後まで、座って見られた'],4:[1,'くまに、大きな声で返事をしていた'],5:[1,'帰ってから、家で全部やってくれた']}],
  ['はじめての雪あそび','日曜、市民の広場で','<rect width="360" height="150" fill="#d4edf7"/><path d="M0 120Q80 40 200 92T360 84V150H0Z" fill="#fff"/><g fill="#fff"><circle cx="50" cy="34" r="5"/><circle cx="120" cy="22" r="4"/><circle cx="206" cy="40" r="5"/><circle cx="316" cy="28" r="5"/><circle cx="262" cy="18" r="4"/></g><g stroke="#a9d6e8" stroke-width="2.500"><circle cx="280" cy="108" r="26" fill="#fff"/><circle cx="280" cy="68" r="19" fill="#fff"/></g><use href="#face" transform="translate(280 68) scale(.8)"/><path d="M262 84h36" stroke="#d9776a" stroke-width="8" stroke-linecap="round"/><g transform="translate(112 84) rotate(-14)"><path d="M-34 12H30Q42 12 42 0M-20 12V2M16 12V2" stroke="#b98a68" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-30 0H28" stroke="#d9776a" stroke-width="7" stroke-linecap="round"/><ellipse cy="-24" rx="22" ry="19" fill="#ffd65c"/><use href="#face" transform="translate(0 -24) scale(.8)"/></g>',{1:[1,'そりに座って、ずっとにこにこ'],2:[1,'長ぐつを貸してくれて、助かった'],3:[1,'雪だるまを、3つ作った'],4:[1,'そりから、降りてくれなかった'],5:[2,'坂が小さくて、30分で満足した']}]];
-const LABEL=['まだ早かった','ちょうどよかった','もう物足りない'];
-function event(i){const a=i+1;pressed($('eages'),i);$('events').innerHTML=EVENTS.map(([n,w,pic,v])=>`<article class="ev"><svg viewBox="0 0 360 150" aria-hidden="true">${pic}</svg><div><h3>${n}</h3><p class="when">${w}</p><p class="fit f${v[a][0]}">${a}歳に、${LABEL[v[a][0]]}</p><p class="v">「${v[a][1]}」</p><p class="by">行ってきた、${a}歳の親</p><ol aria-label="歳ごとの声">${[1,2,3,4,5].map(k=>`<li class="f${v[k][0]}${k===a?' me':''}" aria-label="${k}歳、${LABEL[v[k][0]]}">${k}歳</li>`).join('')}</ol></div></article>`).join('')}
+const LABEL=['にはまだ早かった','にちょうどよかった','には物足りなかった'];
+function event(i){const a=i+1;pressed($('eages'),i);$('events').innerHTML=EVENTS.map(([n,w,pic,v])=>`<article class="ev"><svg viewBox="0 0 360 150" aria-hidden="true">${pic}</svg><div><h3>${n}</h3><p class="when">${w}</p><p class="fit f${v[a][0]}">${a}歳${LABEL[v[a][0]]}</p><p class="v">「${v[a][1]}」</p><p class="by">${a}歳の子と行った人</p><ol aria-label="歳ごとの声">${[1,2,3,4,5].map(k=>`<li class="f${v[k][0]}${k===a?' me':''}" aria-label="${k}歳${LABEL[v[k][0]]}">${k}歳</li>`).join('')}</ol></div></article>`).join('')}
 chips($('eages'),[1,2,3,4,5].map(a=>a+'歳'),event);event(1);
 
 /* おさがりのリレー: 同じ1枚の服が、次の子へ渡る */
@@ -450,22 +450,22 @@ function town(focus){pressed($('ages'),AGES.indexOf(age));if(!(age in PLACES[pl]
  $('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>{pl=+b.dataset.i;town(1)});
  if(focus)$('pins').querySelector(`[data-i="${pl}"]`).focus({preventScroll:true});
  const[n,,,v]=PLACES[pl],miss=AGES.filter(a=>!(a in v)&&a>age)[0];
- $('place').innerHTML=`<h3>${n}</h3><p class="big">「${v[age]}」</p><p class="from">先に育てた親が、${age}歳の時に残した</p><ul class="ages">${Object.keys(v).map(a=>`<li class="${+a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}${miss?`<li class="none"><span>${miss}歳</span><span>まだ空いています</span></li>`:''}</ul>`}
+ $('place').innerHTML=`<h3>${n}</h3><p class="big">「${v[age]}」</p><p class="from">${age}歳の子と行った人の声</p><ul class="ages">${Object.keys(v).map(a=>`<li class="${+a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}${miss?`<li class="none"><span>${miss}歳</span><span>まだ声がありません</span></li>`:''}</ul>`}
 chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town()});town();
 
 /* 街のスライド: 実在の場所には、架空の声を付けない。質問だけにする */
 const TOWNS=[['ミュンヘン','#d4edf7',[['ヘラブルン動物園','2歳の足で、どこまで回れる？'],['Märchenbazar（冬の市）','夕方の人混み、ベビーカーで行ける？'],['いちご畑','自分で摘める？ それとも、食べるだけ？']]],
  ['東京','#fde7a4',[['上野動物園','お昼寝の前に、どこまで見られる？'],['葛西臨海水族園','暗い所をこわがる子でも、平気？'],['代々木公園','思いきり走るなら、どのあたり？']]],
  ['ブリスベン','#fad5cd',[['サウスバンク','水あそび、2歳はどこなら安心？'],['ローンパイン・コアラ・サンクチュアリ','コアラを見て、何分くらいもつ？'],['ニューファーム・パーク','朝と夕方、どっちが遊びやすい？']]]];
-$('slide').innerHTML=TOWNS.map(([n,c,q])=>`<article class="place" style="background:${c}"><h4>${n}</h4><ul>${q.map(([p,t])=>`<li><span>${p}</span><b>${t}</b></li>`).join('')}</ul></article>`).join('')+'<article class="place last" style="background:#e6f3da"><h4>次は、あなたの街。</h4><p>「あそこ、うちの子の歳でも楽しめる？」が思い浮かんだら、街の名前を教えてください。</p><a class="cta" href="#join">うちの街を伝える</a></article>';
+$('slide').innerHTML=TOWNS.map(([n,c,q])=>`<article class="place" style="background:${c}"><h4>${n}</h4><ul>${q.map(([p,t])=>`<li><span>${p}</span><b>${t}</b></li>`).join('')}</ul></article>`).join('')+'<article class="place last" style="background:#e6f3da"><h4>次は、あなたの街。</h4><p>「あそこ、うちの子でも楽しめるかな」と思う場所があれば、街の名前を教えてください。</p><a class="cta" href="#join">うちの街を伝える</a></article>';
 const cards=[...$('slide').children];
 chips($('cs'),[...TOWNS.map(t=>t[0]),'あなたの街'],i=>$('slide').scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 const which=()=>{const S=$('slide'),end=S.scrollLeft+S.clientWidth>=S.scrollWidth-4;let k=0;cards.forEach((c,i)=>{if(c.offsetLeft-cards[0].offsetLeft<=S.scrollLeft+c.offsetWidth/2)k=i});pressed($('cs'),end?cards.length-1:k)};
 $('slide').addEventListener('scroll',which,{passive:true});which();
 
 /* 残してみる */
-let ka=2,kg=0;const FITS=['まだ早かった','ちょうどよかった','もう物足りない'],GOODS=[1,0,2];
-function keep(){const p=$('kw').value.trim()||'光の森まつり',g=GOODS[kg];$('ka').textContent=ka+'歳';$('to').textContent=g===1?`次に${ka}歳になる子へ、おさがり`:g?'もっと小さい子の親が、助かります':'「まだ早い」も、次の親が助かります';$('kp').textContent=p;$('kp').setAttribute('font-size',Math.min(9,46/[...p].length));$('kg').textContent=FITS[g]}
+let ka=2,kg=0;const FITS=['まだ早かった','ちょうどよかった','物足りなかった'],GOODS=[1,0,2];
+function keep(){const p=$('kw').value.trim()||'光の森まつり',g=GOODS[kg];$('ka').textContent=ka+'歳';$('to').textContent=g===1?`次に${ka}歳になる子へ、おさがり`:g?'もっと小さい子の家族に、役立ちます':'「まだ早かった」も、次の家族に役立ちます';$('kp').textContent=p;$('kp').setAttribute('font-size',Math.min(9,46/[...p].length));$('kg').textContent=FITS[g]}
 chips($('kages'),[0,1,2,3,4,5].map(a=>a+'歳'),i=>{ka=i;pressed($('kages'),i);keep()});chips($('goods'),GOODS.map(g=>FITS[g]),i=>{kg=i;pressed($('goods'),i);keep()});pressed($('kages'),2);pressed($('goods'),0);$('kw').oninput=keep;keep();
 
 /* 今週の一問 */
@@ -474,9 +474,9 @@ const ASK=[['1歳','はじめて言えたことばは？',[['バナナ。ママ�
  ['3歳','最近の「なんで？」は何？',[['なんで、パパにはひげがあるの？','パリ'],['なんで、雪はしょっぱくないの？','札幌'],['なんで、あしたは今日じゃないの？','シンガポール']],'例：なんで、空は青いの？']];
 const reply=(t,c,my)=>{const l=document.createElement('li'),b=document.createElement('span');l.textContent=my?t:`「${t}」`;b.textContent=c;if(my)l.className='my';l.append(b);return l};
 let qn=1;
-function ask(i){qn=i;pressed($('qs'),i);const[,q,a,ph]=ASK[i];$('qt').textContent=q;$('qa').replaceChildren(...a.map(([t,c])=>reply(t,`${c}、${ASK[i][0]}の親`)));$('qi').value='';$('qi').placeholder=ph}
+function ask(i){qn=i;pressed($('qs'),i);const[,q,a,ph]=ASK[i];$('qt').textContent=q;$('qa').replaceChildren(...a.map(([t,c])=>reply(t,`${c}、${ASK[i][0]}の子の親`)));$('qi').value='';$('qi').placeholder=ph}
 chips($('qs'),ASK.map(a=>a[0]),ask);ask(1);
-$('qf').onsubmit=e=>{e.preventDefault();const t=$('qi').value.trim();if(!t)return $('qi').focus();$('qa').querySelector('.my')?.remove();$('qa').prepend(reply(`「${t}」`,`うち、${ASK[qn][0]}の親`,1));$('qi').value=''};
+$('qf').onsubmit=e=>{e.preventDefault();const t=$('qi').value.trim();if(!t)return $('qi').focus();$('qa').querySelector('.my')?.remove();$('qa').prepend(reply(`「${t}」`,'うち',1));$('qi').value=''};
 
 /* くらし: 困りごとに、同い年の親が答える */
 const WORRY=[['歯みがき','歯みがき、毎晩泣いて逃げます',[['ぬいぐるみの歯を、先にみがく','ブリスベン'],['歯ブラシを2本出して、選んでもらう','大阪']],['3歳になったら、自分でやりたがるよ','パリ'],'例：歌を1曲うたう'],
@@ -484,10 +484,10 @@ const WORRY=[['歯みがき','歯みがき、毎晩泣いて逃げます',[['ぬ
  ['寝る前','電気を消すと、起きてきます',[['部屋の電気に、おやすみを言って回る','バンコク'],['絵本は2冊、と先に決める','札幌']],['お昼寝をやめたら、すっと寝たよ','シンガポール'],'例：明日の話を1つする'],
  ['移動中','電車で、じっとしていられません',[['シールと紙だけ、かばんに入れる','ニューヨーク'],['窓から見える、赤い物さがし','福岡']],['しりとりができると、ぐっと楽だよ','台北'],'例：小さい声で歌う']];
 function worry(i){pressed($('kinds'),i);const[,w,same,up,ph]=WORRY[i];$('worry').innerHTML=`${HEAD('#ffd65c',1)}<p>${w}</p>`;
- $('tips').innerHTML='<h4>同い年の親から</h4><ul id="same"></ul><h4>ひとつ上の子の親から</h4><ul class="up" id="up"></ul>';
- $('same').append(...same.map(([t,c])=>reply(t,`${c}、2歳の親`)));$('up').append(reply(up[0],`${up[1]}、3歳の親`));$('li').value='';$('li').placeholder=ph}
+ $('tips').innerHTML='<h4>同い年の子の親から</h4><ul id="same"></ul><h4>ひとつ上の子の親から</h4><ul class="up" id="up"></ul>';
+ $('same').append(...same.map(([t,c])=>reply(t,`${c}、2歳の子の親`)));$('up').append(reply(up[0],`${up[1]}、3歳の子の親`));$('li').value='';$('li').placeholder=ph}
 chips($('kinds'),WORRY.map(w=>w[0]),worry);worry(0);
-$('lf').onsubmit=e=>{e.preventDefault();const t=$('li').value.trim();if(!t)return $('li').focus();$('same').querySelector('.my')?.remove();$('same').prepend(reply(`「${t}」`,'うち、2歳の親',1));$('li').value=''};
+$('lf').onsubmit=e=>{e.preventDefault();const t=$('li').value.trim();if(!t)return $('li').focus();$('same').querySelector('.my')?.remove();$('same').prepend(reply(`「${t}」`,'うち',1));$('li').value=''};
 
 /* 18歳まで */
 const LIFE={3:'園に行きたくない朝の話をする。',4:'「なんで？」に、世界中の親が困っている。',5:'自転車にいつ乗れたか、読み比べる。',6:'ランドセルの国と、リュックの国がある。',7:'はじめての宿題。国で、こんなに違う。',8:'2歳の時に残した場所で、今年の2歳が遊んでいる。',10:'「一人で行ける」が、少しずつ増えていく。',12:'親より、友だちの話が多くなる。',13:'部屋のドアが、閉まるようになる。',15:'それぞれの道が、分かれはじめる。',17:'小さかった頃の声を、親だけで読み返す。',18:'違う街で育った子たちが、同じ年に18歳になる。'};
