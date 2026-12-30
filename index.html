@@ -105,6 +105,10 @@ header.on{border-color:var(--line)}
 .bub{position:absolute;z-index:2;width:max-content;max-width:min(300px,68%);word-break:auto-phrase;padding:10px 16px;border-radius:20px;background:#fff;font-weight:700;font-size:16px;line-height:1.55;pointer-events:none;transform:translate(-50%,calc(-100% - var(--gap)))}
 .bub::after{content:'';position:absolute;left:calc(50% + var(--tip));bottom:-7px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:3px}
 .bub.under{transform:translate(-50%,var(--gap))}.bub.under::after{bottom:auto;top:-7px}
+.ghost{position:absolute;width:clamp(44px,9.9%,96px);transform:translate(-50%,-50%)}
+.bub.mid{transform:translate(-50%,-50%)}.bub.mid::after{display:none}
+.tcard .cta{margin-top:22px;align-self:flex-start}
+@media(max-width:820px){.bub{font-size:14px;padding:7px 12px;max-width:78%}}
 .dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#bf8c68}
 .tcard{padding:clamp(22px,2.8vw,34px);display:flex;flex-direction:column}
 .tcard h3{font-size:22px}
@@ -114,23 +118,11 @@ header.on{border-color:var(--line)}
 .ages li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
 .ages li.on{color:var(--green);font-weight:700}
 .ages li.none{color:#6b7280}
-.yours{margin-top:clamp(56px,6vw,76px)}
 .stay{max-width:900px;margin:34px auto 0;padding:26px clamp(20px,3vw,30px);border-radius:28px;background:#d4edf7}.stay h3{font-size:clamp(18px,2.4vw,24px);margin-bottom:6px}.stay a{font-weight:700;white-space:nowrap}
 #event{scroll-margin-top:24px}
 .ans{margin-top:clamp(44px,5vw,64px)}.ans h3{font-size:clamp(22px,2.8vw,30px);margin-bottom:6px}.ans p{max-width:34em}
 
 .yhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.yours .yhead h3{font-size:clamp(22px,2.8vw,30px)}
-.slide{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -24px 14px;padding:4px 24px;scroll-padding-inline:24px;scrollbar-width:none}
-.slide:focus-visible{outline:0}.yours:has(.slide:focus-visible) .chips [aria-pressed=true]{outline:3px solid var(--navy);outline-offset:3px}
-.slide::-webkit-scrollbar{display:none}
-.place{flex:0 0 min(620px,86%);min-width:0;scroll-snap-align:start;border-radius:32px;padding:clamp(22px,3vw,34px)}
-.place h4{margin:0 0 14px;font-size:24px;line-height:1.4}
-.place li{background:#fff;border-radius:20px;padding:13px 20px;margin-top:10px;line-height:1.6}
-.place li span{display:block;font-size:15px;color:var(--green);font-weight:700}
-.place li b{font-size:18px;word-break:auto-phrase}
-.place.last{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
-.place.last h4{margin:0;font-size:clamp(23px,2.6vw,30px)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:0 28px;margin-top:28px}
 .duo>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
 .duo h3{font-size:22px}.duo p{line-height:1.8}
@@ -305,19 +297,11 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <section class="sec wrap" id="map">
 <h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くにどんな遊び場があるかは、調べればわかります。でも「今のこの子でも楽しめるかな？」は、なかなかわかりません。そんな時に参考になるのが、同い年の子を連れて行った家族の声です。</p>
-<div class="ans"><h3>「行ってきました」の声が、地図に残る。</h3><p>地図の服をひらくと、先に行った家族のひとことが読めます。同じ公園でも、1歳と5歳では遊び方が違うので、歳を選ぶと、同じ歳の子の声だけになります。</p></div>
+<div class="ans"><div class="yhead"><h3>「行ってきました」の声が、地図に残る。</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div><p>街を選んで、地図の服を押すと、先に行った家族のひとことが読めます。同じ公園でも、1歳と5歳では遊び方が違うので、歳でも選べます。</p></div>
 <div class="chips agepick" id="ages" style="margin-top:26px" role="group" aria-label="子どもの歳"></div>
-<div class="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true">
-<g fill="#bfe0ae"><path d="M470 30C570 0 700 40 716 130 726 214 650 250 566 236 480 222 408 60 470 30Z"/><path d="M-20 60C60 20 160 50 172 120 180 196 70 216-20 200Z"/><path d="M90 400C160 366 262 390 270 460 276 530 170 560 100 530 50 508 48 420 90 400Z"/><path d="M600 420C680 390 780 420 780 480V580H590C560 540 560 440 600 420Z"/></g>
-<g stroke="#fff" fill="none" stroke-linecap="round"><g stroke-width="11"><path d="M-10 270C200 230 480 320 780 260"/><path d="M250-10C230 180 310 380 262 580"/><path d="M560 250C540 360 580 460 552 580"/><path d="M-10 376C180 400 460 350 780 390"/></g><g stroke-width="6"><path d="M120 200 100 390"/><path d="M190 60 246 80"/><path d="M250 150 420 130"/><path d="M320 268 300 480 552 470"/><path d="M640 268 660 390"/><path d="M400 280 480 380"/></g></g>
-<path d="M420-20C330 110 470 210 372 320 300 410 430 470 400 590" stroke="#a3daf2" stroke-width="34" fill="none"/>
-<g stroke="#fff" stroke-width="13" fill="none"><path d="M392 283 440 288"/><path d="M318 379 400 373"/></g>
-<path d="M356 366H378M350 386H382" stroke="#b98a68" stroke-width="3"/>
-<g fill="#e2d8b8"><path d="M20 300h30v26H20zM62 304h26v22H62zM140 292h34v30h-34zM186 300h30v24h-30zM140 336h28v24h-28zM286 176h32v28h-32zM330 180h26v24h-26zM284 30h34v26h-34zM326 60h26v30h-26zM440 412h32v28h-32zM486 418h34v26h-34zM440 500h40v26h-40zM584 300h30v26h-30zM690 300h32v28h-32zM586 344h34v24h-34zM692 344h26v24h-26zM470 312h30v26h-30zM508 318h28v26h-28zM196 214h30v24h-30zM322 510h34v26h-34z"/></g>
-<g fill="#8cba7a"><circle cx="500" cy="80" r="13"/><circle cx="528" cy="62" r="17"/><circle cx="684" cy="150" r="15"/><circle cx="660" cy="186" r="19"/><circle cx="500" cy="160" r="12"/><circle cx="30" cy="96" r="16"/><circle cx="150" cy="164" r="13"/><circle cx="112" cy="500" r="16"/><circle cx="238" cy="430" r="13"/><circle cx="730" cy="450" r="17"/><circle cx="626" cy="536" r="14"/></g>
-</svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
+<div class="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true" id="land2"></svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
 <div class="tcard" aria-live="polite" id="place"></div></div>
-<p class="note" style="margin-top:14px">この街と声は、説明のために作った架空の例です。</p>
+<p class="note" style="margin-top:14px">場所は本物ですが、声は説明のために作った例です。地図も、大まかな絵です。</p>
 <div class="ans" id="event"><h3>週末のイベントも、歳に合わせて。</h3><p>お祭りや人形劇は、行ってみないとわからないことも多いです。「連れて行こうかな、でもまだ早いかな」。そんな時、先に行った家族のひとことがあると助かります。</p></div>
 <div class="chips agepick" id="eages" style="margin-top:26px" role="group" aria-label="お子さんの歳"></div>
 <div class="events" id="events" aria-live="polite"></div>
@@ -330,10 +314,6 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <p class="lab">どうだった？</p><div class="chips" id="goods"></div>
 <p class="note">写真も、名前も、日付も出ません。閉まったり、変わったりした場所は、気づいた人が直せます。ここで書いた内容は、保存も送信もされません。</p></div></div>
 </details>
-<div class="yours"><div class="yhead"><h3>たとえば、あなたの街だったら？</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div>
-<p>どの街にも、行く前に聞いてみたい場所があります。2歳の子を連れて行くなら、僕はこんなことが気になります。</p>
-<div class="slide" id="slide" tabindex="0" role="region" aria-label="街ごとの例。横に動かせます"></div>
-<p class="note">場所は本物ですが、質問は説明のための例です。</p></div>
 </section>
 
 
@@ -440,40 +420,58 @@ function pass(i){turn=i;pressed($('relay'),i);const[,,,,,x,z]=RUN[i],on=RUN.slic
  $('next').textContent=i<2?'次の子へ、おさがりする':'はじめから見る'}
 $('next').onclick=()=>pass((turn+1)%3);pass(0);
 
-/* 街の地図 */
-const AGES=[0,1,2,3,5,8],PLACES=[
- ['森の遊び場',600,110,FOREST,'M20 4 8 20H14L5 32H35L26 20H32ZM20 32V38'],
- ['木かげの散歩道',74,140,{0:'日かげが続いて、ベビーカーでよく寝る',1:'どんぐりを拾うたびに、止まる',2:'犬に会うたび、しゃがんであいさつ'},'M20 38V22M20 24C8 24 6 14 12 10 14 2 26 2 28 10 34 14 32 24 20 24'],
- ['川ぞいの砂場',330,452,{1:'砂をさわって、ふしぎそうにしていた',2:'スコップ1本で、1時間',3:'となりの子と、いっしょに川を掘った'},'M10 16H30L27 33H13ZM11 16Q20 2 29 16'],
- ['浅い水あそび場',372,84,{2:'ひざ下の深さで、ずっと遊べた',3:'着がえは2組いる',5:'石を運んで、ダムを作り始めた'},'M5 14q5-7 10 0t10 0 10 0M5 27q5-7 10 0t10 0 10 0'],
- ['雨の日の図書館',180,262,{0:'床に寝ころべて、おむつ台もある',1:'くつを脱いで、ごろごろ読める',2:'乗り物の本が、低い棚にある',5:'自分のカードを作れて、うれしそう',8:'一人で本を選んで、戻ってこない'},'M20 12C14 8 9 8 6 10V30C10 28 16 28 20 32 24 28 30 28 34 30V10C31 8 26 8 20 12V32'],
- ['電車が見える橋',414,360,{2:'30分、動きませんでした',3:'電車の色を、全部おぼえた'},'M9 6H31V26H9ZM9 16H31M13 35 16 26M27 35 24 26'],
- ['そり遊びの丘',176,466,{3:'坂がゆるくて、最初のそりに良い',5:'10回登って、帰りは熟睡',8:'奥の急な坂が、ちょうどいい'},'M3 32Q20 2 37 32Z'],
- ['窓の広いカフェ',650,316,{0:'ベビーカーのまま入れて、席が広い',1:'小さいスプーンを出してくれた'},'M8 12H27V24Q27 32 18 32 8 32 8 24ZM27 15Q36 15 33 21 31 24 27 23']];
-let age=2,pl=0;
-function town(focus,drop){pressed($('ages'),AGES.indexOf(age));if(!(age in PLACES[pl][3]))pl=PLACES.findIndex(p=>age in p[3]);
+/* 街の地図: 場所は本物、声と位置は説明用 */
+const TREE='M20 38V22M20 24C8 24 6 14 12 10 14 2 26 2 28 10 34 14 32 24 20 24',PINE='M20 4 8 20H14L5 32H35L26 20H32ZM20 32V38',PAIL='M10 16H30L27 33H13ZM11 16Q20 2 29 16',WAVE='M5 14q5-7 10 0t10 0 10 0M5 27q5-7 10 0t10 0 10 0',BOOK='M20 12C14 8 9 8 6 10V30C10 28 16 28 20 32 24 28 30 28 34 30V10C31 8 26 8 20 12V32',PAW='M20 20C12 20 8 34 16 34 18 34 22 34 24 34 32 34 28 20 20 20M7 17v3M15 7v4M25 7v4M33 17v3',FISH='M5 20Q16 6 28 20 16 34 5 20M28 20 36 12V28ZM13 18v.01',TENT='M20 5 5 18V34H35V18ZM16 34Q16 24 20 22 24 24 24 34',BERRY='M20 12Q4 10 10 22 14 33 20 36 26 33 30 22 36 10 20 12M20 12V5M15 20v.01M24 20v.01M20 27v.01',TOY='M6 20H34V32H6ZM12 20V9H23L27 20M13 36v.01M27 36v.01';
+const AGES=[0,1,2,3,5,8],CITY=[
+ ['ミュンヘン',[
+  ['ヘラブルン動物園',600,112,{1:'ゾウより、落ち葉に夢中',2:'ゾウの前で30分。半分だけ見た',3:'地図を持って、先頭を歩いた',5:'一周しても、まだ帰らない'},PAW],
+  ['Märchenbazar（冬の市）',150,122,{0:'抱っこひもから、灯りをじっと見た',2:'灯りを見るたび「きれい！」',5:'自分で注文して、とても得意げ',8:'おこづかいで、おみやげを選んだ'},TENT],
+  ['英国庭園',430,300,{0:'木かげで、2時間お昼寝',1:'カモを追って、歩く練習',2:'カモを追いかけて、ずっと走った',8:'自転車で、端から端まで'},TREE],
+  ['国際青少年図書館',120,482,{2:'同じ絵本を、5回読んだ',3:'絵本を抱えて、離さない',5:'読めない文字も、絵で楽しんだ',8:'一人で選んで、戻ってこない'},BOOK],
+  ['いちご畑',610,486,{1:'赤い実を、ぎゅっとにぎった',2:'かごより、口に入る数が多い',3:'「赤いのだけ」と、選んで摘めた'},BERRY]],
+  'M330-20C250 90 400 170 310 290 240 390 340 460 300 580',
+  '<path d="M390 190C500 170 560 250 540 340 520 420 400 400 380 330 360 260 340 200 390 190Z"/><path d="M-20 40C80 10 240 40 240 130 240 210 60 220-20 200Z"/><path d="M540 420C640 390 780 410 780 480V580H520C500 520 480 440 540 420Z"/>',
+  '<g transform="translate(176 312)"><path d="M0 100V26H26V100ZM40 100V26H66V100Z" fill="#d9776a"/><path d="M22 54H44V100H22Z" fill="#e89a8c"/><path d="M-3 28Q-2 4 13 0 28 4 29 28ZM37 28Q38 4 53 0 68 4 69 28Z" fill="#8cba7a"/><path d="M13 0V-12M53 0V-12" stroke="#ffd65c" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><path d="M9 42h8v12H9zM49 42h8v12h-8z"/></g></g>'],
+ ['東京',[
+  ['上野動物園',590,108,{1:'動物より、ハトが気になる',2:'ゾウまで見て、お昼寝の時間',3:'キリンと、背くらべをした',8:'地図なしで、案内してくれた'},PAW],
+  ['代々木公園',140,128,{0:'シートの上で、寝返りした日',1:'芝生で、はだしデビュー',2:'広い芝生を、端まで走った',5:'自転車の練習を、がんばった'},TREE],
+  ['東京おもちゃ美術館',330,300,{0:'木のおもちゃを、ずっとにぎった',1:'積んではくずして、大笑い',2:'1時間、一度も泣かなかった',3:'「あと1回」が、10回続いた'},TOY],
+  ['お台場海浜公園',180,484,{2:'貝がらを、ポケットいっぱい',3:'波とおにごっこ',5:'砂で、大きなお城を作った'},PAIL],
+  ['葛西臨海水族園',610,470,{0:'青い水を、じっと見ていた',2:'マグロの前で、動かなくなった',3:'マグロと同じ向きに走った',5:'ペンギンの歩き方が、上手になった'},FISH]],
+  'M500-20C440 80 520 170 470 260 440 320 480 370 470 430',
+  '<path d="M-20 60C60 20 230 40 230 130 230 220 60 220-20 200Z"/><path d="M520 30C600 10 700 40 700 120 700 190 580 200 540 150 510 110 480 40 520 30Z"/>',
+  '<path d="M-20 580V430C90 380 180 410 260 430 360 450 420 390 520 410 620 430 690 390 780 400V580Z" fill="#a3daf2"/><g fill="#f4efdc"><path d="M90 450Q180 425 270 455 290 520 190 530 90 530 90 450Z"/><path d="M520 440Q620 410 700 440 730 510 620 520 510 510 520 440Z"/></g><g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M340 490q9-9 18 0t18 0 18 0M400 535q9-9 18 0t18 0 18 0M20 520q9-9 18 0t18 0"/></g><g transform="translate(610 230)" fill="none" stroke="#d9776a" stroke-linecap="round" stroke-linejoin="round"><path d="M0 120Q24 80 30 0 36 80 60 120" stroke-width="8"/><path d="M12 92H48M21 58H39" stroke-width="7"/><path d="M30 0V-22" stroke-width="5"/></g>'],
+ ['ブリスベン',[
+  ['ローマ・ストリート・パークランド',560,112,{1:'花のにおいを、全部かいだ',2:'トカゲを見つけて、しゃがんだ',3:'橋をわたっては、また戻る',5:'かくれんぼが、終わらない'},TREE],
+  ['マウント・クーサ植物園',150,120,{0:'葉っぱの影を、ずっと見ていた',2:'大きな葉っぱを、かさにした',8:'植物の名前を、メモしていた'},PINE],
+  ['サウスバンク',350,300,{1:'足だけ入って、大喜び',2:'水をくんでは、流して1時間',3:'着がえは、2組いる',5:'となりの子と、もう友だち'},WAVE],
+  ['ローンパイン・コアラ・サンクチュアリ',140,480,{0:'コアラと同じ時間に、お昼寝',2:'コアラは5分、カンガルーは30分',3:'コアラに、小声でおやすみ',8:'帰りの車で、コアラの絵をかいた'},PAW],
+  ['ニューファーム・パーク',610,478,{0:'日かげが気持ちよくて、長居した',1:'芝生を、どこまでも歩いた',2:'木の根っこで、電車ごっこ',5:'木登りに、はじめて成功'},PAIL]],
+  'M-20 330C110 270 180 380 250 330 330 270 250 190 350 180 470 170 420 350 500 370 590 390 560 270 660 260 720 254 740 290 790 280',
+  '<path d="M-20 30C80 0 260 40 250 130 240 220 60 210-20 210Z"/><path d="M470 40C560 10 690 40 690 110 690 180 540 190 490 150 450 110 420 60 470 40Z"/><path d="M-20 410C80 380 250 400 260 480 260 560 100 580-20 580Z"/><path d="M500 440C600 410 780 420 780 500V580H490C470 520 460 450 500 440Z"/>',
+  '<g transform="translate(396 480)"><path d="M-6 0-26 58M6 0 26 58" stroke="#b98a68" stroke-width="7" stroke-linecap="round"/><circle r="42" fill="#faf8ef" stroke="#f5b0a3" stroke-width="8"/><path d="M-42 0H42M0-42V42M-30-30 30 30M30-30-30 30" stroke="#f5b0a3" stroke-width="4"/><g fill="#ffd65c"><circle cx="42" r="8"/><circle cx="-42" r="8"/><circle cy="42" r="8"/><circle cy="-42" r="8"/></g></g><g transform="translate(700 340)"><path d="M0 70Q-8 30 6 0" stroke="#b98a68" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M6 0Q-20-22-40 2M6 0Q30-24 48 2M6 0Q-10-36-28-32M6 0Q20-36 38-30" stroke="#8cba7a" stroke-width="10" fill="none" stroke-linecap="round"/></g>'],
+ ['あなたの街',null,'M420-20C330 110 470 210 372 320 300 410 430 470 400 590','<path d="M470 30C570 0 700 40 716 130 726 214 650 250 566 236 480 222 408 60 470 30Z"/><path d="M-20 60C60 20 160 50 172 120 180 196 70 216-20 200Z"/><path d="M90 400C160 366 262 390 270 460 276 530 170 560 100 530 50 508 48 420 90 400Z"/><path d="M600 420C680 390 780 420 780 480V580H590C560 540 560 440 600 420Z"/>','']];
+const ROADS='<g stroke="#fff" fill="none" stroke-linecap="round"><g stroke-width="11"><path d="M-10 270C200 230 480 320 780 260"/><path d="M250-10C230 180 310 380 262 580"/><path d="M560 250C540 360 580 460 552 580"/><path d="M-10 376C180 400 460 350 780 390"/></g><g stroke-width="6"><path d="M120 200 100 390"/><path d="M250 150 420 130"/><path d="M640 268 660 390"/></g></g>',HOMES='<path d="M20 300h30v26H20zM62 304h26v22H62zM186 300h30v24h-30zM140 336h28v24h-28zM284 30h34v26h-34zM326 60h26v30h-26zM584 300h30v26h-30zM690 300h32v28h-32zM692 344h26v24h-26zM470 216h30v26h-30zM508 222h28v26h-28zM196 214h30v24h-30z" fill="#e2d8b8"/>',WOODS='<g fill="#8cba7a"><circle cx="30" cy="96" r="16"/><circle cx="58" cy="176" r="12"/><circle cx="212" cy="160" r="13"/><circle cx="528" cy="62" r="16"/><circle cx="660" cy="146" r="17"/></g>';
+let town1=0,PLACES=CITY[0][1],age=2,pl=0;
+const SHIRTPIN=(f,k,d)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="${SHIRT}" fill="${f}" stroke="${f==='#ffd65c'?'#fff':f}" stroke-width="6" stroke-linejoin="round"/><path transform="translate(40 50)" d="${d}" fill="none" stroke="${k}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function pickCity(i){town1=i;const[,p,w,g,x]=CITY[i];pressed($('cs'),i);PLACES=p;pl=p?p.findIndex(q=>age in q[3]):0;
+ $('land2').innerHTML=`<g fill="#bfe0ae">${g}</g>${ROADS}${HOMES}<path d="${w}" stroke="#a3daf2" stroke-width="34" fill="none" stroke-linecap="round"/>${WOODS}${x}`;town(0,1)}
+function town(focus,drop){pressed($('ages'),AGES.indexOf(age));const b=$('bub'),W=$('pins').parentNode.clientWidth;$('pins').classList.toggle('drop',!!drop);
+ if(!PLACES){$('pins').innerHTML=[[130,120],[590,120],[150,470],[640,480]].map(([x,y],i)=>`<span class="ghost" style="left:${x/7.6}%;top:${y/5.6}%">${SHIRTPIN('#faf8ef','#2e7d45','M12 13Q13 4 21 4 30 5 29 13 28 19 20 23V27M20 35v.01')}</span>`).join('');
+  b.textContent='あなたの街の声を、待っています';b.className='bub mid';b.style.left=b.style.top='50%';
+  $('place').innerHTML=`<h3>次は、あなたの街。</h3><p style="margin-top:10px">「あそこ、うちの子でも楽しめるかな」と思う場所があれば、街の名前を教えてください。</p><a class="cta" href="#join">うちの街を伝える</a>`;return}
+ if(!(age in PLACES[pl][3]))pl=PLACES.findIndex(p=>age in p[3]);
  const w=9+age*.45;
- $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(44px,${w}%,96px);animation-delay:${i*90}ms"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="${SHIRT}" fill="${on?'#2e7d45':'#ffd65c'}" stroke="${on?'#2e7d45':'#fff'}" stroke-width="6" stroke-linejoin="round"/><path transform="translate(40 50) scale(1)" d="${d}" fill="none" stroke="${on?'#fff':'#293550'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:`<span class="dot" style="${at}"></span>`}).join('');
+ $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(44px,${w}%,96px);animation-delay:${i*90}ms">${SHIRTPIN(on?'#2e7d45':'#ffd65c',on?'#fff':'#293550',d)}</button>`:`<span class="dot" style="${at}"></span>`}).join('');
  $('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>{pl=+b.dataset.i;town(1)});
  if(focus)$('pins').querySelector(`[data-i="${pl}"]`).focus({preventScroll:true});
- $('pins').classList.toggle('drop',!!drop);
- const[n,x,y,v]=PLACES[pl],b=$('bub');b.textContent=`「${v[age]}」`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';
- const W=$('pins').parentNode.clientWidth,c=x/760*W,h=b.offsetWidth/2,l=Math.max(h+10,Math.min(W-h-10,c));b.style.left=l+'px';b.style.setProperty('--tip',c-l+'px');b.style.setProperty('--gap',$('pins').querySelector(`[data-i="${pl}"]`).offsetWidth/2+10+'px');
+ const[n,x,y,v]=PLACES[pl];b.textContent=`「${v[age]}」`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';b.style.left='0';
+ const c=x/760*W,h=b.offsetWidth/2,l=Math.max(h+10,Math.min(W-h-10,c));b.style.left=l+'px';b.style.setProperty('--tip',c-l+'px');b.style.setProperty('--gap',$('pins').querySelector(`[data-i="${pl}"]`).offsetWidth/2+10+'px');
  const miss=AGES.filter(a=>!(a in v)&&a>age)[0];
- $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声</p><ul class="ages">${Object.keys(v).map(a=>`<li class="${+a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}${miss?`<li class="none"><span>${miss}歳</span><span>まだ声がありません</span></li>`:''}</ul>`}
-chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town(0,1)});town();
+ $('place').innerHTML=`<h3>${n}</h3><p class="from">連れて行った家族の声（例）</p><ul class="ages">${AGES.filter(a=>a in v||a===miss).map(a=>a===miss?`<li class="none"><span>${a}歳</span><span>まだ声がありません</span></li>`:`<li class="${a===age?'on':''}"><span>${a}歳</span><span>${v[a]}</span></li>`).join('')}</ul>`}
+chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town(0,1)});chips($('cs'),CITY.map(c=>c[0]),pickCity);pickCity(0);
 addEventListener('resize',()=>town());document.fonts?.ready.then(()=>town());
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();town(0,1)}},{threshold:.35}).observe($('pins').parentNode);
-
-/* 街のスライド: 実在の場所には、架空の声を付けない。質問だけにする */
-const TOWNS=[['ミュンヘン','#d4edf7',[['ヘラブルン動物園','2歳の足で、どこまで回れる？'],['Märchenbazar（冬の市）','夕方の人混み、ベビーカーで行ける？'],['いちご畑','自分で摘める？ それとも、食べるだけ？']]],
- ['東京','#fde7a4',[['上野動物園','お昼寝の前に、どこまで見られる？'],['葛西臨海水族園','暗い場所をこわがる子でも、平気？'],['代々木公園','思いきり走るなら、どのあたり？']]],
- ['ブリスベン','#fad5cd',[['サウスバンク','水あそび、2歳はどこなら安心？'],['ローンパイン・コアラ・サンクチュアリ','コアラを見て、何分くらいもつ？'],['ニューファーム・パーク','朝と夕方、どっちが遊びやすい？']]]];
-$('slide').innerHTML=TOWNS.map(([n,c,q])=>`<article class="place" style="background:${c}"><h4>${n}</h4><ul>${q.map(([p,t])=>`<li><span>${p}</span><b>${t}</b></li>`).join('')}</ul></article>`).join('')+'<article class="place last" style="background:#e6f3da"><h4>次は、あなたの街。</h4><p>「あそこ、うちの子でも楽しめるかな」と思う場所があれば、街の名前を教えてください。</p><a class="cta" href="#join">うちの街を伝える</a></article>';
-const cards=[...$('slide').children];
-chips($('cs'),[...TOWNS.map(t=>t[0]),'あなたの街'],i=>$('slide').scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
-const which=()=>{const S=$('slide'),end=S.scrollLeft+S.clientWidth>=S.scrollWidth-4;let k=0;cards.forEach((c,i)=>{if(c.offsetLeft-cards[0].offsetLeft<=S.scrollLeft+c.offsetWidth/2)k=i});pressed($('cs'),end?cards.length-1:k)};
-$('slide').addEventListener('scroll',which,{passive:true});which();
 
 /* 残してみる */
 let ka=2,kg=0;const FITS=['まだ早かった','ちょうどよかった','物足りなかった'],GOODS=[1,0,2];
