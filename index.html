@@ -121,6 +121,11 @@ header.on{border-color:var(--line)}
 .place li b{font-size:18px;word-break:auto-phrase}
 .place.last{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
 .place.last h4{margin:0;font-size:clamp(23px,2.6vw,30px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:0 28px;margin-top:28px}
+.duo>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+.duo h3{font-size:22px}.duo p{line-height:1.8}
+.duo>div>p{margin:6px 0 18px}
+.stage>h3 .tag{vertical-align:middle;margin-left:6px}
 .try{margin-top:30px}
 .try summary{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;border-radius:27px;background:#ffd65c;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
 .try summary::-webkit-details-marker{display:none}
@@ -239,11 +244,12 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 }
 @media(max-width:430px){.help .chips button{flex:1 1 40%}}
 @media(max-width:820px){
- .events,.pair{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:4px 24px;scroll-padding-inline:24px;scrollbar-width:none}
- .events::-webkit-scrollbar,.pair::-webkit-scrollbar{display:none}
- .events>.ev,.pair>div{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+ .events,.pair,.duo{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:4px 24px;scroll-padding-inline:24px;scrollbar-width:none}
+ .duo::-webkit-scrollbar,.events::-webkit-scrollbar,.pair::-webkit-scrollbar{display:none}
+ .events>.ev,.pair>div,.duo>div{flex:0 0 84%;min-width:0;scroll-snap-align:start}
  .pair{margin-left:-6px}.pair{padding-left:6px;scroll-padding-left:6px}
  .stage{padding-bottom:44px}
+ .duo>div{flex-basis:90%;display:flex;flex-direction:column}.duo{align-items:flex-start}.pair>div{padding:18px 20px 22px}.pair svg{height:120px;margin-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -257,7 +263,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <header id="top"><div class="wrap bar"><a class="home" href="#top"><svg width="46" height="40" aria-hidden="true"><use href="#logo"/></svg><b>おないどし</b></a><span class="tag">開発中</span>
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>メニュー</button>
-<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#life">困りごと</a><a href="#pass">おさがり</a><a href="#plan">これから</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
+<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#pass">おさがり</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
 
 <main>
 <section class="wrap hero">
@@ -323,39 +329,40 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <p class="note" style="margin-top:14px">イベントと声は、説明のために作った架空の例です。</p>
 </section>
 
-<section class="sec wrap split" id="life">
-<div><h2>「うちだけ？」に、<br>同い年の親が答える。</h2><p class="lead">歯みがきで泣く。服を着てくれない。同じ歳の子がいる親は、ちょうど同じことで困っています。だから「うちはこうした」が、そのまま使えます。</p><p class="lead">ひとつ上の子の親からは、「そのうち、こうなるよ」も届きます。うまくいった工夫は、来年2歳になる子の親へ、おさがりになります。</p></div>
-<div class="q help"><div class="chips" id="kinds"></div>
-<div class="say" id="worry"></div><div id="tips" aria-live="polite"></div>
-<form id="lf"><label for="li">うちは、こうしてる</label><div><input id="li" maxlength="24" autocomplete="off"><button>残す</button></div><p class="note" style="margin-top:10px;font-weight:500">声は架空の例です。書いた内容は、保存も送信もされません。</p></form></div>
-</section>
 
 <section class="sec" id="pass">
-<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">残した声は、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
+<div class="wrap"><h2>物ではなく、<br>経験のおさがり。</h2><p class="lead">公園の声も、イベントの声も、読まれて終わりではありません。小さくなった服を渡すように、次に2歳になる子の親へ届きます。渡すたびに、親の声がワッペンのように増えていきます。</p>
 <div class="pass"><svg viewBox="0 0 720 256" role="img" aria-label="同じ1枚の服が、年上の子から年下の子へ渡っていく" id="kids"></svg><div class="relay" id="relay"></div>
 <div class="told"><div aria-live="polite"><h3>森の遊び場、2歳のおさがり</h3><ul id="told"></ul></div><button type="button" class="cta" id="next"></button></div></div></div>
 </section>
 
 
-<section class="sec wrap split" id="ask">
-<div><h2>おまけに、<br>気軽な一問。</h2><p class="lead">週にひとつ、その歳ならではの質問が届きます。ひとことで答えると、ほかの街の親の答えが読めます。出かけない日も、ちょっとのぞきたくなる楽しみです。</p></div>
-<div class="q"><div class="chips" id="qs"></div><p class="wk">今週の一問</p><h3 id="qt"></h3><ul id="qa" aria-live="polite"></ul>
-<form id="qf"><label for="qi">うちは？</label><div><input id="qi" maxlength="24" autocomplete="off"><button>答える</button></div><p class="note" style="margin-top:10px;font-weight:500">質問と答えは、架空の例です。書いた答えは、保存も送信もされません。</p></form></div>
 
+<section class="sec wrap" id="more">
+<h2>プラスアルファで、<br>こんなことも。</h2>
+<div class="duo">
+<div id="life"><h3>「うちだけ？」に、同い年の親が答える</h3><p>歯みがきで泣く。服を着てくれない。ちょうど同じことで困っている親の、「うちはこうした」が読めます。</p>
+<div class="q help"><div class="chips" id="kinds"></div>
+<div class="say" id="worry"></div><div id="tips" aria-live="polite"></div>
+<form id="lf"><label for="li">うちは、こうしてる</label><div><input id="li" maxlength="24" autocomplete="off"><button>残す</button></div><p class="note" style="margin-top:10px;font-weight:500">声は架空の例です。書いた内容は、保存も送信もされません。</p></form></div></div>
+<div id="ask"><h3>週に一度の、気軽な一問</h3><p>その歳ならではの質問が届きます。ひとことで答えると、ほかの街の親の答えが読めます。</p>
+<div class="q"><div class="chips" id="qs"></div><p class="wk">今週の一問</p><h3 id="qt"></h3><ul id="qa" aria-live="polite"></ul>
+<form id="qf"><label for="qi">うちは？</label><div><input id="qi" maxlength="24" autocomplete="off"><button>答える</button></div><p class="note" style="margin-top:10px;font-weight:500">質問と答えは、架空の例です。書いた答えは、保存も送信もされません。</p></form></div></div>
+</div>
 </section>
 
 <section class="vow"><div class="wrap split"><h2>比べない。<br>競わない。<br>ひとりじゃない。</h2><ul><li>子どもの名前と写真は、登録しません</li><li>いいね、フォロワー数、順位はありません</li><li>家族が少ない街は、国の名前だけを出します</li><li>広告の場所を、おさがりに混ぜません</li></ul></div></section>
 
 <section class="sec wrap" id="plan">
-<h2>こんな構想を<br>しています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族といっしょに育てます。</p>
+<h2>こんな構想を<br>しています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族の声を聞きながら、形を変えていきます。</p>
 <ol class="stem">
 <li class="stage" style="--c:#ffd65c"><h3>最初の版</h3><p>近所に同い年がいなくても、1家族目から楽しめる3つです。</p>
 <p class="first"><a href="#view">世界の灯り</a>、<a href="#map">遊び場の地図</a>、おまけの<a href="#ask">一問</a>。イベントの声は、家族が増えた街から始めます。</p></li>
-<li class="stage" style="--c:#f5b0a3"><h3>家族が増えたら</h3><p>画面の中から、公園へ。会いたい人だけが会えるようにします。</p>
+<li class="stage" style="--c:#f5b0a3"><h3>家族が増えたら <span class="tag">アイデア</span></h3><p>画面の中から、公園へ。会いたい人どうしが、気軽に会えたらいいなと思っています。やり方は、まだ決めていません。</p>
 <div class="pair"><div style="background:#e6f3da"><svg viewBox="0 0 350 140" role="img" aria-label="3家族がそろい、あと1家族"><path d="M56 66C70 30 130 26 175 26S280 30 294 66M136 64C138 44 156 28 175 26 194 28 212 44 214 64" stroke="#2e7d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 27C158 28 147 19 146 5 161 4 173 12 174 27Z" fill="#8cba7a"/><path d="M176 26C177 11 189 4 204 5 203 19 192 27 176 26Z" fill="#2e7d45"/><ellipse cx="56" cy="96" rx="37" ry="33" fill="#ffd65c"/><ellipse cx="135" cy="96" rx="37" ry="33" fill="#f5b0a3"/><ellipse cx="214" cy="96" rx="37" ry="33" fill="#a9d6e8"/><ellipse cx="294" cy="96" rx="36" ry="32" fill="none" stroke="#2e7d45" stroke-width="3" stroke-dasharray="7 7"/><use href="#face" x="56" y="96"/><use href="#face" x="135" y="96"/><use href="#face" x="214" y="96"/></svg>
-<h4>おないどしの組</h4><p>同じ街に同い年がそろったら、3〜4家族の小さな組に。会うのは公園などの公共の場所だけで、2か月ごとに組が変わります。</p></div>
+<h4>おないどしの組</h4><p>同じ街に同い年がそろったら、3〜4家族くらいで公園に集まる。時々組み合わせが変わると、いろんな家族と話せて楽しいかもしれません。</p></div>
 <div style="background:#fbf0cd"><svg viewBox="0 0 350 140" role="img" aria-label="海外の街から日本へ、灯りがつながる"><path d="M50 104C110 4 236 4 296 92" stroke="#b98a68" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/><g transform="translate(172 31) rotate(6)"><path d="M-30 0C-10-9 18-9 32-1 18 7-10 9-30 0ZM-6-3-18-24H-10L10-4ZM-6 4-18 24H-10L10 4ZM-26-2-34-14H-28L-18-3Z" fill="#293550"/></g><ellipse cx="50" cy="108" rx="30" ry="27" fill="#ffd65c"/><ellipse cx="270" cy="108" rx="30" ry="27" fill="#f5b0a3"/><ellipse cx="316" cy="108" rx="30" ry="27" fill="#a9d6e8"/><use href="#face" x="50" y="108"/><use href="#face" x="267" y="108"/><use href="#face" x="319" y="108"/></svg>
-<h4>一時帰国のおないどし</h4><p>「2月、埼玉にいます」と出すと、その頃に近くにいる同い年の家族が見つかります。出すのは、月と県だけです。</p></div></div></li>
+<h4>一時帰国のおないどし</h4><p>別々の国に住むおないどしが、日本で会えたら面白そうです。「2月、埼玉にいます」くらいのゆるいお知らせで、帰る時期が近い家族と遊べたら。</p></div></div></li>
 <li class="stage" style="--c:#a9d6e8"><h3>18歳になるまで</h3><p>子どもが大きくなると、育児アプリは卒業します。おないどしは、毎年みんなで1つずつ進級します。</p>
 <div class="grow"><div class="fig"><svg id="fruit" viewBox="8 0 104 88" aria-hidden="true"><use href="#logo" x="8" width="104" height="90"/></svg></div>
 <div><output for="yr" id="grown"></output><input type="range" id="yr" min="2027" max="2042" value="2027" aria-label="2024年組の、これからの年"><div class="ends" aria-hidden="true"><span>2027年</span><span>2042年</span></div></div></div></li>
