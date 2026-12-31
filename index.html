@@ -67,17 +67,38 @@ header.on{border-color:var(--line)}
 .view{overflow:hidden;overflow:clip;position:relative}
 .pan{position:relative;width:max(100%,860px);transition:transform .6s ease}
 .pan>svg{width:100%;height:auto}
-.city{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border-radius:50%;background:radial-gradient(circle,#ffc21a 0,rgba(255,214,92,0) 66%);animation:lit .5s backwards}
-.city::after{content:'';position:absolute;inset:17px;border-radius:50%;background:#fff}
-.city.dim{pointer-events:none;transform:scale(.6)}
-.city[aria-pressed=true]::before{content:'';position:absolute;inset:7px;border-radius:50%;border:3px solid var(--green)}
-@keyframes lit{from{opacity:0;scale:.2}}
-.wbar{display:grid;grid-template-columns:auto 1fr;gap:18px 56px;align-items:center;margin-top:8px}
-.wbar .chips button{background:#fff}.wbar .chips button[aria-pressed=true]{background:var(--green)}
-.wbar h2{font-size:20px;margin-bottom:10px}
-.voice{background:#fff;border-radius:28px;padding:20px 26px;min-height:118px}
-.voice strong{display:block;font-size:clamp(19px,2.3vw,25px);line-height:1.5}
-.voice span{color:var(--green);font-weight:700;font-size:16px}
+.view{transition:opacity .45s}
+.pan>svg{display:block}
+.zoom .pan{transition:transform .65s cubic-bezier(.5,0,.8,.4)}.zoom .view{opacity:0;transition:opacity .4s .25s}
+.city{position:absolute;width:50px;padding:0;background:none;transform:translate(-50%,-50%);display:block}
+.city svg{width:100%;height:auto;display:block}
+.city span{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);padding:0 9px;border-radius:11px;background:#fff;font-weight:700;font-size:13px;line-height:22px;white-space:nowrap}
+.city.l span{left:auto;right:calc(100% - 2px);top:54%;transform:none}.city.r span{left:calc(100% - 2px);top:54%;transform:none}
+.city[aria-current=true]{z-index:2}.city[aria-current=true] span{background:var(--green);color:#fff}
+.city.none{opacity:.45}
+.wbub{position:absolute;z-index:3;left:0;top:0;width:max-content;max-width:min(330px,calc(100% - 24px));padding:12px 20px;border-radius:22px;background:#fff;text-align:left;font-size:18px;font-weight:700;line-height:1.5;animation:lit .4s backwards;word-break:auto-phrase}
+.wbub small{display:block;font-size:14px;color:var(--green)}
+.wbub::after{content:'';position:absolute;left:var(--tip);width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:3px;top:-6px}
+.wbub.up::after{top:auto;bottom:-6px}
+@keyframes lit{from{opacity:0;scale:.6}}
+.whead{display:grid;grid-template-columns:1fr auto;gap:16px 40px;align-items:end;padding-block:34px 14px}
+.whead h2{font-size:clamp(24px,2.9vw,34px);line-height:1.45}.whead p{margin-top:4px}
+.whead .lab{display:block;font-size:16px;margin-bottom:8px}
+.world .chips button{background:#fff}.world .chips button[aria-pressed=true]{background:var(--green)}
+#cs{margin-top:20px;flex-wrap:wrap}
+.tag1{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,52px);max-width:820px;margin:28px 0;padding:clamp(22px,3vw,34px) clamp(22px,4vw,48px);border-radius:32px;background:#e6f3da}
+.who1{width:clamp(96px,13vw,150px)}.who1 svg{width:100%;height:auto;display:block}
+.tag1 dl{margin:0}.tag1 dl div{display:grid;grid-template-columns:6.2em 1fr;gap:4px 14px;padding:9px 0;align-items:baseline}
+.tag1 dt{font-size:15px;font-weight:700;color:var(--green)}.tag1 dd{margin:0;font-size:18px;font-weight:700;line-height:1.55;word-break:auto-phrase}
+@media(max-width:820px){.tag1{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}.tag1 dl{width:100%}.tag1 dl div{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 0}.tag1 dd{font-size:17px}}
+.cbar{display:flex;align-items:center;gap:18px;margin:6px 0 16px}
+.cbar button{min-height:46px;padding:0 20px;border-radius:23px;background:var(--navy);color:#fff;font-weight:700;font-size:16px}
+.cbar h3{font-size:clamp(24px,3vw,32px);outline:0}
+#inside{animation:open .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes open{from{opacity:0;transform:scale(.82)}}
+.world .town{margin-top:0}
+@media(prefers-reduced-motion:reduce){.zoom .pan,.zoom .view{transition:none}#inside,.wbub{animation:none}}
+@media(max-width:820px){.whead{grid-template-columns:minmax(0,1fr);padding-block:26px 12px}.whead #ages{gap:6px}.whead #ages button{flex:1;padding:0;min-width:0}.city{width:44px}.wbub{font-size:16px;padding:9px 16px}#cs{gap:8px}#cs button{padding:0 14px}.cbar{gap:12px}.cbar button{padding:0 15px;font-size:15px}}
 .world .note{margin-top:16px}
 .bday{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;margin-top:20px;border-radius:32px;overflow:hidden;background:var(--navy);color:#fff}
 .bday>svg{width:100%;height:auto;padding:14px 0 14px 14px}
@@ -140,7 +161,6 @@ header.on{border-color:var(--line)}
 .went p{font-size:14px;line-height:1.7}
 @media(max-width:820px){.went div{flex-direction:column}.went input{flex:none;font-size:16px}}
 .ages .mine{display:block;font-weight:700;color:var(--navy);background:#fde7a4;border-radius:12px;padding:3px 12px;margin:2px 0 4px -12px}
-@media(max-width:820px){.ans:has(#cs){display:flex;flex-direction:column}.ans:has(#cs) .yhead{display:contents}#cs{order:3;margin-top:18px}}
 .diff{font-weight:700;font-size:18px;line-height:1.6;margin-top:14px}
 .key{display:flex;gap:18px;font-size:14px;margin-top:4px}
 .ages small,.key small{font-size:14px;font-weight:500;color:var(--navy);display:block;position:relative;padding-left:16px;line-height:1.6}
@@ -266,13 +286,11 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
  body{font-size:16px}
  .hero{flex-direction:column;align-items:center;gap:0}
  .hero>div{width:100%}.hero>svg{width:190px}
- .wbar,.town,.join,.pair,.grow,.told,.first,.three,.keep,.events{grid-template-columns:minmax(0,1fr)}
- .wbar .chips button{flex:1;padding:0 6px}
+ .town,.join,.pair,.grow,.told,.first,.three,.keep,.events{grid-template-columns:minmax(0,1fr)}
  .town{margin-inline:-12px}
  .relay button{font-size:14px;padding-inline:2px}.relay b{font-size:17px}
  .told{padding:22px}.told li b{font-size:17px}
  .agepick button{flex:1 1 17%;min-width:0;padding:0}
- #ages button{flex-basis:28%}
  .ev{display:grid;grid-template-columns:minmax(0,1fr)}
  .grow .fig{height:170px}
 }
@@ -297,7 +315,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <header id="top"><div class="wrap bar"><a class="home" href="#top"><svg width="46" height="40" aria-hidden="true"><use href="#logo"/></svg><b>おないどし</b></a><span class="tag">開発中</span>
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>メニュー</button>
-<nav id="nav" aria-label="メニュー"><a href="#why">きっかけ</a><a href="#map">遊び場</a><a href="#event">イベント</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="only" href="story.html">作っている人の思い</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
+<nav id="nav" aria-label="メニュー"><a href="#world">地図</a><a href="#why">きっかけ</a><a href="#event">イベント</a><a href="#more">プラスα</a><a href="#plan">これから</a><a class="only" href="story.html">作っている人の思い</a><a class="cta" href="#join">うちの街を伝える</a></nav></div></header>
 
 <main>
 <section class="wrap hero">
@@ -307,12 +325,17 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <svg viewBox="8 0 104 90" aria-hidden="true"><use href="#logo" x="8" width="104" height="90"/></svg>
 </section>
 
-<section class="world" aria-label="世界の灯り">
-<div class="view" id="view"><div class="pan" id="pan"><svg viewBox="0 -6 360 128" aria-hidden="true"><path id="land" stroke="#93c49a" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg><div id="cities"></div></div></div>
-<div class="wrap"><div class="wbar">
-<div><h2>お子さんは、何年生まれ？</h2><div class="chips" id="years"></div></div>
-<div class="voice" aria-live="polite" id="voice"></div></div>
-<p class="note">選んだ年に生まれた子のいる街に、灯りがつきます。</p></div>
+<section class="world" id="world" aria-labelledby="wh">
+<div class="wrap whead"><div><h2 id="wh">世界の「行ってきました」を、<br>のぞいてみる。</h2><p id="wp">街を押すと、その街の地図がひらきます。</p></div>
+<div><b class="lab" id="al">何歳の声を見る？</b><div class="chips" id="ages" role="group" aria-labelledby="al"></div></div></div>
+<div class="view" id="view"><div class="pan" id="pan"><svg viewBox="0 -6 360 128" aria-hidden="true"><path id="land" stroke="#93c49a" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg><div id="cities"></div></div><button type="button" class="wbub" id="wbub"></button></div>
+<div class="wrap" id="inside" hidden><div class="cbar"><button type="button" id="back">世界地図にもどる</button><h3 id="cname" tabindex="-1"></h3></div>
+<div class="town" id="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true" id="land2" preserveAspectRatio="none"></svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
+<div class="tcard" aria-live="polite" id="place"></div>
+<form class="went" id="went"><label for="wt" id="wl"></label><div><input id="wt" maxlength="24" autocomplete="off" placeholder="例：帰りの電車で、すぐ寝た"><button>行ってきました</button></div><p id="wm" role="status">試しに、残してみてください。この見本では、保存も送信もされません。</p></form></div>
+</div>
+<div class="wrap"><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div>
+<p class="note">場所は本物ですが、声は説明のために作った例です。地図も、大まかな絵です。</p></div>
 </section>
 
 
@@ -329,12 +352,9 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 
 <section class="sec wrap" id="map">
 <h2>今日、この子と<br>どこで遊ぶ？</h2><p class="lead">近くにどんな遊び場があるかは、調べればわかります。でも「今のうちの子でも、楽しめるかな？」は、なかなかわかりません。そんな時に参考になるのが、同い年の子を連れて行った家族の声です。</p>
-<div class="ans"><div class="yhead"><h3>「行ってきました」の声が、地図に残る。</h3><div class="chips" id="cs" role="group" aria-label="街を選ぶ"></div></div><p>使い方は、いつもの地図と同じです。行った場所を開いて、「行ってきました」とひとこと残すだけ。違うのは、その時の子どもの歳がいっしょに残ること。集まるほど、うちの子と同じ歳の声で探せる地図になっていきます。</p></div>
-<div class="chips agepick" id="ages" style="margin-top:26px" role="group" aria-label="子どもの歳"></div>
-<div class="town" id="town"><div class="tmap"><svg viewBox="0 0 760 560" aria-hidden="true" id="land2" preserveAspectRatio="none"></svg><div id="pins"></div><p class="bub" id="bub" aria-hidden="true"></p></div>
-<div class="tcard" aria-live="polite" id="place"></div>
-<form class="went" id="went"><label for="wt" id="wl"></label><div><input id="wt" maxlength="24" autocomplete="off" placeholder="例：帰りの電車で、すぐ寝た"><button>行ってきました</button></div><p id="wm" role="status">試しに、残してみてください。この見本では、保存も送信もされません。</p></form></div>
-<p class="note" style="margin-top:14px">場所は本物ですが、声は説明のために作った例です。地図も、大まかな絵です。</p>
+<p class="lead">はじめの地図に落ちていたのは、その声です。使い方は、いつもの地図と同じ。行った場所を開いて、「行ってきました」とひとこと残すだけです。違うのは、その時の子どもの歳が、いっしょに残ること。</p>
+<div class="tag1"><div class="who1" id="who1" aria-hidden="true"></div><dl><div><dt>どこで</dt><dd>ヘラブルン動物園</dd></div><div><dt>何歳の時</dt><dd>2歳</dd></div><div><dt>子どもは</dt><dd>ゾウの前で30分。半分だけ見た</dd></div><div><dt>親の気づき</dt><dd>歩き疲れて、手押し車を借りた</dd></div></dl></div>
+<p class="lead">1つひとつは小さなひとことでも、集まると、うちの子と同じ歳の声で探せる地図になります。<a href="#world" style="font-weight:700">もう一度、地図を見る</a></p>
 <div class="ans"><h3>こんな時に、ひらく地図。</h3><p>公園も、屋内の遊び場も、カフェも、大きなテーマパークも。どこでも残せて、どこでも探せます。</p></div>
 <ul class="uses"><li><b>いつもの週末に</b><p>いつもの場所のほかに、もう1つ。雨の日や寒い日に、同い年の子がどこで遊んでいるかもわかります。</p></li><li><b>旅行先で</b><p>1歳や3歳を連れた旅でも、観光の合間に、その街の子がいつも遊んでいる所へ寄れます。</p></li><li><b>一時帰国で</b><p>「埼玉の実家の近くで、2歳の子が遊べる所は？」。今そこで子育てをしている家族の声が、頼りになります。</p></li></ul>
 <div class="ans" id="event"><h3>週末のイベントも、歳に合わせて。</h3><p>お祭りや人形劇は、行ってみないとわからないことも多いです。「連れて行こうかな、でもまだ早いかな」。そんな時、先に行った家族のひとことがあると助かります。</p></div>
@@ -373,7 +393,7 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 <h2>こんな未来を<br>考えています。</h2><p class="lead">まだ開発中です。小さく出して、使う家族の声を聞きながら、形を変えていきます。</p>
 <ol class="stem">
 <li class="stage" style="--c:#ffd65c"><h3>最初にできること</h3><p>近所に同い年の子がいなくても楽しめるように。ここまでに紹介したものは、最初から入れたいと思っています。</p>
-<ul class="first"><li><a href="#view">世界の灯り</a>同い年の子が、どの街にいるかがわかる</li><li><a href="#map">「行ってきました」の地図</a>出かけた感想を、子どもの歳といっしょに残して、歳で探せる</li><li><a href="#life">「うちだけ？」</a>困った時に、同じ歳の子がいる人の工夫が読める</li><li><a href="#ask">週に一度の一問</a>ひとことで答えて、ほかの街の答えを読む</li></ul></li>
+<ul class="first"><li><a href="#world">「行ってきました」の地図</a>出かけた感想を、子どもの歳といっしょに残して、歳で探せる。自分の街も、世界の街も</li><li><a href="#life">「うちだけ？」</a>困った時に、同じ歳の子がいる人の工夫が読める</li><li><a href="#ask">週に一度の一問</a>ひとことで答えて、ほかの街の答えを読む</li></ul></li>
 <li class="stage" style="--c:#f5b0a3"><h3>参加する家族が増えたら <span class="tag">アイデア</span></h3><p>画面の中だけでなく、いっしょに出かけるきっかけも作れたらと思っています。やり方は、これから考えていきます。</p>
 <div class="pair"><div style="background:#e6f3da"><svg viewBox="0 0 350 140" role="img" aria-label="3家族がそろい、あと1家族"><path d="M56 66C70 30 130 26 175 26S280 30 294 66M136 64C138 44 156 28 175 26 194 28 212 44 214 64" stroke="#2e7d45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M174 27C158 28 147 19 146 5 161 4 173 12 174 27Z" fill="#8cba7a"/><path d="M176 26C177 11 189 4 204 5 203 19 192 27 176 26Z" fill="#2e7d45"/><ellipse cx="56" cy="96" rx="37" ry="33" fill="#ffd65c"/><ellipse cx="135" cy="96" rx="37" ry="33" fill="#f5b0a3"/><ellipse cx="214" cy="96" rx="37" ry="33" fill="#a9d6e8"/><ellipse cx="294" cy="96" rx="36" ry="32" fill="none" stroke="#2e7d45" stroke-width="3" stroke-dasharray="7 7"/><use href="#face" x="56" y="96"/><use href="#face" x="135" y="96"/><use href="#face" x="214" y="96"/></svg>
 <h4>おないどしの組</h4><p>近くに同い年の子がいる家族がそろったら、チャットができて、投票で日にちと行き先を決める。公園でも、トランポリンパークでも、クリスマスマーケットでも。気軽に遊びに行けるきっかけになればうれしいです。</p></div>
@@ -407,15 +427,7 @@ const SHIRT='M40 12Q60 28 80 12L112 30 101 54 88 48V114H32V48L19 54 8 30Z';
 /* 世界地図: x = 経度+168, y = 74-緯度 */
 $('land').setAttribute('d','0001c04003ffc000001007f8000000.08017cdf81ff80004021ffffffe008.7fffcc68e1fc0003fd7ffffffffffc.7fffffebc1e0700f73fffffffffffa.7fffff8300c0003cffffffffffffe0.383fff83a000003cffffffffff1200.100fffe1f0000018fffffffffc0e00.0007fffbfc0005bfffffffffff0000.0003ffffc400007ffffffffffe8000.0001ffffe20000fffffffffffe0000.0001ffffa00000ebc37ffffffc8000.0001ffff00000395ff9ffffff10000.0000fffe00000304ffbfffff200000.0000fffe000003f01fffffff060000.00003ffc000007fd8fffffff800000.00003f84000007ffffffffff800000.00000f0400000ffff78fffff000000.0000070400001ffff7f0fffe000000.0000072100001ffffbf079f0000000.000001e000001ffff9e070f0000000.0000003800001ffffd806078400000.00000009c0001ffffec02058000000.00000007f8000fffff801040600000.00000001fe00073fff8000a1000000.00000003ff00000fff000043000000.00000003ff80001ffe000027880000.00000007fff0000ffc000010879000.00000003fff80007fc00000c01c000.00000003fff80007fc000000802000.00000001fff00007fc0000000c0000.00000000fff0000ffc8000003c8000.000000007fe00007f18000007f8000.000000007fe00007f1800001ffc000.000000007f800007f1000003ffe000.000000007f000003e0000001fff000.000000007f000003e0000001fff000.000000007e0000010000000103e000.00000000fc0000000000000001c000.00000000f000000000000000000000.00000000e000000000000000004040.00000000c000000000000000000080.00000001c000000000010000000000.00000001c000000000000000000000'.split('.').map((r,j)=>[...r].map(h=>parseInt(h,16).toString(2).padStart(4,'0')).join('').replace(/./g,(b,i)=>b==='1'?`M${i*3} ${j*3}h.01`:'')).join(''));
 const AT={東京:[35.7,139.7],大阪:[34.7,135.5],札幌:[43.1,141.3],福岡:[33.6,130.4],ミュンヘン:[48.1,11.6],ベルリン:[52.5,13.4],ロンドン:[51.5,-.1],パリ:[48.9,2.3],ニューヨーク:[40.7,-74],ロサンゼルス:[34,-118.2],バンクーバー:[49.3,-123.1],サンパウロ:[-23.5,-46.6],バンコク:[13.7,100.5],シンガポール:[1.3,103.8],ドバイ:[25.2,55.3],ブリスベン:[-27.5,153],シドニー:[-33.9,151.2],台北:[25,121.5]};
-const YEARS=[[2022,'札幌 ベルリン ドバイ バンクーバー シドニー','東京 ロンドン ニューヨーク シンガポール'],[2023,'大阪 シンガポール ロサンゼルス パリ ミュンヘン','東京 福岡 ブリスベン サンパウロ ドバイ'],[2024,'ミュンヘン ブリスベン バンコク 東京 ニューヨーク','大阪 ロンドン ベルリン ロサンゼルス シンガポール 台北 サンパウロ'],[2025,'東京 ロンドン ブリスベン サンパウロ 台北','福岡 ミュンヘン パリ バンコク バンクーバー']];
-let yi,cn;
 const pos=n=>{const[a,o]=AT[n];return[(o+168)/360*100,(80-a)/128*100]};
-function pan(){const w=$('view').clientWidth,m=$('pan').offsetWidth;$('pan').style.transform=`translateX(${-Math.max(0,Math.min(m-w,pos(cn)[0]/100*m-w/2))}px)`}
-function city(n){cn=n;document.querySelectorAll('.city:not(.dim)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$('voice').innerHTML=`<strong>${n}にも、おないどし。</strong><span>${YEARS[yi][0]}年生まれの子がいる街：${(YEARS[yi][1]+' '+YEARS[yi][2]).split(' ').length}か所</span>`;pan()}
-function year(i,n){yi=i;pressed($('years'),i);const[,v,d]=YEARS[i],st=(n,k)=>{const p=pos(n);return`left:${p[0]}%;top:${p[1]}%;animation-delay:${k*50}ms`};
- $('cities').innerHTML=d.split(' ').map((n,k)=>`<span class="city dim" style="${st(n,k+3)}"></span>`).join('')+v.split(' ').map((n,k)=>`<button type="button" class="city" data-n="${n}" aria-label="${n}を見る" style="${st(n,k)}"></button>`).join('');
- $('cities').querySelectorAll('button').forEach(b=>b.onclick=()=>city(b.dataset.n));city(n||v.split(' ')[0])}
-chips($('years'),YEARS.map(y=>y[0]+'年'),i=>year(i));year(2);addEventListener('resize',pan);
 
 /* 誕生日の花火 */
 const BC=[['#ffd65c','#f5b0a3'],['#a9d6e8','#fff'],['#f5b0a3','#ffd65c'],['#b5d6a7','#ffd65c']],BD=['ミュンヘン','東京','ニューヨーク','ブリスベン','サンパウロ','ドバイ'];
@@ -462,6 +474,7 @@ const AGES=[0,1,2,3,5,8],CITY=[
   ['Märchenbazar（冬の市）',150,122,{0:'抱っこひもから、灯りをじっと見た|人が多い夕方は、抱っこひもが楽',2:'灯りを見るたび「きれい！」|早い時間に行って、正解だった',5:'自分で注文して、とても得意げ|手ぶくろは、予備も持っていく',8:'おこづかいで、おみやげを選んだ|待ち合わせ場所を、先に決めた'},TENT],
   ['英国庭園',430,300,{0:'木かげで、2時間お昼寝|ベビーカーを押して、のんびり散歩',1:'カモを追って、歩く練習|水辺が近いので、手はつないだまま',2:'カモを追いかけて、ずっと走った|着がえを1組、入れておくと安心',8:'自転車で、端から端まで|親は、ついて行くのに必死'},TREE],
   ['国際青少年図書館',120,482,{2:'同じ絵本を、5回読んだ|声が出そうな時は、外でひと休み',3:'絵本を抱えて、離さない|日本語の絵本を、いっしょに探した',5:'読めない文字も、絵で楽しんだ|開いている時間は、先に確かめる',8:'一人で選んで、戻ってこない|親も、ゆっくり本を読めた'},BOOK],
+  ['トランポリンパーク',420,118,{2:'はじめは手をつないで、ぴょん|すべり止めのくつ下を、忘れずに',3:'ジャンプして、一日中いられた|お昼寝できなくて、夕方は眠そう',5:'汗だくで、あと1回が止まらない|着がえのシャツは、2枚いる',8:'宙返りの練習を、ずっとしていた|見ているだけで、親も筋肉痛'},'M8 12H32L36 24H4ZM8 24V34M32 24V34M20 24V32'],
   ['いちご畑のカフェ（Hofreiter）',610,486,{1:'いちごを両手に、離さない|開いている時期を、先に確かめる',2:'ケーキのいちごだけ、先に食べた|外の席だから、にぎやかでも気楽',3:'遊具とケーキを、行ったり来たり|遊んでいる間に、親もひと息'},BERRY]],
   'M330-20C250 90 400 170 310 290 240 390 340 460 300 580',
   '<path d="M390 190C500 170 560 250 540 340 520 420 400 400 380 330 360 260 340 200 390 190Z"/><path d="M-20 40C80 10 240 40 240 130 240 210 60 220-20 200Z"/><path d="M540 420C640 390 780 410 780 480V580H520C500 520 480 440 540 420Z"/>',
@@ -484,6 +497,46 @@ const AGES=[0,1,2,3,5,8],CITY=[
   'M-20 330C110 270 180 380 250 330 330 270 250 190 350 180 470 170 420 350 500 370 590 390 560 270 660 260 720 254 740 290 790 280',
   '<path d="M-20 30C80 0 260 40 250 130 240 220 60 210-20 210Z"/><path d="M470 40C560 10 690 40 690 110 690 180 540 190 490 150 450 110 420 60 470 40Z"/><path d="M-20 410C80 380 250 400 260 480 260 560 100 580-20 580Z"/><path d="M500 440C600 410 780 420 780 500V580H490C470 520 460 450 500 440Z"/>',
   '<g transform="translate(396 480)"><path d="M-6 0-26 58M6 0 26 58" stroke="#b98a68" stroke-width="7" stroke-linecap="round"/><circle r="42" fill="#faf8ef" stroke="#f5b0a3" stroke-width="8"/><path d="M-42 0H42M0-42V42M-30-30 30 30M30-30-30 30" stroke="#f5b0a3" stroke-width="4"/><g fill="#ffd65c"><circle cx="42" r="8"/><circle cx="-42" r="8"/><circle cy="42" r="8"/><circle cy="-42" r="8"/></g></g><g transform="translate(700 340)"><path d="M0 70Q-8 30 6 0" stroke="#b98a68" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M6 0Q-20-22-40 2M6 0Q30-24 48 2M6 0Q-10-36-28-32M6 0Q20-36 38-30" stroke="#8cba7a" stroke-width="10" fill="none" stroke-linecap="round"/></g>'],
+ ['ロンドン',[
+  ['ロンドン動物園',330,116,{0:'ベビーカーで、すやすや|暖かい時間に合わせて行った',2:'ペンギンの前に、30分|見る順番を、先に決めておいた',3:'キリンより、砂場が気になる|おやつは、多めに持って行く',5:'動物の名前を、全部読んだ|朝一番に入って、正解だった'},PAW],
+  ['ケンジントン・ガーデンズ',120,250,{1:'リスを追いかけて、よちよち|ベビーカーは、大きめの車輪が楽',2:'池の白鳥に、ずっと手をふった|雨の日用に、長ぐつを持って行く',3:'落ち葉のベッドで、ごろごろ|着がえは、1組あると安心'},TREE],
+  ['ロンドン交通博物館',600,290,{2:'赤いバスから、降りてくれない|お昼寝のあとに行くのがいい',3:'運転手になりきって、1時間|帰る時は、早めに予告しておく',5:'地下鉄の地図を、暗記していた|親のほうが、楽しんでいた'},TOY],
+  ['自然史博物館',250,484,{1:'高い天井を、ずっと見上げた|抱っこひもだと、動きやすい',3:'恐竜の前で、ぎゅっと手をにぎる|こわがったら、先に別の部屋へ',5:'恐竜の名前を、教えてくれた|時間を決めて、半分だけ見る',8:'ノートに、骨の絵を描いていた|一日では、全然足りなかった'},BOOK]],
+  'M-20 370C120 310 200 430 330 400 450 370 480 460 600 430 690 408 720 360 790 380',
+  '<path d="M200 20C320-10 450 40 450 120 450 200 260 210 210 150 170 100 160 40 200 20Z"/><path d="M-20 190C80 160 230 180 230 260 230 340 80 330-20 320Z"/><path d="M620 470C700 440 780 460 780 520V580H600C580 540 590 490 620 470Z"/>',
+  '<g transform="translate(420 268)"><path d="M0 120V30H34V120Z" fill="#c9a36b"/><path d="M-4 30 17-14 38 30Z" fill="#2e7d45"/><circle cx="17" cy="48" r="12" fill="#fff"/><path d="M17 41V48L22 51" stroke="#293550" stroke-width="3" fill="none" stroke-linecap="round"/></g><g transform="translate(560 160)"><rect width="76" height="44" rx="8" fill="#d9776a"/><path d="M8 8H68V18H8ZM8 24H50V34H8Z" fill="#fff"/><circle cx="18" cy="46" r="7" fill="#293550"/><circle cx="58" cy="46" r="7" fill="#293550"/></g>'],
+ ['ニューヨーク',[
+  ['セントラルパーク',340,120,{0:'芝生で、はじめての寝返り|大きめのシートがあると楽',1:'犬を見るたび、指をさした|くつ下の替えを、持って行く',2:'岩の上から、手をふっていた|目を離さず、すぐ下で待つ',5:'池の亀を、30匹まで数えた|飲みものは、多めに持って行く'},TREE],
+  ['ブロンクス動物園',650,116,{2:'ゴリラと、にらめっこした|広いので、ベビーカーが頼り',3:'クジャクの後を、そっと歩いた|見たい動物を、3つに決めた',8:'地図係になって、案内してくれた|一日かけるつもりで行く'},PAW],
+  ['アメリカ自然史博物館',250,300,{2:'恐竜より、大きな階段に夢中|お昼寝の前に、さっと回った',3:'くじらの下で、寝ころんだ|上着は、ベビーカーにかけておく',5:'「うちにも骨、ある？」と聞かれた|見る部屋を、先に2つ選んだ'},BOOK],
+  ['ブルックリン子ども博物館',650,476,{1:'色水を、ずっとまぜていた|着がえを、持って行ってよかった',2:'お店屋さんごっこで、1時間|混む前の、午前中がおすすめ',3:'ピザを焼いて、売ってくれた|帰る時は、早めに予告しておく'},TOY]],
+  'M130-20C120 200 150 400 100 580M520-20C500 160 560 330 500 580',
+  '<path d="M270 24H400V206H270Z"/><path d="M590 20C680 0 780 40 780 110 780 190 620 200 580 140 560 100 560 40 590 20Z"/><path d="M-20 220C40 210 80 260 70 330 60 400 20 410-20 400Z"/>',
+  '<g><path d="M330 400H362V540H330Z" fill="#a8b5cf"/><path d="M372 350H404V540H372Z" fill="#8795b5"/><path d="M380 350V326H396V350ZM388 326V300" fill="#8795b5" stroke="#8795b5" stroke-width="5"/><path d="M414 420H450V540H414Z" fill="#d9776a"/><g fill="#fff"><path d="M338 414h6v8h-6zM350 414h6v8h-6zM338 436h6v8h-6zM350 436h6v8h-6zM380 368h6v8h-6zM392 368h6v8h-6zM380 390h6v8h-6zM392 390h6v8h-6zM422 434h8v9h-8zM436 434h8v9h-8zM422 458h8v9h-8zM436 458h8v9h-8z"/></g></g><g transform="translate(180 420)"><rect y="12" width="58" height="20" rx="7" fill="#ffc21a"/><path d="M12 12 20 0H40L48 12Z" fill="#ffc21a"/><circle cx="14" cy="33" r="6" fill="#293550"/><circle cx="44" cy="33" r="6" fill="#293550"/></g>'],
+ ['サンパウロ',[
+  ['カタヴェント科学館',560,150,{3:'しゃぼん玉の前から、動かない|見る部屋を、先に選んでおく',5:'「なんで？」が、100回出た|答えは、いっしょに探せばいい',8:'実験を、家でもやると言い出した|親も、本気で楽しんだ'},BOOK],
+  ['リベルダージの日曜市',330,290,{0:'抱っこひもの中で、きょろきょろ|人が多いので、抱っこひもが楽',2:'おまんじゅうを、両手に1つずつ|おしりふきが、一番役に立った',5:'日本語で、お礼を言えた|早い時間に行くと、歩きやすい'},TENT],
+  ['イビラプエラ公園',200,476,{1:'アヒルに、パンをあげたがる|日かげに、シートを敷いた',2:'三輪車で、どこまでも行く|水辺が近いので、手はつないだまま',3:'木の実を、ポケットいっぱい|帰りに、ポケットを確認する'},TREE],
+  ['サンパウロ水族館',620,470,{1:'青い光に、ずっと手をのばした|暗い所は、抱っこで回った',2:'ペンギンに「さむくない？」|午前中に行って、お昼寝に間に合った',3:'サメの水そうで、小声になった|羽織るものが、1枚あるといい'},FISH]],
+  'M-20 80C160 30 300 140 440 70 580 0 700 90 790 50',
+  '<path d="M70 400C160 360 320 380 330 460 340 550 180 560 100 540 40 520 20 430 70 400Z"/><path d="M620 200C700 170 790 210 780 290 770 350 660 340 620 300 590 270 580 220 620 200Z"/><path d="M-20 150C60 130 170 150 170 210 170 270 60 280-20 270Z"/>',
+  '<g><path d="M430 380H464V520H430Z" fill="#f5b0a3"/><path d="M472 340Q490 320 508 340V520H472Z" fill="#a8b5cf"/><g fill="#fff"><path d="M438 394h18v7h-18zM438 412h18v7h-18zM438 430h18v7h-18zM480 356h20v7h-20zM480 374h20v7h-20zM480 392h20v7h-20zM480 410h20v7h-20z"/></g></g><g transform="translate(90 330)"><path d="M0 50Q-6 22 4 0" stroke="#b98a68" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M4 0Q-16-18-32 2M4 0Q24-20 38 2M4 0Q-8-28-22-26M4 0Q16-28 30-24" stroke="#8cba7a" stroke-width="9" fill="none" stroke-linecap="round"/></g>'],
+ ['バンコク',[
+  ['バンコク子ども博物館',470,116,{2:'水あそびで、頭までびしょぬれ|着がえは、2組持って行く',3:'砂の中から、恐竜を見つけた|帽子と飲みものを、忘れずに',5:'消防士になって、火を消した|暑い日は、部屋の中から回る'},TOY],
+  ['シーライフ・バンコク',330,300,{0:'青い水を見て、泣きやんだ|涼しいので、羽織るものを1枚',1:'魚が来るたび、手をたたいた|ベビーカーより、抱っこが楽',2:'エイに「おばけだ！」|雨の日の、強い味方'},FISH],
+  ['ルンピニー公園',610,296,{1:'鳩に、ばいばいを20回|朝の涼しい時間に行く',2:'大きなトカゲに、かたまった|見つけても、近づかないで見る',5:'足こぎボートの、船長になった|虫よけを、塗っておくと安心',8:'トカゲの数を、数えて歩いた|夕方も、風があって気持ちいい'},TREE],
+  ['ベンジャキティ公園',560,486,{0:'ベビーカーで、うとうと|日よけがあると、助かる',2:'橋の上を、行ったり来たり|飲みものは、多めに持って行く',3:'「ジャングルだ！」と大興奮|歩きやすいくつが、一番'},PINE]],
+  'M180-20C80 110 250 210 170 330 90 440 230 490 190 590',
+  '<path d="M510 220C600 190 720 220 710 300 700 370 560 370 510 330 480 300 470 240 510 220Z"/><path d="M450 430C540 400 700 420 700 500 700 570 520 580 460 550 420 520 410 450 450 430Z"/><path d="M380 30C470 0 580 40 570 120 560 190 420 190 380 140 350 100 340 50 380 30Z"/>',
+  '<g transform="translate(270 390)"><path d="M0 120H84L74 100H10Z" fill="#fff"/><path d="M12 100H72L60 66H24Z" fill="#ffc21a"/><path d="M24 66H60Q54 40 42-24 30 40 24 66Z" fill="#ffd65c"/><path d="M42-24V-46" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/><path d="M17 86H67M27 58H57" stroke="#d9776a" stroke-width="5"/></g>'],
+ ['シンガポール',[
+  ['シンガポール動物園',330,116,{1:'サルより、葉っぱに夢中|汗をかくので、着がえは多めに',2:'オランウータンと、目が合った|朝一番が、いちばん涼しい',3:'ゾウの水あびに、大笑い|帽子と飲みものを、忘れずに',8:'動物の説明を、全部読んだ|雨に備えて、かっぱを持って行く'},PAW],
+  ['植物園の子ども庭園',180,290,{1:'水が出るたび、大笑い|水あそび用のおむつを、はかせた',2:'つり橋を、10回わたった|虫よけを、塗っておくと安心',5:'木の上の家から、帰らない|くつは、ぬれてもいいものを'},TREE],
+  ['中央図書館の子ども室',430,300,{0:'布の絵本を、ずっとにぎった|外が暑い日の、強い味方',2:'絵本を選んでは、持ってくる|声が出たら、外でひと休み',3:'同じ絵本を、5回読んだ|開いている時間は、先に確かめる'},BOOK],
+  ['ガーデンズ・バイ・ザ・ベイ',610,446,{0:'大きな木の光を、じっと見た|夕方からだと、涼しくて楽',2:'水あそびで、2時間|タオルは、大きいものを',3:'「木が光った！」と拍手|夜までいるなら、お昼寝をしてから',5:'水てっぽうで、全員びしょぬれ|親の着がえも、必要だった'},WAVE]],
+  'M470-20C430 80 540 170 500 260 470 330 520 380 500 430',
+  '<path d="M210 20C320-10 460 30 450 120 440 200 260 210 210 160 170 110 160 40 210 20Z"/><path d="M70 220C160 190 290 220 280 300 270 370 120 370 70 330 30 300 30 240 70 220Z"/><path d="M590 60C660 30 760 60 750 140 740 210 620 210 590 170 560 130 550 80 590 60Z"/>',
+  '<path d="M-20 580V450C90 400 200 440 300 450 400 460 440 400 540 420 640 440 700 400 780 410V580Z" fill="#a3daf2"/><path d="M520 400Q620 370 710 410 740 480 620 510 510 490 520 400Z" fill="#bfe0ae"/><g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M120 500q9-9 18 0t18 0 18 0M340 520q9-9 18 0t18 0 18 0M680 545q9-9 18 0t18 0"/></g><g transform="translate(670 300)" stroke-linecap="round" fill="none"><path d="M0 90V30M0 44Q-6 18-30 4M0 44Q6 18 30 4M0 44Q-3 18-12 0M0 44Q3 18 12 0" stroke="#9a7bb0" stroke-width="7"/><path d="M-34 0Q0-18 34 0" stroke="#8cba7a" stroke-width="12"/><path d="M44 96V56M44 66Q40 46 24 38M44 66Q48 46 64 38" stroke="#9a7bb0" stroke-width="6"/><path d="M22 36Q44 22 66 36" stroke="#8cba7a" stroke-width="10"/></g>'],
  ['あなたの街',null,'M420-20C330 110 470 210 372 320 300 410 430 470 400 590','<path d="M470 30C570 0 700 40 716 130 726 214 650 250 566 236 480 222 408 60 470 30Z"/><path d="M-20 60C60 20 160 50 172 120 180 196 70 216-20 200Z"/><path d="M90 400C160 366 262 390 270 460 276 530 170 560 100 530 50 508 48 420 90 400Z"/><path d="M600 420C680 390 780 420 780 480V580H590C560 540 560 440 600 420Z"/>','']];
 const ROADS='<g stroke="#fff" fill="none" stroke-linecap="round"><g stroke-width="11"><path d="M-10 270C200 230 480 320 780 260"/><path d="M250-10C230 180 310 380 262 580"/><path d="M560 250C540 360 580 460 552 580"/><path d="M-10 376C180 400 460 350 780 390"/></g><g stroke-width="6"><path d="M120 200 100 390"/><path d="M250 150 420 130"/><path d="M640 268 660 390"/></g></g>',HOMES='<path d="M20 300h30v26H20zM62 304h26v22H62zM186 300h30v24h-30zM140 336h28v24h-28zM284 30h34v26h-34zM326 60h26v30h-26zM584 300h30v26h-30zM690 300h32v28h-32zM692 344h26v24h-26zM470 216h30v26h-30zM508 222h28v26h-28zM196 214h30v24h-30z" fill="#e2d8b8"/>',WOODS='<g fill="#8cba7a"><circle cx="30" cy="96" r="16"/><circle cx="58" cy="176" r="12"/><circle cx="212" cy="160" r="13"/><circle cx="528" cy="62" r="16"/><circle cx="660" cy="146" r="17"/></g>';
 const MINE={};let town1=0,PLACES=CITY[0][1],age=2,pl=0;
@@ -497,7 +550,7 @@ function town(focus,drop){$('went').hidden=!PLACES;pressed($('ages'),AGES.indexO
   $('place').innerHTML=`<h3>次は、あなたの街。</h3><p style="margin-top:10px">「あそこ、うちの子でも楽しめるかな」と思う場所があれば、街の名前を教えてください。</p><a class="cta" href="#join">うちの街を伝える</a>`;return}
  if(!(age in PLACES[pl][3]))pl=PLACES.findIndex(p=>age in p[3]);
  const w=9+age*.45;
- $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(54px,${w}%,96px);animation-delay:${i*90}ms">${KIDPIN(FRUIT[i],on,d)}</button>`:`<span class="dot" style="${at}"></span>`}).join('');
+ $('pins').innerHTML=PLACES.map(([n,x,y,v,d],i)=>{const at=`left:${x/7.6}%;top:${y/5.6}%`,on=i===pl;return age in v?`<button type="button" class="pin" data-i="${i}" aria-label="${n}" aria-pressed="${on}" style="${at};width:clamp(54px,${w}%,96px);animation-delay:${i*90}ms">${KIDPIN(FRUIT[i%5],on,d)}</button>`:`<span class="dot" style="${at}"></span>`}).join('');
  $('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>{pl=+b.dataset.i;town(1)});
  if(focus)$('pins').querySelector(`[data-i="${pl}"]`).focus({preventScroll:true});
  const[n,x,y,v]=PLACES[pl];b.textContent=`「${MINE[mk()]||v[age].split('|')[0]}」`;$('wl').textContent=`${n}に、${age}歳の子と`;b.className='bub'+(y<200?' under':'');b.style.top=y/5.6+'%';b.style.left='0';
@@ -508,9 +561,30 @@ function town(focus,drop){$('went').hidden=!PLACES;pressed($('ages'),AGES.indexO
 const HINT=$('wm').textContent;
 $('went').onsubmit=e=>{e.preventDefault();const t=$('wt').value.trim();if(!t)return $('wt').focus();MINE[mk()]=t;$('wt').value='';town(0,1);$('wm').textContent=`地図に残りました。次に${age}歳の子と行く家族が、これを読めます。（この見本では、保存も送信もされません）`};
 $('town').addEventListener('click',e=>{if(e.target.closest('.pin'))$('wm').textContent=HINT});
-chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];town(0,1)});chips($('cs'),CITY.map(c=>c[0]),pickCity);pickCity(0);
-addEventListener('resize',()=>town());document.fonts?.ready.then(()=>town());
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();town(0,1)}},{threshold:.35}).observe($('pins').parentNode);
+
+$('who1').innerHTML=KIDPIN('#f5b0a3',0,PAW);
+/* 世界地図 → 街へズーム */
+const SPOT={ミュンヘン:[1.6,2.6,'r'],ロンドン:[-1.8,-2,'l'],シンガポール:[1.4,3,'r'],バンコク:[-1.2,-2.5,'l'],東京:[.6,0,''],ニューヨーク:[0,0,''],サンパウロ:[0,0,''],ブリスベン:[-1,0,'']},at=n=>{const p=pos(n);return[p[0]+SPOT[n][0],p[1]+SPOT[n][1]]};
+let inCity=false,timer,cur=0;const LIVE=CITY.map((c,i)=>i).filter(i=>CITY[i][1]);
+const place1=i=>CITY[i][1].find(p=>age in p[3]);
+function shift(n){const w=$('view').clientWidth,m=$('pan').offsetWidth;return Math.max(0,Math.min(m-w,at(n)[0]/100*m-w/2))}
+function world(){if(inCity)return;pressed($('ages'),AGES.indexOf(age));
+ $('cities').innerHTML=LIVE.map(i=>{const n=CITY[i][0],p=at(n);return`<button type="button" class="city ${SPOT[n][2]}${place1(i)?'':' none'}" data-i="${i}" aria-label="${n}の地図をひらく" style="left:${p[0]}%;top:${p[1]}%">${KIDPIN(FRUIT[i%5],i===cur,'')}<span>${n}</span></button>`}).join('');
+ $('cities').querySelectorAll('button').forEach(b=>{b.onclick=()=>zoom(+b.dataset.i);if(+b.dataset.i===cur)b.setAttribute('aria-current','true')});
+ const n=CITY[cur][0],p=place1(cur),x=shift(n);$('pan').style.transform=`translateX(${-x}px)`;
+ const B=$('wbub');B.hidden=!p;if(!p)return;B.innerHTML=`「${p[3][age].split('|')[0]}」<small>${n}、${p[0]}、${age}歳</small>`;
+ const m=$('pan').offsetWidth,h=$('pan').offsetHeight,q=at(n),cx=q[0]/100*m-x,cy=q[1]/100*h,W=$('view').clientWidth,b=B.offsetWidth,up=q[1]>52,half=$('cities').querySelector(`[data-i="${cur}"]`).offsetHeight/2;
+ const l=Math.max(12,Math.min(W-b-12,cx-b/2));B.className='wbub'+(up?' up':'');B.style.left=l+'px';B.style.setProperty('--tip',Math.max(24,Math.min(b-24,cx-l))+'px');B.style.top=(up?cy-half-B.offsetHeight-8:cy+half+(SPOT[n][2]?10:32))+'px';
+ B.onclick=()=>zoom(cur,CITY[cur][1].indexOf(p));B.style.animation='none';B.offsetWidth;B.style.animation=''}
+function zoom(i,k){clearInterval(timer);const n=CITY[i][0],go=()=>{inCity=true;$('view').hidden=true;$('world').classList.remove('zoom');$('inside').hidden=false;$('cname').textContent=n;$('wp').textContent='実を押すと、先に行った家族の声が読めます。';pickCity(i);if(k!=null){pl=k;town(0,1)}$('cname').focus({preventScroll:true});const y=$('world').getBoundingClientRect().top;if(y<-40||y>innerHeight*.6)$('world').scrollIntoView()};
+ if(inCity||!SPOT[n]||matchMedia('(prefers-reduced-motion:reduce)').matches)return go();
+ const q=at(n),m=$('pan').offsetWidth,h=$('pan').offsetHeight,W=$('view').clientWidth;$('wbub').hidden=true;$('world').classList.add('zoom');$('pan').style.transformOrigin='0 0';$('pan').style.transform=`translate(${W/2-q[0]/100*m*6}px,${h/2-q[1]/100*h*6}px) scale(6)`;setTimeout(go,620)}
+function out(){inCity=false;$('inside').hidden=true;$('view').hidden=false;$('wp').textContent='街を押すと、その街の地図がひらきます。';if(CITY[town1][1])cur=town1;pressed($('cs'),-1);world();$('cities').querySelector(`[data-i="${cur}"]`).focus({preventScroll:true})}
+$('back').onclick=out;
+chips($('ages'),AGES.map(a=>a+'歳'),i=>{age=AGES[i];$('wm').textContent=HINT;if(inCity)town(0,1);else{clearInterval(timer);world()}});
+chips($('cs'),CITY.map(c=>c[0]),i=>zoom(i));pressed($('cs'),-1);world();
+let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth===vw)return;vw=innerWidth;inCity?town():world()});document.fonts?.ready.then(()=>inCity?town():world());
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>{if(document.hidden||inCity||$('view').matches(':hover,:focus-within')||$('view').getBoundingClientRect().bottom<0)return;cur=LIVE[(LIVE.indexOf(cur)+1)%LIVE.length];world()},4200);
 
 /* 今週の一問 */
 const ASK=[['1歳','はじめて言えたことばは？',[['バナナ。ママより先でした','ロンドン'],['「あった！」何でも見つけてくれます','大阪'],['ワンワン。ねこにも言います','ブリスベン']],'例：まんま'],
