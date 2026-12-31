@@ -79,6 +79,22 @@ header.on{border-color:var(--line)}
 .voice strong{display:block;font-size:clamp(19px,2.3vw,25px);line-height:1.5}
 .voice span{color:var(--green);font-weight:700;font-size:16px}
 .world .note{margin-top:16px}
+.world{background:var(--navy)}#land{stroke:#55806f}.wbar h2,.world .note{color:#fff}
+.today{position:absolute;z-index:2;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:22px;background:var(--sun);color:var(--navy);font-weight:700;font-size:16px;white-space:nowrap}
+.city.party{width:104px;height:104px;margin:-52px 0 0 -52px;background:none;animation:none}
+.city.party::after{inset:47px}
+.city.party[aria-pressed=true]::before{inset:36px;border-color:var(--sun)}
+.city svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fw{transform-origin:60px 60px;animation:fw 3s var(--d,0s) ease-out infinite backwards}
+.boom .fw{animation-duration:.9s}
+@keyframes fw{0%{transform:scale(.06);opacity:0}10%{opacity:1}50%{transform:scale(1);opacity:1}80%,100%{transform:scale(1.1) translateY(6px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fw{animation:none}}
+.stk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stk button{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 16px 0 10px;border-radius:23px;background:#fde7a4;font-weight:700;font-size:15px}
+.stk button:nth-child(2){background:#fad5cd}.stk button:nth-child(3){background:var(--sky)}
+.stk svg{width:28px;height:28px}
+@media(max-width:820px){.stk{gap:6px}.stk button{padding:0 11px 0 6px;font-size:14px;gap:3px}.stk svg{width:24px;height:24px}.voice{padding:18px 20px}}
+.city:not(.party)[aria-pressed=true]::before{border-color:#fff}
 
 .pass{margin-top:38px}
 .pass>svg{width:100%;max-width:900px;height:auto;margin:auto;overflow:visible}
@@ -294,11 +310,11 @@ footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 26px;justify
 </section>
 
 <section class="world" aria-label="世界の灯り">
-<div class="view" id="view"><div class="pan" id="pan"><svg viewBox="0 -6 360 128" aria-hidden="true"><path id="land" stroke="#93c49a" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg><div id="cities"></div></div></div>
+<div class="view" id="view"><div class="pan" id="pan"><svg viewBox="0 -6 360 128" aria-hidden="true"><path id="land" stroke="#93c49a" stroke-width="2.1" stroke-linecap="round" fill="none"/></svg><div id="cities"></div></div><button type="button" class="today" id="today"></button></div>
 <div class="wrap"><div class="wbar">
 <div><h2>お子さんは、何年生まれ？</h2><div class="chips" id="years"></div></div>
 <div class="voice" aria-live="polite" id="voice"></div></div>
-<p class="note">選んだ年に生まれた子のいる街に、灯りがつきます。灯りを押すと、その街の「最近、一番笑ったこと」が読めます。</p></div>
+<p class="note">選んだ年に生まれた子のいる街に、灯りがつきます。灯りを押すと、その街の「最近、一番笑ったこと」が読めます。花火が上がっているのは、今日が誕生日の子がいる街。これは、いつか入れたいアイデアです。</p></div>
 </section>
 
 
@@ -398,11 +414,19 @@ const YEARS=[
  [2025,{東京:'初めての一歩は、掃除機に向かって',ロンドン:'バナナにだけ、拍手をする',ブリスベン:'砂をさわって、3分かたまった',サンパウロ:'犬のことも、ママと呼ぶ',台北:'自分のくしゃみに、びっくりしていた'},'福岡 ミュンヘン パリ バンコク バンクーバー']];
 let yi,cn;
 const pos=n=>{const[a,o]=AT[n];return[(o+168)/360*100,(80-a)/128*100]};
+/* 誕生日: 登録した日になると、自動で花火が上がる */
+const BDAY={ドバイ:[2,41],ニューヨーク:[3,64],サンパウロ:[1,28]},BC=[['#ffd65c','#f5b0a3'],['#a9d6e8','#fff'],['#f5b0a3','#ffd65c']];
+const FW=(c,e,d)=>`<g class="fw" style="--d:${d}s">`+[...Array(12)].map((_,k)=>{const a=k*Math.PI/6,x=Math.cos(a),y=Math.sin(a),o=k%2;return`<path d="M${60+x*20} ${60+y*20}L${60+x*(o?36:44)} ${60+y*(o?36:44)}" stroke="${o?e:c}" stroke-width="5" stroke-linecap="round"/><circle cx="${60+x*(o?46:56)}" cy="${60+y*(o?46:56)}" r="3.6" fill="${o?c:e}"/>`}).join('')+'</g>';
+const STK=[['ケーキ','<path d="M6 20H34V34H6Z" fill="#fff"/><path d="M6 20H34V25Q30 29 27 25 23 29 20 25 16 29 13 25 10 29 6 25Z" fill="#d9776a"/><path d="M20 20V12" stroke="#2e7d45" stroke-width="3"/><circle cx="20" cy="8" r="3.4" fill="#ff9d2e"/>'],['ふうせん','<ellipse cx="20" cy="15" rx="11" ry="13" fill="#d9776a"/><path d="M20 28Q15 33 21 39" stroke="#293550" stroke-width="2.4" fill="none"/>'],['ほし','<path d="M20 4 25 15 37 16 28 24 31 36 20 29 9 36 12 24 3 16 15 15Z" fill="#ffc21a"/>']];
+function bday(n){cn=n;const[a,c]=BDAY[n],all=[...document.querySelectorAll('.city:not(.dim)')];all.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));
+ $('voice').innerHTML=`<strong>${n}に、今日${a}歳になった子がいます</strong><span id="bc">お祝いのスタンプが、${c}個届いています</span><div class="stk">${STK.map(([t,p])=>`<button type="button"><svg viewBox="0 0 40 42" aria-hidden="true">${p}</svg>${t}</button>`).join('')}</div>`;
+ $('voice').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('bc').textContent=`お祝いのスタンプが、${++BDAY[n][1]}個届いています`;const q=all.find(e=>e.dataset.n===n);q.classList.add('boom');setTimeout(()=>q.classList.remove('boom'),1800)});pan()}
+$('today').textContent=`今日は、${Object.keys(BDAY).length}つの街で誰かの誕生日`;let bi=0;$('today').onclick=()=>{const k=Object.keys(BDAY);bday(k[bi++%k.length])};
 function pan(){const w=$('view').clientWidth,m=$('pan').offsetWidth;$('pan').style.transform=`translateX(${-Math.max(0,Math.min(m-w,pos(cn)[0]/100*m-w/2))}px)`}
 function city(n){cn=n;document.querySelectorAll('.city:not(.dim)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$('voice').innerHTML=`<strong>「${YEARS[yi][1][n]}」</strong><span>${n}、${YEARS[yi][0]}年生まれの子の家族</span>`;pan()}
 function year(i,n){yi=i;pressed($('years'),i);const[,v,d]=YEARS[i],st=(n,k)=>{const p=pos(n);return`left:${p[0]}%;top:${p[1]}%;animation-delay:${k*50}ms`};
- $('cities').innerHTML=d.split(' ').map((n,k)=>`<span class="city dim" style="${st(n,k+3)}"></span>`).join('')+Object.keys(v).map((n,k)=>`<button type="button" class="city" data-n="${n}" aria-label="${n}の声を読む" style="${st(n,k)}"></button>`).join('');
- $('cities').querySelectorAll('button').forEach(b=>b.onclick=()=>city(b.dataset.n));city(n||Object.keys(v)[0])}
+ $('cities').innerHTML=d.split(' ').filter(n=>!BDAY[n]).map((n,k)=>`<span class="city dim" style="${st(n,k+3)}"></span>`).join('')+Object.keys(v).filter(n=>!BDAY[n]).map((n,k)=>`<button type="button" class="city" data-n="${n}" aria-label="${n}の声を読む" style="${st(n,k)}"></button>`).join('')+Object.keys(BDAY).map((n,k)=>`<button type="button" class="city party" data-n="${n}" aria-label="${n}の誕生日を見る" style="${st(n,0)}"><svg viewBox="0 0 120 120" aria-hidden="true">${FW(...BC[k],k*.8)}</svg></button>`).join('');
+ $('cities').querySelectorAll('button').forEach(b=>b.onclick=()=>BDAY[b.dataset.n]?bday(b.dataset.n):city(b.dataset.n));city(n||Object.keys(v)[0])}
 chips($('years'),YEARS.map(y=>y[0]+'年'),i=>year(i));year(2);addEventListener('resize',pan);
 
 /* きっかけ */
