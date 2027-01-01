@@ -1,6 +1,6 @@
 # おないどし
 
-同い年の子と、世界でいっしょに育つ。
+同い年の子、みんなどうしてる？
 
 Landing page: `index.html` plus the fonts in `fonts/`. The lights, voices and numbers on it are made up.
 
